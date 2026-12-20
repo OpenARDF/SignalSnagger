@@ -56,3 +56,8 @@ __pycache__/
 # Exported BOM files
 *.xml
 *.csv
+
+# The rod enclosure tables record mechanical verification, separate from BOM exports.
+!/output/rod-receiver/2V/Print/Slice-results.csv
+!/output/rod-receiver/2V/SignalSnagger-2V-Clearances.csv
+!/output/rod-receiver/2V/Tilt-check.csv

@@ -59,5 +59,8 @@ Software/AVR128DA48/SignalSnagger/src/linkbus.cpp -text
 *.numbers binary
 *.step binary
 *.FCStd binary
+/output/rod-receiver/**/*.3mf binary
+/output/rod-receiver/**/*.stl binary
+/output/rod-receiver/**/*.mp4 binary
 *.atsuo binary
 *.elf binary
