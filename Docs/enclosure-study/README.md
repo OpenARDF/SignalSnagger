@@ -1,8 +1,10 @@
 # SignalSnagger Rev 0.4 enclosure study
 
-This study uses the tested Polycase KT-70XXT0 grip and the Rev 0.4 PCB as its mechanical references. All three concepts give the rechargeable pack its own service lid, keep the battery and antenna leads on separate routes, and place a wide thumbwheel over the encoder. The models are dimensioned concepts. Physical fit, rain exposure, structural performance and RF behavior still need first articles.
+For the **80m rod receiver**, start with the [2V files and prototype checks](../../output/rod-receiver/README.md) or read the [industrial design record](rod-receiver-2V.md). The rod and loop receivers use different shells, wheels and print profiles.
 
-## Choose a brief
+## Square-loop options
+
+The three loop concepts below use the tested Polycase KT-70XXT0 grip and the Rev 0.4 PCB as mechanical references. Each gives the rechargeable pack its own service lid, keeps the battery and antenna leads on separate routes, and places a wide thumbwheel over the encoder. Physical fit, rain exposure, structural performance and RF behavior still need first articles.
 
 | Architecture | Main advantage | Main cost or limitation | Files |
 | --- | --- | --- | --- |
@@ -110,7 +112,7 @@ The integrated rear is 160 × 310.2 × 43.9 mm. Its flat diagonal footprint is a
 
 Record the as-built encoder part, knob dimensions and socket fit, actual pack dimensions, photos of both shell halves and each leak location, the slicer profile, joint or bond failure mode, and radio/compass observations alongside the next prototype. These measurements determine whether to keep the printed well, order the machined front, or revise the wheel.
 
-## Rebuild or adapt the study
+## Rebuild or adapt the square-loop study
 
 The checked-in PDFs, STEP files and HTML viewer open independently. To regenerate them, run `just enclosure-study` from the repository root. The recipe builds in `build/enclosure-study/` and places finished files in `build/enclosure-study/output/` for comparison against the checked-in `output/`. STEP export includes generation timestamps.
 
