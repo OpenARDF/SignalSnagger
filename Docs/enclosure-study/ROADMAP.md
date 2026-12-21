@@ -2,12 +2,16 @@
 
 ## 80m rod receiver · MK3 print projects for Jerry
 
-**Pending printer and hardware confirmation.** The [2S review](rod-receiver-2V.md#lessons-from-the-2s-handoff) showed the Original Prusa i3 MK3 preset. The [matched 2V projects](../../output/rod-receiver/2V/Print/) target the MK3S. Keep that reference set intact.
+**Design review only.** All six 2V projects sliced on the MK3 preset with a 0.4 mm nozzle. Jerry's [2S screenshots](rod-receiver-2V.md#lessons-from-the-2s-handoff) show that preset, while earlier G-code specified MK3S and 0.4 mm. Confirm the installed hardware before selecting either set for a print.
 
-- [ ] Confirm Jerry's actual printer model, nozzle, sheet, PETG and PrusaSlicer version. Identify his PCB layout, sense switch locations, encoder bushing and shaft length. Resolve or flag any mismatch with the 2V hardware before a fit trial.
-- [ ] Prepare a separate **2V MK3** set of configured 3MFs for the rear, front, battery door, matching thumbwheel, blade clamp and recessed button. Specify two button prints. Start with the flat rear on its battery rim, long axis along X. Preserve the part-specific layer heights, brims and supports, including two drain blockers per shell. Keep experimental support layouts separate.
-- [ ] Reopen and slice all six projects using the confirmed MK3 profile. Record each job's footprint, height, mass and time. Compare all four PCB seat gaps with the 1.640 mm MK3S reference and check that all four drains remain clear. Investigate differences before recommending a print.
-- [ ] Complete the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) on the actual package. Include the matched FreeCAD assembly, drawings, MK3 slice notes and projects. Link the verified package and results here. Record physical fit and print observations separately.
+[Preliminary results and preview](../../output/rod-receiver/studies/2V-MK3-review/README.md) · [Review package](../../output/rod-receiver/studies/2V-MK3-review/SignalSnagger-2V-MK3-0.4-REVIEW.zip) · [Per-job measurements](../../output/rod-receiver/studies/2V-MK3-review/MK3-slice-results.csv)
+
+- [x] Prepare separate MK3 projects for the rear, front, door, wheel, button (two copies) and clamp. Retain the [MK3S reference](../../output/rod-receiver/2V/Print/) and keep the support experiments separate.
+- [x] Reopen all six projects from the ZIP in PrusaSlicer 2.9.8. The rear fits with its battery rim down and long axis along X. All four PCB seat gaps match the 1.640 mm reference. Two blockers per shell kept support out of all four drains.
+- [x] Verify the review ZIP contents and checksums. Include the assembly, drawings, reference PDFs, MK3 settings, preview, results and checklist with outstanding items flagged.
+- [ ] Confirm Jerry's printer model, nozzle, usable travel, build sheet, PETG and slicer version. Compare his saved rear project if available. Check the board layout, sense switches, encoder bushing and shaft against the [2V design](rod-receiver-2V.md#lessons-from-the-2s-handoff).
+- [ ] Select the matching printer and hardware configuration. Resolve discrepancies, re-slice the final package and complete the [handoff checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before recommending a print.
+- [ ] Record actual material, time, support removal, fit and drainage separately from the estimates. Use the [physical trial checks](#checks-for-each-physical-trial) below.
 
 ## 80m rod receiver · Reduce rear chassis support material
 

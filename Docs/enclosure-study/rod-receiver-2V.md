@@ -109,6 +109,10 @@ The December 20, 2026 review package included the 2S FreeCAD assembly and two PD
 
 The [2V rear project](../../output/rod-receiver/2V/Print/01-Integrated-rear.3mf) already places the 212.17 mm length along X. Its [MK3S slice](../../output/rod-receiver/2V/Print/Slice-results.csv) spans 229.23 × 128.48 mm including skirt, brim and supports. It uses a 0.20 mm first layer, 0.10 mm subsequent layers, 20% infill, a 5 mm brim and automatic supports everywhere at a 20° threshold. Preserve the two drain blockers on each shell and recheck all four [PCB seat gaps](#board-and-copper) after changing profiles. Follow the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before delivery.
 
+### Preliminary MK3 comparison
+
+The [2V MK3 study](../../output/rod-receiver/studies/2V-MK3-review/README.md) repeated the six MK3S jobs using the Original Prusa i3 MK3 preset and a 0.4 mm nozzle. PrusaSlicer 2.9.8 produced identical motion and extrusion commands with a different printer-model check. All four PCB seat gaps measured 1.640 mm in the slices. Support stayed out of the four drain bores. The [roadmap](ROADMAP.md) tracks printer identification, board and encoder fit, and physical trials. The MK3 package remains **design review only**.
+
 ### Rear chassis print orientation
 The [rear support study](../../output/rod-receiver/studies/2V-rear-support/README.md) compares the specified print with flat Snug supports and two 25° alternatives. The flat 5 mm trial preserves the shell toolpaths and saves an estimated 13.41 g per rear. The [enclosure roadmap](ROADMAP.md) tracks the physical checks needed before changing the slice specifications.
 
