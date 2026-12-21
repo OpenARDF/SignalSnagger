@@ -25,6 +25,8 @@ PrusaSlicer 2.9.8 generated these two separate jobs for an MK3S with a 0.4 mm no
 
 After the skirt and brim, the printer lays down the support bases. The battery compartment places the back of the grip well above the bed, so the rear needs a tall support lattice. The broad section of the grip begins at about 22.5 mm. The front spans its supports at about 5.04 mm. The rear finishes along the antenna wall and the front finishes at the seam.
 
+The [rear support study](studies/2V-rear-support/README.md) compares flat and tilted prints and includes three experimental 3MF projects. See the [enclosure roadmap](../../Docs/enclosure-study/ROADMAP.md) for the trial order and physical checks. The estimates here use the original 2V settings.
+
 Print the [battery door](2V/Print/03-Battery-door.3mf), [thumbwheel](2V/Print/04-Thumbwheel.3mf) and [blade clamp](2V/Print/06-Blade-clamp.3mf) once each. Print the [recessed button](2V/Print/Recessed-button.3mf) twice. The seven printed pieces total about **187 g and 25 h 45 min**. Those estimates exclude setup and cleanup.
 
 ## Before installing electronics

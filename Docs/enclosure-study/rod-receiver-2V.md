@@ -96,6 +96,9 @@ The clearance register covers 187 fitted, 21 optional and one alternate referenc
 
 Use the 2V slice specifications and matched 3MF files. Printed fit and real drainage need physical checks.
 
+### Rear chassis print orientation
+The [rear support study](../../output/rod-receiver/studies/2V-rear-support/README.md) compares the specified print with flat Snug supports and two 25° alternatives. The flat 5 mm trial preserves the shell toolpaths and saves an estimated 13.41 g per rear. The [enclosure roadmap](ROADMAP.md) tracks the physical checks needed before changing the slice specifications.
+
 ### Sideways tilt comparison
 Tilt-check.csv compares the 2U and 2V openings on each side of the PCB. At each bore-center Z, sample the inner wall across X at 0.01 mm spacing. At 15° of tilt, the uphill 2U opening sat about 10.42 mm above that section’s low point. At 30° it was about 20.3 mm high. At 10°, 15°, 20°, 30° and 45° either way, the downhill opening in each 2V pair spans the local low point.
 
