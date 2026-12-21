@@ -11,6 +11,7 @@
 | Review the fit | [Component clearances](2V/SignalSnagger-2V-Clearances.csv) and [drainage comparison](2V/Tilt-check.csv). Filter for **Fitted** before assessing clearances. Optional hardware may interfere. |
 | Slice a prototype | [Slice specifications](2V/SignalSnagger-2V-Slice-Specifications.pdf), [PrusaSlicer projects and STL meshes](2V/Print/), [per-job estimates](2V/Print/Slice-results.csv). Use both 2V halves. |
 | Inspect the print order | [Interactive playback](2V/print-sequence.html) and [MP4](2V/SignalSnagger-2V-Print-Sequence.mp4). The slider follows the deposition sequence. The last view shows the parts after manual cleanup. |
+| Prepare a handoff | Follow the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist). The supplied projects target the MK3S. The [MK3 projects](../../Docs/enclosure-study/ROADMAP.md) are planned. |
 
 The assembly contains the recovered Rev 0.4 PCB with 187 fitted references, the battery, leads, antenna and controls. P201 has six bare programming pads. The KiCad file on the parent branch differs from the [board used for fit checks](../../Docs/enclosure-study/rod-receiver-2V.md#board-and-copper). Recheck the mechanical interfaces if the PCB changes.
 

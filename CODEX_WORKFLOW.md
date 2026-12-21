@@ -49,6 +49,41 @@
 - Treat all compiler, linter, documentation, policy, and build warnings as
   failures unless a narrow waiver is documented.
 
+## Enclosure print verification checklist
+
+Use this checklist for each SignalSnagger enclosure handoff, including
+revisions and printer changes. Copy it into the handoff notes and record
+the results for the files the recipient will receive. Label incomplete
+packages **design review only** and identify the outstanding checks.
+
+- [ ] **Match the hardware.** Identify the enclosure revision, PCB revision
+  and layout, sense switch positions, encoder bushing and shaft length.
+  Check the wheel and cover against the actual parts. Flag any differences
+  between the test hardware and the design.
+- [ ] **Confirm the printer.** Record the printer model, nozzle diameter,
+  usable build volume, sheet, filament and slicer version. Confirm the
+  selected printer preset matches the recipient's machine.
+- [ ] **Bundle the matching files.** Include the FreeCAD assembly, drawings,
+  slice specifications and configured 3MF projects for every print job.
+  Verify the actual attachments or download contents against the file list
+  and quantities. Include the files referenced by the instructions and
+  tell the recipient to open each 3MF as a project.
+- [ ] **Reopen and slice each delivered 3MF.** Open it as a project in a
+  fresh slicer session. Verify scale, bed face, orientation, first and
+  subsequent layer heights, infill, brim, supports and local modifiers.
+  Resolve slicer errors and unwaived warnings before handoff.
+- [ ] **Check the complete print envelope.** Inspect the first layer and
+  full preview. Check bed contact, lifting risks, unsupported spans and
+  support removal. Confirm the part, skirt, brim and supports fit the bed
+  and the complete job stays within the machine's travel limits.
+- [ ] **Measure the sliced fit.** Check all PCB seat pairs against the board
+  thickness, switch alignment, encoder clearance, mating seams, latch and
+  drain openings. Record those results with the job estimates and list
+  physical tests still pending. Repeat affected checks after changes.
+
+See the [2S handoff findings](Docs/enclosure-study/rod-receiver-2V.md#lessons-from-the-2s-handoff)
+and [enclosure roadmap](Docs/enclosure-study/ROADMAP.md) for the rod receiver.
+
 ## Firmware boundaries
 
 - Put platform-neutral validation and state logic in small modules exercised by
