@@ -61,4 +61,5 @@ __pycache__/
 !/output/rod-receiver/2V/Print/Slice-results.csv
 !/output/rod-receiver/2V/SignalSnagger-2V-Clearances.csv
 !/output/rod-receiver/2V/Tilt-check.csv
+!/output/rod-receiver/studies/2V-MK3-review/MK3-slice-results.csv
 !/output/rod-receiver/studies/2V-rear-support/Rear-2V-Slice-Comparison.csv
