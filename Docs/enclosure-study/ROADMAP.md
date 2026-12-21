@@ -1,5 +1,14 @@
 # SignalSnagger enclosure roadmap
 
+## 80m rod receiver · MK3 print projects for Jerry
+
+**Pending printer and hardware confirmation.** The [2S review](rod-receiver-2V.md#lessons-from-the-2s-handoff) showed the Original Prusa i3 MK3 preset. The [matched 2V projects](../../output/rod-receiver/2V/Print/) target the MK3S. Keep that reference set intact.
+
+- [ ] Confirm Jerry's actual printer model, nozzle, sheet, PETG and PrusaSlicer version. Identify his PCB layout, sense switch locations, encoder bushing and shaft length. Resolve or flag any mismatch with the 2V hardware before a fit trial.
+- [ ] Prepare a separate **2V MK3** set of configured 3MFs for the rear, front, battery door, matching thumbwheel, blade clamp and recessed button. Specify two button prints. Start with the flat rear on its battery rim, long axis along X. Preserve the part-specific layer heights, brims and supports, including two drain blockers per shell. Keep experimental support layouts separate.
+- [ ] Reopen and slice all six projects using the confirmed MK3 profile. Record each job's footprint, height, mass and time. Compare all four PCB seat gaps with the 1.640 mm MK3S reference and check that all four drains remain clear. Investigate differences before recommending a print.
+- [ ] Complete the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) on the actual package. Include the matched FreeCAD assembly, drawings, MK3 slice notes and projects. Link the verified package and results here. Record physical fit and print observations separately.
+
 ## 80m rod receiver · Reduce rear chassis support material
 
 **Status — Slicer comparison complete. Physical trials pending.** Keep the [matched 2V print set](../../output/rod-receiver/README.md) as the reference. The goal is to reduce PETG and cleanup time per usable rear while preserving fit, surface quality and reliable printing.

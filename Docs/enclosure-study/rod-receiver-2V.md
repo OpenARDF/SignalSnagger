@@ -96,6 +96,19 @@ The clearance register covers 187 fitted, 21 optional and one alternate referenc
 
 Use the 2V slice specifications and matched 3MF files. Printed fit and real drainage need physical checks.
 
+### Lessons from the 2S handoff
+
+The December 20, 2026 review package included the 2S FreeCAD assembly and two PDFs. Page 2 of the print guide referred to configured projects that were absent from the package. The recipient loaded an STL in PrusaSlicer 2.9.8. An STL carries geometry alone. [Opening a saved 3MF as a project](https://help.prusa3d.com/article/saving-projects-as-3mf_1773?product=mk3) restores the layout, settings and modifiers together.
+
+| Observation | Finding for future deliveries |
+| --- | --- |
+| The rear measured 107.00 × 212.17 mm on a [250 × 210 mm MK3 bed](https://blog.prusa3d.com/how-to-print-maps-terrains-and-landscapes-on-a-3d-printer_29117/). PrusaSlicer reported an object outside the print area. | The long axis exceeded Y travel by 2.17 mm. A 45° turn in the bed plane reproduced the corrected 172.73 × 172.59 mm footprint at 100% scale. The error cleared before supports or brim were enabled. Keep the battery rim down and the long axis along X in the supplied project. No scaling or chassis redesign was needed. |
+| The initial preview had supports off and no brim. The final slice used supports everywhere and a brim to reduce edge lift. | The screenshots show one explicit error and a successful slice. They do not establish a successful print. The modified MK3 0.15 mm Quality preset with 15% infill gave 111.59 g and 10 h 51 min for 2S. The screenshots do not give the final layer schedule or brim width. |
+| An earlier printed cover section left a gap of about 2 mm with the threaded encoder installed. A contact mark located the interference at the bore lip. Relieving it let the cover seat and the wheel turn and click. | Check the installed bushing height and diameter as well as the encoder body. The [2V cover and wheel](#wheel-and-splash-guards) still need a fit test with the chosen shaft and bushing. |
+| Photos of the older test board placed its sense switches roughly 15 mm closer to the jack than the openings in the earlier print. | Identify the board before judging the case. Keep the [Rev 0.4 switch locations](#captive-sense-buttons) for 2V and compare them with the physical board before printing a full set. |
+
+The [2V rear project](../../output/rod-receiver/2V/Print/01-Integrated-rear.3mf) already places the 212.17 mm length along X. Its [MK3S slice](../../output/rod-receiver/2V/Print/Slice-results.csv) spans 229.23 × 128.48 mm including skirt, brim and supports. It uses a 0.20 mm first layer, 0.10 mm subsequent layers, 20% infill, a 5 mm brim and automatic supports everywhere at a 20° threshold. Preserve the two drain blockers on each shell and recheck all four [PCB seat gaps](#board-and-copper) after changing profiles. Follow the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before delivery.
+
 ### Rear chassis print orientation
 The [rear support study](../../output/rod-receiver/studies/2V-rear-support/README.md) compares the specified print with flat Snug supports and two 25° alternatives. The flat 5 mm trial preserves the shell toolpaths and saves an estimated 13.41 g per rear. The [enclosure roadmap](ROADMAP.md) tracks the physical checks needed before changing the slice specifications.
 
