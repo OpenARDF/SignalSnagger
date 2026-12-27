@@ -1,5 +1,16 @@
 # SignalSnagger enclosure roadmap
 
+## Next investigation · Modular antenna compartment for the 80m receiver
+
+**Proposed study.** Can one receiver chassis accept several ferrite rod lengths while reducing support material and cleanup? Keep the PCB, controls, battery box and central mounting dimensions common. Choose the antenna module during kit assembly. It may be permanently attached.
+
+Robert's December 2026 print trials showed that removing long supports scarred both 2W shells. His split V2 prototype held together, but the populated CAD comparison revealed two conflicts. Two cap pin heads overlap the trial winding by about 0.28 mm. Two battery box pins and their mounts interfere with the rod and shield. Inspect the samples alongside the model before choosing a joint.
+
+- [ ] **Compare two layouts.** Try the antenna compartment alone as the add-on, then try joining it to a separately printed standard battery box before mounting both to the grip. Compare flat printing faces for the rear chassis, front cover, battery box and antenna housing with its own lid. Separating the antenna alone leaves the battery box and raised encoder collar as obstacles to printing the shells flat. Evaluate a separate splash collar.
+- [ ] **Vary the rod length in FreeCAD.** Start with the [101 mm rod and its supports](rod-receiver-2V.md#rod-and-shield-without-a-partition), then try a shorter and a longer rod. Keep the joint and measuring-tape support centered. Check the end caps, winding, open copper shield, liner and accessible wire routes for each length.
+- [ ] **Test the joint first.** Print a short section of a wide sliding interlock with positive retention. Check for lifting, rocking and wire pinching. Keep fasteners clear of the antenna cavity and avoid adding magnetic hardware.
+- [ ] **Decide whether to adopt it.** Compare support weight, print and assembly time, cleanup, warping and finish against the integrated 2W design on the same printer. Verify populated fit, latch action, splash protection, drainage, antenna tuning and directional response. Record the tradeoffs and follow the [print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before changing the reference print set.
+
 ## 80m rod receiver · MK3 print projects for Jerry
 
 **Design review only.** All six 2V projects sliced on the MK3 preset with a 0.4 mm nozzle. Jerry's [2S screenshots](rod-receiver-2V.md#lessons-from-the-2s-handoff) show that preset, while earlier G-code specified MK3S and 0.4 mm. Confirm the installed hardware before selecting either set for a print.
