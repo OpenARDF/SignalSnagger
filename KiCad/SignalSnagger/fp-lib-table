@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SignalSnagger_Legacy")(type "KiCad")(uri "${KIPRJMOD}/SignalSnagger_Legacy.pretty")(options "")(descr "Legacy SignalSnagger PCB footprints"))
+)

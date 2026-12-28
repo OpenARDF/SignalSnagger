@@ -1,0 +1,233 @@
+(footprint "Crystal_SMD_TXETCLSANF-4Pin"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Abracon Miniature Ceramic Smd Crystal ABM3C http://www.abracon.com/Resonators/abm3c.pdf, 5.0x3.2mm^2 package")
+	(tags "SMD SMT crystal")
+	(property "Reference" "REF**"
+		(at 0.02 2.375 0)
+		(layer "F.SilkS")
+		(uuid "4bc72190-762a-42a6-a969-bd0aeb679f87")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Crystal_SMD_TXETCLSANF-4Pin"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(uuid "834522c7-e267-4bfb-9e18-9e24cb8f6c98")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "65f52a45-7108-4c0c-b669-2e2d8a3e352e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "XTAL OSC TCXO 25.0000MHZ SNWV"
+		(at 230.51 -39.79 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50bbe91b-e63b-401f-b0db-c0bbb4298da6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.01 -1.42)
+		(end -1.81 -1.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4ab47256-652c-40af-a3ff-b0aa34fcb536")
+	)
+	(fp_line
+		(start -2 1.4)
+		(end -2 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c06a38b3-d260-4f74-a24b-da200b6c4e96")
+	)
+	(fp_line
+		(start -1.81 -1.64)
+		(end 1.81 -1.61)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "250c0113-75a7-44ef-a9b2-fb162bd446f8")
+	)
+	(fp_line
+		(start -1.8 1.6)
+		(end -2 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "83016db0-f690-4c9b-9487-b5a0294f41f7")
+	)
+	(fp_line
+		(start 1.79 1.59)
+		(end -1.8 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a56ec49f-dbe0-408c-8b33-079ed97b1fe9")
+	)
+	(fp_line
+		(start 1.81 -1.61)
+		(end 2.01 -1.41)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d857235e-f907-4e5b-9f3f-11fb3bb95b19")
+	)
+	(fp_line
+		(start 1.99 1.39)
+		(end 1.79 1.59)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7cfd19ff-e28d-4fc1-b283-abf9b357d510")
+	)
+	(fp_line
+		(start 2 -1.4)
+		(end 2 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4a50fd82-91b2-4f26-bb04-4e5a826fe229")
+	)
+	(fp_circle
+		(center -2.21 1.79)
+		(end -2.21 1.67)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "a08073c3-e1fc-41dc-a19b-ede03321166e")
+	)
+	(fp_line
+		(start -2.5 -2.1)
+		(end -2.5 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7846c688-8439-4ebd-b4cb-33605f1a8c26")
+	)
+	(fp_line
+		(start -2.5 2.1)
+		(end 2.5 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "74c827f3-bacf-4d7c-b715-d2595536ba2d")
+	)
+	(fp_line
+		(start 2.5 -2.1)
+		(end -2.5 -2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "14edbba1-0453-4c22-8d59-8fffa7f7f5c4")
+	)
+	(fp_line
+		(start 2.5 2.1)
+		(end 2.5 -2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0201d9fc-7fd7-4974-9f6a-03d79c93bf1e")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "4c64bf08-15a5-49e3-8bdf-11610156f848")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.15 0.85)
+		(size 1 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e2f59eb7-a13f-4c9e-8625-38ef18ce6af6")
+	)
+	(pad "2" smd rect
+		(at 1.15 0.85)
+		(size 1 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "bfab6d6c-b164-46fe-90b3-256e3b330d73")
+	)
+	(pad "3" smd rect
+		(at 1.15 -0.85)
+		(size 1 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "227c619e-e6ba-4b0c-8a23-e3ab3aee9af2")
+	)
+	(pad "4" smd rect
+		(at -1.15 -0.85)
+		(size 1 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0d19484b-39b2-4a50-b3c8-33496c8ede9e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

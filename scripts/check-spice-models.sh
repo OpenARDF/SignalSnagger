@@ -53,25 +53,26 @@ done <<'MODELS'
 Q101 SS_SMMBT2222ALT1G
 Q102 SS_SMMBT2222ALT1G
 Q103 SS_SMMBT2222ALT1G
-Q104 SS_SMMBT2222ALT1G
-Q105 SS_SMMBT2222ALT1G
 T101 SS_PWB_4_CLC
+U101 SS_MIC6211_BIAS
 U102 SS_PI5C3253
 U103 SS_REF4132B25
 U104 SS_DG9422E
 U105 SS_DG9422E
+U106 SS_MCP4726_FIXED
 U201 SS_AVR128DA48_PASS_44K1
 U202 SS_SI5351_QSD
+U301 SS_DG9422E
 U302 SS_TS912_DUAL
+U303 SS_MCP4018_50K
 U304 SS_LM386_1
 U901 SS_TS912_DUAL
 U902 SS_LM386_1
+U903 SS_MCP4018_50K
 RV101 SS_POT_10K
-RV302 SS_POT_100K
-RV901 SS_POT_100K
 D301 SS_MSS1P4_M3
 MODELS
 
-echo "SPICE model assignments verified for 20 references."
+echo "Rev 0.4.1 SPICE model assignments verified for 21 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
 echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."

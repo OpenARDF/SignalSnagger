@@ -31,8 +31,10 @@ measurements.
 - Correlate gain, bandwidth, noise figure, compression, intermodulation, switch
   feedthrough, and audio clipping against representative hardware measurements.
 - Model component tolerances and temperature with corner and Monte Carlo runs.
-- Add both I and Q ADC channels, exact sample timing, quantization, DAC behavior,
-  decimation, filtering, demodulation, AGC, and other firmware DSP.
+- Capture both analog I and Q. Model the current firmware's amplified-I ADC
+  input, sample timing, quantization, DAC behavior, decimation, filtering and
+  gain control. Treat dual-channel sampling and new demodulation as SDR
+  architecture experiments.
 - Establish automated reference simulations and acceptance tolerances for
   sensitivity, selectivity, dynamic range, and audio output.
 - Add a receiver-only simulation harness (or simulation variants) that excludes
@@ -41,3 +43,80 @@ measurements.
 
 Stage 2 is complete only when simulation-to-hardware differences are recorded
 for named test conditions; a converged simulator run alone is not validation.
+
+## Rev 0.4.1 RF-to-headphone case
+
+The recovered design uses the KiCad source files from commit
+`16ff2ecedc4102a43dab44f5bf945d58782689b9`, tagged
+`archive/development2-pre-cleanup-2026-10-19`. The local SPICE fields
+annotate the recovered symbols for simulation. The [0.4.1 board and schematic](../KiCad/SignalSnagger/README.md) include the
+ADC bias network. The Gerber files and HTML parts list predate that change.
+Regenerate them from the reviewed design before fabrication.
+
+Use KiCad **9.0.4**. On macOS the harness defaults to the KiCad 9 app in
+`/Applications/KiCad`. For another install, set `KICAD_CLI` to the 9.0.4
+executable. Run `just spice-check` to verify the assignments and
+`just receiver-sim` for the default 10 µV peak tone. For a separate test
+with a larger input, run `just receiver-sim 100`. The run also needs
+standalone ngspice, Python 3.8+ and the C++ compiler used by `just test`.
+
+The stimulus at J105 is 3.6008 MHz with a 50 Ω source and a 3.6000 MHz LO.
+This conducted test bypasses the antenna and sense path. The RF deck
+includes the recovered U106 DAC and U101 bias circuit. U106 is fixed at
+code 1024 with a 5 V supply reference. The 32 Ω headphone load is driven
+through U303 at tap 64 and the U304 audio stage. The fixture selects
+digital audio with the U301 analog Q feed off.
+
+The 12-bit ADC samples `I_ADC` at 48 ksample/s with a 2.048 V reference.
+C227 (2.2 µF) couples the U901B output to that node. R217 (14.7 kΩ) and
+R218 (10.2 kΩ) set the bias from the 2.5 V `Vref` to GNDD. They replace
+the archived R918/R919 I-channel divider. The Q channel retains its
+divider and C304. The host helper runs the existing firmware's neutral-gain,
+filter-off direct path to the 10-bit DAC. Each run saves the schematic
+netlist, decks, logs, ADC/DAC codes, I/Q samples, headphone waveform and
+`summary.json` under `build/`.
+
+The run starts from a settled DC operating point. It uses ideal ADC sampling
+and fixed device control settings. Bench correlation is required for RF gain
+versus U106 code, actual ADC noise and loaded audio output.
+
+## Refine and validate the model
+
+1. Correlate the first tone against measurements at I/Q, the DAC and the
+   loaded headphone output. Add a tone at the opposite LO offset to check
+   quadrature phase and polarity. Record fixture, input power, gain, filter
+   setting, supply, load, board revision and firmware revision. Reserve an
+   independent set of bench captures for validation.
+2. Measure the transformer and loop/sense network with a calibrated VNA.
+   Use scikit-rf to remove fixture effects where needed and fit a passive
+   SPICE model if a lumped equivalent cannot reproduce measured loss and
+   phase. Add antenna orientation and coupling after the conducted-path case.
+3. Use short switching-level ngspice runs for conversion, overload, and
+   deterministic spurs. Use SciPy for spectral analysis and correlation of a
+   faster complex-baseband model, calibrated against those runs and bench
+   data. Extend the C++ harness to the firmware's 12 kHz filtered path and
+   detector before using it for longer CW tests and ADC architecture sweeps.
+4. Validate headphone noise and sensitivity separately with the input
+   termination and output bandwidth recorded. Ordinary operating-point
+   SPICE noise analysis is limited to linearized stages. Use measured
+   receiver noise to account for noise folding in the clocked detector.
+   Evaluate Xyce harmonic balance on a small two-tone detector deck if
+   transient runtime or spur validation becomes limiting. Consider a
+   periodic-noise solver if unexplained mixer noise limits the design.
+
+## GNU Radio replay on macOS
+
+The case exports DC-removed complex ADC-input I/Q voltages in `iq.cf32` and records
+the sample rate, center frequency, voltage units, and removed offsets in
+`iq.json`. These are interleaved little-endian float32 I and Q samples at
+48 ksample/s. Install GNU Radio separately, then set up a Companion flowgraph
+using a complex File Source with this file and its recorded sample rate.
+Use the stream for spectrum inspection or a candidate SDR DSP chain, and
+compare its output with the same input vectors from the host firmware model.
+For firmware parity, account for the recorded DC offset, reproduce ADC clipping
+and quantization, and use the actual I-channel processing and sample timing.
+GNU Radio supplies the streaming DSP portion. The ngspice decks supply the
+analog receiver and loaded headphone response.
+
+- [GNU Radio for Apple Silicon](https://formulae.brew.sh/formula/gnuradio)
+- [GNU Radio File Source](https://wiki.gnuradio.org/index.php/File_Source)

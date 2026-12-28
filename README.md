@@ -19,6 +19,8 @@ The custom Polycase KT-70 cover requires a continuous 45° exterior bevel around
 
 <b>Electronics Design</b>
 
+[Review the 0.4.1 KiCad project and outstanding checks](KiCad/SignalSnagger/README.md) · [Schematic PDF](Schematic.pdf). The archived Gerber files and HTML parts list predate this layout.
+
 The electronics design is optimized to avoid part obsolescence and to provide high performance. SignalSnagger uses a Software Defined Radio design, utilizing a quadrature sampling detector to provide high dynamic range and to maximize software-upgradable features. A 25-MHz processor capable of sampling the baseband signal can filter and process the audio to achieve reliable signal strength indication and signal detection and supports DSP algorithms to achieve unparalleled SNR performance to detect weak signals deep in the noise.
 
 <b>Free and Open Design</b>

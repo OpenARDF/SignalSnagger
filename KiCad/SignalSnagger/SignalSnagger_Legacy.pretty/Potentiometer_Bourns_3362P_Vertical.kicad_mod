@@ -1,0 +1,255 @@
+(footprint "Potentiometer_Bourns_3362P_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Potentiometer, vertical, Bourns 3386P, https://www.bourns.com/pdfs/3386.pdf")
+	(tags "Potentiometer vertical Bourns 3386P")
+	(property "Reference" "REF**"
+		(at 4.67 1.37 270)
+		(layer "F.SilkS")
+		(uuid "3c5980d3-a1f4-46d7-91e1-3ab1d6e96632")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Potentiometer_Bourns_3362P_Vertical"
+		(at 0 9.95 0)
+		(layer "F.Fab")
+		(uuid "d262eba6-5b43-4c4b-986d-fd4306755089")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "05cac35b-cf38-4150-a6d2-bb5e0396fe18")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" "TRIMMER 10K OHM 0.5W PC PIN TOP"
+		(at 19.06 -176.66 90)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "d1ded672-021c-4720-9b0c-2a49d722a85f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.53 -3.3)
+		(end -3.53 3.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aef2c9e0-8e6d-4780-bb61-a1578acd39df")
+	)
+	(fp_line
+		(start -3.53 -3.3)
+		(end 3.53 -3.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "090b236f-aed2-4ed3-96e6-1dcc7d614a27")
+	)
+	(fp_line
+		(start -3.53 3.3)
+		(end 3.53 3.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96649ee8-01b6-4085-8c1e-7a22da375faf")
+	)
+	(fp_line
+		(start 3.53 -3.3)
+		(end 3.53 3.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c43319b5-8316-4297-9228-4791f9edc43f")
+	)
+	(fp_line
+		(start -4.14 -3.92)
+		(end -4.14 3.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6d76b69f-13fd-4d71-a5b4-e26d6a201478")
+	)
+	(fp_line
+		(start -4.14 3.92)
+		(end 4.11 3.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "92697777-e8e2-4ccd-aa0a-406f9e3ca1b8")
+	)
+	(fp_line
+		(start 4.11 -3.92)
+		(end -4.14 -3.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9215d1f8-f6d2-4f22-9a53-77072f7d5d87")
+	)
+	(fp_line
+		(start 4.11 3.92)
+		(end 4.11 -3.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d9c9f66c-5314-4d63-8445-f46f976fe406")
+	)
+	(fp_line
+		(start -3.89 -3.665)
+		(end -3.89 3.665)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7531f7b1-26b9-4496-bc67-9c04a3814083")
+	)
+	(fp_line
+		(start -3.89 3.665)
+		(end 3.86 3.665)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "301ddb52-7aa7-4d21-829d-3b0604718d7b")
+	)
+	(fp_line
+		(start -0.001 1.56)
+		(end 0 -1.559)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "342ff0de-02e9-46ba-b77f-72d16700e4e9")
+	)
+	(fp_line
+		(start -0.001 1.56)
+		(end 0 -1.559)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5ef156ac-d63c-4dee-9b95-8c2c34b6235b")
+	)
+	(fp_line
+		(start 3.86 -3.665)
+		(end -3.89 -3.665)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6e56869a-4980-4be5-99cc-604254cea306")
+	)
+	(fp_line
+		(start 3.86 3.665)
+		(end 3.86 -3.665)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c39738c7-f989-47b6-9299-fd56155b3713")
+	)
+	(fp_circle
+		(center -0.001 0)
+		(end 1.574 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5178afd9-61a8-4ad9-8160-95e57d88b3be")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 4.97 0.41 270)
+		(layer "F.Fab")
+		(uuid "24127831-e535-444d-bf49-e1cfa106c755")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 2.54)
+		(size 1.3 1.3)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5e6f3146-8d81-4d38-9225-40a455fd4f1f")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.3 1.3)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "638adb59-fed5-4154-842a-46588eb61554")
+	)
+	(pad "3" thru_hole circle
+		(at 0 -2.54)
+		(size 1.3 1.3)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ceaeee5b-640f-4f2e-ac66-6241776bdde7")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3362P_Vertical.wrl"
+		(offset
+			(xyz 0.3 0 4.8)
+		)
+		(scale
+			(xyz 0.4 0.4 0.4)
+		)
+		(rotate
+			(xyz 90 0 180)
+		)
+	)
+)
