@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · Compass mounting options</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+</style>
+</head>
+<body>
+<div id="ss-compass-2v">
+<style>
+#ss-compass-2v{--ink:var(--foreground);--paper:var(--background);--edge:color-mix(in srgb,var(--ink) 52%,var(--paper));--part:color-mix(in srgb,var(--ink) 6%,var(--paper));--side:color-mix(in srgb,var(--ink) 13%,var(--paper));--rod:var(--viz-series-2);--arm:var(--viz-series-1);--deck:color-mix(in srgb,var(--arm) 17%,var(--paper));--rib:color-mix(in srgb,var(--arm) 32%,var(--paper));color:var(--ink)}
+#ss-compass-2v svg{display:block;width:100%;overflow:hidden}
+#ss-compass-2v svg *{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#ss-compass-2v .ss-key{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px}
+#ss-compass-2v .ss-band{margin:10px 0}
+#ss-compass-2v .ss-results{display:flex;gap:8px 20px;flex-wrap:wrap}
+#ss-compass-2v .ss-results span{display:inline-block}
+</style>
+<h3>2V compass placement</h3>
+<div class="viz-controls ss-band" role="group" aria-label="Arm position">
+<button type="button" class="btn" data-arm="rear" aria-pressed="true">Rear fork</button>
+<button type="button" class="btn" data-arm="end" aria-pressed="false">Rod end</button>
+<button type="button" class="btn" data-arm="angled" aria-pressed="false">Angled arm</button>
+</div>
+<div class="viz-row text-small">
+<span><i class="ss-key" style="background:var(--arm)"></i>Removable mount</span>
+<span><i class="ss-key" style="background:var(--rod)"></i>Ferrite axis &amp; 0° mark</span>
+</div>
+<svg role="img" aria-label="Upright 2V receiver and level compass" id="ss-geometry"></svg>
+<div class="viz-row text-small text-muted">Concept · Ø50 mm example dial · Steel blade shown shortened</div>
+<label class="form-label ss-band" for="ss-length">Pivot offset beyond housing &nbsp;<output class="tabular-nums" for="ss-length" id="ss-dim">150 mm</output>
+<input class="form-range" type="range" id="ss-length" min="75" max="200" value="150" step="5"></label>
+<div class="text-small text-muted">Approximate horizontal distances from pivot to component envelopes</div>
+<div class="ss-results tabular-nums" aria-live="polite" id="ss-distances"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ss-compass-2v'),svg=root.querySelector('svg'),slider=root.querySelector('input'),buttons=[...root.querySelectorAll('[data-arm]')];
+const ink='var(--ink)',edge='var(--edge)',paper='var(--paper)',part='var(--part)',side='var(--side)',arm='var(--arm)',deck='var(--deck)',rib='var(--rib)',rod='var(--rod)';
+const pi=Math.PI,c=Math.cos(.73),s=Math.sin(.73),e=.61,h=Math.sqrt(1-e*e);
+let mode='rear';
+function render(){
+ const reach=Number(slider.value),rear=mode==='rear',end=mode==='end',diag=mode==='angled';
+ const cx=rear?0:end?53.545+reach:53.545+reach/Math.SQRT2;
+ const cz=rear?-33.7-reach:end?-4:-33.7-reach/Math.SQRT2;
+ const display=['Rear fork','Rod end','Angled arm'][['rear','end','angled'].indexOf(mode)];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arm===mode)));
+ root.querySelector('output').textContent=reach+' mm';
+ const w=Math.max(270,Math.floor(svg.getBoundingClientRect().width)),small=w<490;
+ const p=(x,y,z)=>[x*c-z*s,e*(x*s+z*c)-y*h];
+ let marks='',bounds=[];
+ function shape(points,fill=paper,stroke=edge,sw=1,close=true){
+  const a=points.map(pt=>p(...pt));bounds.push(...a);
+  marks+='<path d="M'+a.map(pt=>pt.map(v=>v.toFixed(2)).join(' ')).join('L')+(close?'Z':'')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ }
+ function line(a,col=edge,sw=1){shape(a,'none',col,sw,false)}
+ function box(x0,x1,y0,y1,z0,z1,f=part,t=paper,r=side,outline=edge){
+  shape([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],r,outline);
+  shape([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],f,outline);
+  shape([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],t,outline);
+ }
+ function flat(x,z,y,r,a){return [x+Math.cos(a)*r,y,z+Math.sin(a)*r]}
+ function disk(x,z,y,r,f,st=edge,width=1){shape(Array.from({length:80},(_,i)=>flat(x,z,y,r,pi*i/40)),f,st,width)}
+ function wheel(z,r,f){
+  shape(Array.from({length:96},(_,i)=>[r*Math.cos(pi*i/48),36.94+r*Math.sin(pi*i/48),z]),f)
+ }
+ function beam(a,b,r0,r1){
+  const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
+  const point=(v,q,y)=>[v[0]-dz/l*q,y,v[1]+dx/l*q];
+  for(const side of [-1,1])shape([point(a,side*r0,86),point(b,side*r1,86),point(b,side*r1,94),point(a,side*r0,94)],rib,arm);
+  shape([point(a,r0,94),point(b,r1,94),point(b,-r1,94),point(a,-r0,94)],deck,arm);
+  line([point(a,0,94),point(b,0,94)],arm,.7)
+ }
+ function saddle(x){box(x-6,x+6,74,94,-12,-7,rib,deck,rib,arm);box(x-6,x+6,90,94,-12,5,rib,deck,rib,arm)}
+ function dial(){
+  disk(cx,cz,88,29,rib,arm);
+  disk(cx,cz,94,29,deck,arm,1.35);
+  disk(cx,cz,97,25,paper,edge);
+  for(let i=0;i<36;i++){
+   const a=pi*i/18;line([flat(cx,cz,97,i%9===0?18.5:i%3===0?20:22.45,a),flat(cx,cz,97,24.1,a)],i===0?rod:edge,i%9===0?1.7:.7)
+  }
+  const needle=-.93;
+  for(const [a,f] of [[needle+pi,side],[needle,'var(--red)']]){
+   shape([flat(cx,cz,97,19,a),flat(cx,cz,97,3.2,a+pi/2),flat(cx,cz,97,3.2,a-pi/2)],f,f)
+  }
+  disk(cx,cz,97,2,ink,ink);
+  shape([[cx+20,97,cz],[cx+28,97,cz-3],[cx+28,97,cz+3]],rod,rod);
+  line([[cx+28,97,cz],[cx+36,97,cz]],rod,1.5)
+ }
+ if(rear){
+  for(const x of [-46,46]){
+   beam([x,-8],[x,-42],5.8,5);
+   beam([x,-42],[0,cz+23],5,6)
+  }
+  beam([-46,-42],[46,-42],4.5,4.5);dial()
+ }
+ if(diag){beam([46,-8],[46,-42],6,6);beam([46,-42],[cx,cz],8,7.5);dial()}
+ box(-38,38,66.1,112.1,-33.7,-28.5,side,part,side);
+ box(-38,38,66.1,112.1,-28.5,-9,part,part,side);
+ box(-25.4,25.4,-69.9,69.8,-10,10.4);
+ box(-11.3,12.1,-58.4,-14.2,10.4,10.8,side,side);
+ for(let i=0;i<4;i++)line([[-8,-21-i*9,11],[8,-21-i*9,11]],edge,.8);
+ box(25.4,26.1,33.9,40,-2.5,3,part,part,side);
+ wheel(13.8,25.4,side);
+ for(let i=0;i<48;i++){
+  const a=pi*i/24,b=a+pi/24;
+  const f=(a,z)=>[Math.cos(a)*25.4,36.94+Math.sin(a)*25.4,z];
+  if(Math.cos(a)*s*e+Math.sin(a)*h>=0)shape([f(a,13.8),f(b,13.8),f(b,26.43),f(a,26.43)],side,edge,.65)
+ }
+ wheel(26.43,25.4,part);wheel(26.5,20.6,paper);wheel(26.6,3,side);
+ box(-53.455,53.545,69,90.45,-10,15);
+ line([[-50.45,80.2,15.05],[50.54,80.2,15.05]],rod,2.35);
+ line([[45.5,83,15.05],[50.54,80.2,15.05],[45.5,77.4,15.05]],rod,1.55);
+ box(-10,10,90.46,142,-5,.5);
+ shape([[-9,102,2],[9,102,2],[9,166,2],[3,163,2],[-3,168,2],[-9,165,2]],side);
+ box(-8,8,104.2,141.2,2,5.7,part,part,side);
+ for(const y of [110,135])box(-2.4,2.4,y-2.4,y+2.4,5.7,7.5,side);
+ if(rear)saddle(-46);
+ saddle(46);
+ if(end){beam([46,-4],[cx,-4],8,6.5);dial()}
+ const xs=bounds.map(a=>a[0]),ys=bounds.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),x1=Math.max(...xs),y1=Math.max(...ys);
+ const scale=Math.min((w-(small?48:108))/(x1-x0),(small?288:330)/(y1-y0),1.85);
+ const H=Math.ceil((y1-y0)*scale+34),left=(w-(x1-x0)*scale)/2-x0*scale-9,top=15-y0*scale;
+ svg.setAttribute('viewBox','0 0 '+w+' '+H);svg.setAttribute('height',H);
+ const label=p(cx+36,97,cz);
+ svg.innerHTML='<g transform="translate('+left+' '+top+') scale('+scale+')">'+marks+'</g><text x="'+(left+scale*label[0]+4)+'" y="'+(top+scale*label[1]+5)+'" fill="'+ink+'" font-size="13">0°</text>';
+ svg.setAttribute('aria-label',display+', compass level with zero parallel to the ferrite rod. Pivot offset '+reach+' mm.');
+ function dist(x0,x1,z0,z1){return Math.floor(Math.hypot(Math.max(x0-cx,0,cx-x1),Math.max(z0-cz,0,cz-z1)))}
+ const gaps=[['Ferrite',dist(-50.455,50.545,-5.9,6.9)],['Steel tape',dist(-9.1,8.9,.5,2.22)],['Battery & leads',dist(-32.2,23.8,-26.5,-3.23)]];
+ root.querySelector('#ss-distances').innerHTML=gaps.map(g=>'<span>'+g[0]+' <b>'+g[1]+' mm</b></span>').join('');
+ }
+ function restore(state){
+  const saved=state?.modelContent;
+  mode=['rear','end','angled'].includes(saved?.position)?saved.position:'rear';
+  slider.value=Number.isFinite(saved?.offsetMm)?saved.offsetMm:150;
+  render()
+ }
+ function save(){window.openai?.setWidgetState?.({modelContent:{position:mode,offsetMm:Number(slider.value)},privateContent:null})?.catch(()=>{})}
+ buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.arm;render();save()}));
+ slider.addEventListener('input',render);slider.addEventListener('change',save);
+ window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals && 'widgetState' in ev.detail.globals)restore(ev.detail.globals.widgetState)});
+ restore(window.openai?.widgetState);
+ new ResizeObserver(render).observe(root);
+})();
+</script>
+</body>
+</html>

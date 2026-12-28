@@ -56,3 +56,15 @@ __pycache__/
 # Exported BOM files
 *.xml
 *.csv
+
+# The rod enclosure tables record mechanical verification, separate from BOM exports.
+!/FreeCAD/rod-antenna/2V/Print/Slice-results.csv
+!/FreeCAD/rod-antenna/2V/SignalSnagger-2V-Clearances.csv
+!/FreeCAD/rod-antenna/2V/Tilt-check.csv
+!/FreeCAD/rod-antenna/studies/2V-MK3-review/MK3-slice-results.csv
+!/FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Slice-Comparison.csv
+!/FreeCAD/rod-antenna/2W/STEP/Parts.csv
+!/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-2W-Slice-Estimates.csv
+!/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Blockers.csv
+!/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Slice-results.csv
+!/FreeCAD/rod-antenna/studies/2W-folding-platform/SignalSnagger-2W-Clearances.csv

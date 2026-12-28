@@ -11,7 +11,11 @@ SignalSnagger is an 80-meter band radio orienteering (ARDF) direction-finding re
 
 <b>Mechanical Design</b>
 
-The mechanical design is optimized for simplicity, ruggedness, and ergonomic comfort. Left/right symmetry makes the receiver equally usable for left and right handers. Only the front knob (attached to a rotary encoder) extends beyond the walls of the chassis box, helping to minimize the risk of damage during transport or if dropped. Aside from the wires running to the battery, there is no point-to-point wiring - all connections are handled by PCB traces and parts mounted to the circuit board, eliminating unreliable point-to-point wiring. The headphone jack is on the bottom of the receiver, preventing water intrusion. The square antenna geometry makes for a stronger loop that can be readily fabricated using 3D printing. Switches for sense and configuration are recessed and immune to water penetration. The battery can be charged or replaced without opening the receiver chassis. If something breaks or wears out, all parts are readily available from online vendors, and the schematic diagram and BOM are provided, facilitating customer troubleshooting and repair.
+The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [recovered 0.4.1 PCB](https://github.com/OpenARDF/SignalSnagger/tree/a3d8c9b412b963943fb6abe67bdb6cda401c2533/KiCad/SignalSnagger) to check the enclosure geometry. The PCB in this branch predates the rod design. Physical fit, drainage and RF checks remain open.
+
+The [square-loop designs](Docs/enclosure-study/README.md) use a symmetrical grip for either hand, recessed controls and a separately accessible battery. The bottom-facing jack and recessed switches reduce direct splash exposure. Water resistance still needs testing. The schematic and BOM support troubleshooting and repair.
+
+The custom Polycase KT-70 cover requires a continuous 45° exterior bevel around the visible LCD opening and a 0.60 mm-deep lens recess on the inside. The lens bonds to the flat seat on a continuous 4 mm adhesive border. Carry both features into subsequent chassis drawings, CAD models and RFQs. [LCD window requirements](Docs/enclosure-study/README.md#required-lcd-window-for-the-custom-polycase-kt-70) · [Dimensioned machining drawing, sheet 2](output/pdf/signalsnagger-rev04-kt70-wide-window-rfq.pdf) · [Machined chassis STEP](output/models/signalsnagger-rev04-kt70-wide-window-rfq.step)
 
 <b>Electronics Design</b>
 
@@ -25,6 +29,50 @@ BOM: https://docs.google.com/spreadsheets/d/1Z3T1SeX6hfT8fjVtJgXu2S2YWHPFD_kywdS
 
 Also, check out SignalSnagger's sibling transmitter project: <a href="https://github.com/OpenARDF/SignalSlinger">SignalSlinger</a>.
 
+## KiCad development
+
+Use **KiCad 9.0.4** to edit and save the SignalSnagger schematic and PCB.
+On macOS, run this from the repository root to launch the KiCad 9 app explicitly
+when KiCad 10 is also installed.
+
+```sh
+open -n -a "/Applications/KiCad/KiCad.app" "$PWD/KiCad/SignalSnagger/SignalSnagger.kicad_pro"
+```
+
+Verify that this app is version 9.0.4 with
+`/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli version`.
+
+### Evaluate KiCad 10 on a disposable copy
+
+Use KiCad 10 for a second ERC/DRC review, JSON board statistics
+(`pcb export stats --format json`), SPICE netlist export and plotting, or
+prototyping a layout for a future revision. Use the full project directory so
+KiCad can load the project settings, child sheets, and local SPICE models.
+
+From the root of the KiCad collector checkout on macOS, copy the project and
+run DRC with freshly refilled copper zones and a schematic comparison.
+
+```sh
+kicad10="/Applications/KiCad 10/KiCad.app/Contents/MacOS/kicad-cli"
+trial_dir=$(mktemp -d /tmp/signalsnagger-kicad10.XXXXXX) &&
+  ditto "$PWD/KiCad/SignalSnagger" "$trial_dir/SignalSnagger" &&
+  "$kicad10" pcb drc --refill-zones --schematic-parity --severity-all --format json \
+    -o "$trial_dir/drc-refilled.json" "$trial_dir/SignalSnagger/SignalSnagger.kicad_pcb"
+```
+
+`--refill-zones` refills copper in memory. The command writes the JSON report
+and leaves the copied board file intact. To compare with the stored fills,
+repeat the command without `--refill-zones` and use a different report filename.
+In the 10.0.8 trial, the ground-zone clearance finding appeared with the
+stored fills and disappeared after refilling.
+
+Saving the trial schematic and PCB in the 10.0.8 format made both unreadable
+in 9.0.4. Both versions passed the receiver SPICE model check on the
+original-format copy, but upgrading child sheets individually introduced an
+annotation warning. Before migrating, keep a KiCad 9 copy and verify the saved
+hierarchy, ERC, DRC, and `just spice-check` on a migration copy from the KiCad
+collector.
+
 ## Firmware development
 
 Firmware source lives in
@@ -35,6 +83,7 @@ SignalSlinger, adapted for SignalSnagger's single AVR128DA48 target:
 - [Codex workflow](CODEX_WORKFLOW.md)
 - [Build environment](BUILD_ENVIRONMENT.md)
 - [Firmware safety invariants](FIRMWARE_SAFETY.md)
+- [Feature roadmap](Docs/feature-roadmap.md)
 - [Release workflow](RELEASE_WORKFLOW.md)
 
 Start repository work with `just --list`. Use `just check` for the complete
@@ -45,6 +94,15 @@ matching release ZIP with metadata, checksums, and programming guidance. The
 Si5351 quadrature strategy is experimentally established and must not be
 changed without focused regression tests and representative hardware
 measurements.
+
+Firmware and software topics integrate through `Development1`; KiCad and
+receiver-simulation topics integrate separately through `Development1-KiCad`.
+Each collector is promoted to `main` with its own cumulative pull request. Use
+`just branch-route-check <collector>` before topic work and `just
+collector-preflight <collector>` before promotion. `main` remains linear;
+collector pull requests use merge commits so topic and synchronized `main`
+ancestry are preserved. After a promotion, use `just collector-sync-check
+<collector>` on each focused synchronization topic before merging it.
 
 Every GitHub release follows the mandatory ordered process in
 [RELEASE_WORKFLOW.md](RELEASE_WORKFLOW.md), including a reviewed release commit,

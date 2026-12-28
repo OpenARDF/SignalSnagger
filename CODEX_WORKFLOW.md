@@ -3,12 +3,38 @@
 ## Branch discipline
 
 - Announce the current branch before editing.
-- `main` contains the deployed 0.38 release baseline and is the active
-  integration branch for this recovery and hardening effort.
+- `main` is the deployed, release-ready branch. Development work reaches it
+  only through a reviewed collector promotion pull request.
+- `Development1` is the firmware and software integration branch. Create
+  focused firmware, test, documentation, and general workflow topic branches
+  from a clean, synchronized `Development1`, and return them there after their
+  applicable gates pass.
+- `Development1-KiCad` is the separate KiCad and receiver-simulation
+  integration branch. Create schematic, PCB, footprint, symbol, and SPICE-model
+  topics from that branch and never merge pending KiCad work into
+  `Development1` merely to simplify promotion.
 - Start implementation on a focused `codex/<topic>` branch from a clean,
-  synchronized `main` unless the user explicitly requests otherwise.
+  synchronized collector branch unless the user explicitly requests otherwise.
+- Use `just branch-route-check Development1` or `just branch-route-check
+  Development1-KiCad` before topic work. Before promotion, use `just
+  collector-preflight <collector>` on the collector itself; the KiCad collector
+  preflight also runs the repository's `spice-check` gate.
 - Leave changes uncommitted and unpushed unless the user explicitly authorizes
-  those actions. Use a reviewed pull request for integration.
+  those actions. Use reviewed pull requests for normal topic integration.
+- Collect all approved firmware/software topics in `Development1`, then use one
+  cumulative `Development1` pull request to promote that set to `main`. Collect
+  KiCad/simulation topics in `Development1-KiCad` and promote them through a
+  separate pull request. Do not combine the two pending change sets.
+- `main` accepts squash or rebase pull requests and keeps a linear release
+  history. Collectors accept merge commits only: their integration history must
+  preserve topic ancestry and the exact `main` baseline instead of reproducing
+  equivalent file content under unrelated commits.
+- After either collector is promoted, fetch `origin`, create a focused sync
+  topic from each exact remote collector tip, and merge exact `origin/main`
+  into it with `--no-ff`. Run `just collector-sync-check <collector>`, then
+  merge the sync pull request with a merge commit. Do not rebase, squash, reset,
+  or force-push collectors. Finish both synchronizations before starting
+  another topic so their common baseline stays current.
 - Keep unrelated KiCad changes outside firmware commits. Use `just
   stage-preview` before `just stage-non-kicad` or `just commit-push`.
 
@@ -22,6 +48,41 @@
   `just release-preflight` for a release candidate.
 - Treat all compiler, linter, documentation, policy, and build warnings as
   failures unless a narrow waiver is documented.
+
+## Enclosure print verification checklist
+
+Use this checklist for each SignalSnagger enclosure handoff, including
+revisions and printer changes. Copy it into the handoff notes and record
+the results for the files the recipient will receive. Label incomplete
+packages **design review only** and identify the outstanding checks.
+
+- [ ] **Match the hardware.** Identify the enclosure revision, PCB revision
+  and layout, sense switch positions, encoder bushing and shaft length.
+  Check the wheel and cover against the actual parts. Flag any differences
+  between the test hardware and the design.
+- [ ] **Confirm the printer.** Record the printer model, nozzle diameter,
+  usable build volume, sheet, filament and slicer version. Confirm the
+  selected printer preset matches the recipient's machine.
+- [ ] **Bundle the matching files.** Include the FreeCAD assembly, drawings,
+  slice specifications and configured 3MF projects for every print job.
+  Verify the actual attachments or download contents against the file list
+  and quantities. Include the files referenced by the instructions and
+  tell the recipient to open each 3MF as a project.
+- [ ] **Reopen and slice each delivered 3MF.** Open it as a project in a
+  fresh slicer session. Verify scale, bed face, orientation, first and
+  subsequent layer heights, infill, brim, supports and local modifiers.
+  Resolve slicer errors and unwaived warnings before handoff.
+- [ ] **Check the complete print envelope.** Inspect the first layer and
+  full preview. Check bed contact, lifting risks, unsupported spans and
+  support removal. Confirm the part, skirt, brim and supports fit the bed
+  and the complete job stays within the machine's travel limits.
+- [ ] **Measure the sliced fit.** Check all PCB seat pairs against the board
+  thickness, switch alignment, encoder clearance, mating seams, latch and
+  drain openings. Record those results with the job estimates and list
+  physical tests still pending. Repeat affected checks after changes.
+
+See the [2S handoff findings](Docs/enclosure-study/rod-receiver-2V.md#lessons-from-the-2s-handoff)
+and [enclosure roadmap](Docs/enclosure-study/ROADMAP.md) for the rod receiver.
 
 ## Firmware boundaries
 

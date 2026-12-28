@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · Front compass study</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+</style>
+</head>
+<body>
+<div id="ss-front-fold">
+<style>
+#ss-front-fold{--ink:var(--foreground);--paper:var(--background);--edge:color-mix(in srgb,var(--ink) 55%,var(--paper));--part:color-mix(in srgb,var(--ink) 6%,var(--paper));--side:color-mix(in srgb,var(--ink) 15%,var(--paper));--arm:var(--viz-series-1);--hinge:var(--viz-series-2);--deck:color-mix(in srgb,var(--arm) 14%,var(--paper));--rib:color-mix(in srgb,var(--arm) 34%,var(--paper));--panel:color-mix(in srgb,var(--viz-series-3) 15%,var(--paper));color:var(--ink)}
+#ss-front-fold svg{display:block;width:100%}
+#ss-front-fold svg *{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#ss-front-fold .ssrow{margin:10px 0}
+#ss-front-fold .sskey{display:inline-block;width:12px;height:5px;margin-right:5px;vertical-align:middle}
+#ss-front-fold .ssmeasure{display:flex;flex-wrap:wrap;gap:4px 16px}
+#ss-front-fold .ssmeasure>span{white-space:nowrap}
+</style>
+<h3>Front compass and window guard</h3>
+<div class="text-small text-muted">2V concept · 40 mm dial · 48 × 62 × 11 mm retracted tray</div>
+<div class="viz-controls ssrow" role="group" aria-label="Compass center from front of case or folded position">
+<button class="btn" type="button" data-position="0" aria-pressed="false">34 mm</button>
+<button class="btn" type="button" data-position="15" aria-pressed="true">49 mm</button>
+<button class="btn" type="button" data-position="30" aria-pressed="false">64 mm</button>
+<button class="btn" type="button" data-position="fold" aria-pressed="false">Folded</button>
+</div>
+<svg id="ss-cf-diagram" role="img" aria-label="Upright receiver with hinged compass shelf below the display"></svg>
+<div class="viz-row text-small ssrow"><span><i class="sskey" style="background:var(--arm)"></i>Sliding tray</span><span><i class="sskey" style="background:var(--hinge)"></i>Hinge</span><span class="text-muted">Steel blade shortened</span></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="text-small text-muted" id="ss-cf-key"></div>
+<div class="ssmeasure tabular-nums" id="ss-cf-values"></div>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("ss-front-fold"),svg=root.querySelector("svg"),options=[...root.querySelectorAll("button")];
+const paper="var(--paper)",edge="var(--edge)",ink="var(--ink)",part="var(--part)",side="var(--side)",rib="var(--rib)",deck="var(--deck)",arm="var(--arm)",pin="var(--hinge)",glass="var(--panel)",pi=Math.PI;
+const states={"0":[0,0],"15":[15,0],"30":[30,0],fold:[0,90]};
+let position="15",reach=15,angle=0,anim=0;
+function draw(){
+ const w=Math.max(270,Math.round(svg.getBoundingClientRect().width)),wide=w>=530;
+ const a=angle*pi/180,sa=Math.sin(a),ca=Math.cos(a);
+ const pitch=.54,up=Math.sqrt(1-pitch*pitch),u=.49,v=Math.sqrt(1-u*u);
+ const p=(x,y,z)=>[x*v-z*u,pitch*(x*u+z*v)-y*up];
+ const shelf=(x,l,t)=>[x,-64+l*sa-t*ca,15+l*ca+t*sa];
+ let front="",profile="",legend="";
+ function path(proj,pts,f=paper,c=edge,sw=1,close=true){
+  return '<path d="M'+pts.map(q=>proj(...q).map(n=>n.toFixed(3)).join(' ')).join("L")+(close?"Z":"")+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'"/>'
+ }
+ const poly=(pts,...style)=>{front+=path(p,pts,...style)};
+ const line=(pts,c=edge,sw=1)=>poly(pts,"none",c,sw,false);
+ const ring=(fn,r,f,c=edge,sw=1)=>poly(Array.from({length:72},(_,i)=>fn(r*Math.cos(i*pi/36),r*Math.sin(i*pi/36))),f,c,sw);
+ function block(x,X,y,Y,z,Z,f=part,t=paper,r=side,c=edge){
+  poly([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],r,c);
+  poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],f,c);
+  poly([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],t,c)
+ }
+ block(-38,38,66,112,-34,-10);
+ block(-25.4,25.4,-69.9,69.8,-10,11.63);
+ line([[25.4,-69,0],[25.4,68,0]]);
+ block(25.4,26.2,33.96,39.92,-2.5,3.5);
+ block(-53.5,53.5,69,90.5,-10,15);
+ block(-10,10,90.5,142,-5,.5);
+ poly([[-9,102,2],[9,102,2],[9,158,2],[3,155,2],[-3,160,2],[-9,157,2]],side);
+ block(-8,8,104.2,141.2,2,5.7);
+ for(const y of [110,135])ring((x,d)=>[x,y+d,6],2.7,side);
+ const wheel=(t,z,r=25.4)=>[Math.cos(t)*r,36.94+Math.sin(t)*r,z];
+ ring((x,y)=>[x,36.94+y,13.83],25.4,side);
+ for(let i=0;i<48;i++){
+  const b=pi*i/24,c=b+pi/24;
+  if(Math.cos(b)*u*up+Math.sin(b)*pitch>0)poly([wheel(b,13.83),wheel(c,13.83),wheel(c,26.43),wheel(b,26.43)],side,edge,.7)
+ }
+ for(const [r,f] of [[25.4,part],[21,paper],[4,side]])ring((x,y)=>[x,y+36.94,26.43],r,f);
+ const xy=(x,y)=>[x,y,11.63];
+ poly([xy(-12,-59),xy(12.8,-59),xy(12.8,-13.5),xy(-12,-13.5)],side);
+ poly([xy(-11.3,-58.39),xy(12.1,-58.39),xy(12.1,-14.19),xy(-11.3,-14.19)],glass);
+ for(const dy of [-21,-25,-40,-46,-50]){
+  line([xy(-8,dy),xy(dy===-25||dy===-50?2:8,dy)],edge,1)
+ }
+ for(let i=0;i<8;i++)poly([xy(-8+i*2.15,-36),xy(-6.65+i*2.15,-36),xy(-6.65+i*2.15,-34-.7*i),xy(-8+i*2.15,-34-.7*i)],edge,"none");
+ for(const x of [-18.2,18.24])ring((dx,dy)=>[x+dx,-47.7+dy,11.85],1.5,x<0?'var(--green)':'var(--red)',edge,.7);
+ for(const x of [-10,10])block(x-2.5,x+2.5,-66.5,-61.5,11.63,15,deck,deck,rib,arm);
+ const cylinder=(x,r,fill)=>ring((dy,dz)=>[x,-64+dy,15+dz],r,fill,pin);
+ cylinder(-13,2.5,pin);line([[-13,-64,15],[13,-64,15]],pin,5);
+ const topShown=pitch*ca>up*v*sa;
+ function slab(x,X,l,L,t,T){
+  const f=(c,b,d)=>shelf(c,b,d);
+  if(!topShown)poly([f(x,l,t),f(X,l,t),f(X,L,t),f(x,L,t)],deck,arm);
+  poly([f(X,l,t),f(X,L,t),f(X,L,T),f(X,l,T)],rib,arm);
+  poly([f(x,L,t),f(X,L,t),f(X,L,T),f(x,L,T)],rib,arm);
+  poly([f(x,l,topShown?t:T),f(X,l,topShown?t:T),f(X,L,topShown?t:T),f(x,L,topShown?t:T)],deck,arm)
+ }
+ if(topShown)slab(-24,24,1,62,8,11);
+ if(!topShown)slab(-21,21,5+reach,62+reach,0,8);
+ for(const x of [-24,21])slab(x,x+3,1,62,1,8);
+ if(topShown)slab(-21,21,5+reach,62+reach,0,8);
+ else slab(-24,24,1,62,8,11);
+ if(topShown){
+  const dial=(x,d)=>shelf(x,31+reach+d,0);
+  ring(dial,20.6,part,arm,1.2);ring(dial,19.2,paper,edge);
+  for(let i=0;i<36;i++){
+   const b=i*pi/18,pt=r=>dial(Math.cos(b)*r,Math.sin(b)*r);
+   line([pt(i%9===0?14.5:i%3===0?16:17.5),pt(18.6)],i===0?arm:edge,i%9===0?1.6:.7);
+  }
+  poly([dial(19.8,0),dial(17.4,-2),dial(17.4,2)],arm,arm);
+  for(const [q,color] of [[-1,side],[1,'var(--red)']])poly([dial(q*6,-q*13),dial(-2,-1),dial(2,1)],color,edge,.6);
+  ring(dial,1.6,ink,ink)
+ }else{
+  for(const t of [-18,18])line([shelf(t,6,11),shelf(t,57,11)],arm,.7);
+  line([shelf(-14,32,11),shelf(14,32,11)],arm,1.3);
+  line([shelf(10,29,11),shelf(14,32,11),shelf(10,35,11)],arm,1.3)
+ }
+ cylinder(13,2.5,pin);
+ const frontScale=Math.min(1.66,(w*(wide?.53:1)-22)/157),scale=wide?Math.min(1.83,(w*.45-30)/141):frontScale;
+ const height=Math.ceil(Math.max(frontScale*260,scale*233)+26),tx=w*(wide?.28:.53),ty=139*frontScale+12;
+ const txt=(x,y,t,anchor='middle',size=12)=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'" text-anchor="'+anchor+'" font-size="'+size+'">'+t+'</text>';
+ let scene='<g transform="translate('+tx+' '+ty+') scale('+frontScale+')">'+front+'</g>';
+ if(wide){
+  const proj=(z,y)=>[z,-y];
+  const draw2=(pts,...styles)=>{profile+=path(proj,pts,...styles)};
+  const rect=(z,Z,y,Y,f=part,c=edge)=>draw2([[z,y],[Z,y],[Z,Y],[z,Y]],f,c);
+  rect(-10,11.63,-69.9,70);
+  rect(-10,15,69,90.5);
+  rect(-5,.5,90,142);rect(.5,2.2,100,158,side);rect(2.2,5.7,104,141,part);
+  rect(-33.7,-10,66,112);rect(-33.7,-29,66,112,side);
+  rect(11.63,13.83,26,48,side);rect(13.83,26.43,11.54,62.34);
+  for(let y=14;y<62;y+=3)draw2([[14,y],[26.4,y]],'none',edge,.55,false);
+  rect(8.56,9.51,-58.39,-14.19,glass);
+  rect(9.51,11.63,-58.39,-14.19,paper,paper);
+  rect(9.51,11.85,-49.21,-46.21,side);
+  rect(-.9,4.75,-69.1,-55.1,side);
+  rect(11.63,15,-66.5,-61.5,deck,arm);
+  const st=(l,d)=>{const a=shelf(0,l,d);return [a[2],a[1]]};
+  draw2([st(1,11),st(62,11),st(62,1),st(1,1)],rib,arm);
+  draw2([st(5+reach,8),st(62+reach,8),st(62+reach,0),st(5+reach,0)],deck,arm);
+  draw2([st(11+reach,7),st(51+reach,7),st(51+reach,.8),st(11+reach,.8)],paper,arm);
+  draw2(Array.from({length:32},(_,i)=>[15+2.5*Math.cos(i*pi/16),-64+2.5*Math.sin(i*pi/16)]),pin,pin);
+  const sx=w*.685,sy=158*scale+12;
+  const call=(z,y,f,label)=>{
+   const X=sx+z*scale,Y=sy-y*scale,ex=sx+f*scale;
+   legend+='<path d="M'+X+' '+Y+' H'+ex+'" stroke="'+edge+'" fill="none"/>'+txt(ex+(f>z?5:-5),Y+4,label,f>z?'start':'end');
+  };
+  call(26.5,36.94,35,"Wheel");call(-10,-32,-21,"LCD");call(-10,-64,-21,"Jack");
+  if(angle===0){
+   const z=46+reach;
+   draw2([[11.63,-57],[11.63,-41],[z,-41],[z,-62]],'none',arm,.9,false);
+   for(const k of [11.63,z])draw2([[k-1.5,-39],[k+1.5,-43]],'none',arm,1,false);
+   legend+=txt(sx+scale*(z+11.63)/2,sy+41*scale-7,Math.round(z-11.6332)+' mm')
+  }
+  if(angle===90)call(26,-32,34,"Guard");
+  scene+='<g transform="translate('+sx+' '+sy+') scale('+scale+')">'+profile+'</g>'+legend
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+height);
+ svg.setAttribute('height',height);
+ svg.innerHTML=scene;
+}
+function show(target,save){
+ cancelAnimationFrame(anim);
+ position=target;
+ const closed=target==='fold',goal=states[target],r0=reach,a0=angle;
+ options.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.position===target)));
+ const data=closed?[['Window',5.49],['LEDs',3.15],['Wheel',13.54]]:[['Ferrite',[150,155,161][goal[0]/15]],['Power leads',[103,111,120][goal[0]/15]],['Jack',[41,56,71][goal[0]/15]],['Lower screws',[43,57,71][goal[0]/15]]];
+ root.querySelector('#ss-cf-key').textContent=closed?'Folded clearances to the tray envelope':'Approximate distances from the needle pivot';
+ root.querySelector('#ss-cf-values').innerHTML=data.map(d=>'<span>'+d[0]+' <b>'+d[1]+' mm</b></span>').join('');
+ svg.setAttribute('aria-label',closed?'Tray folded upward over the window and LEDs, clear of the wheel.':'Horizontal compass below the screen. Center about '+Math.round(34.37+goal[0])+' mm from case face.');
+ if(save)window.openai?.setWidgetState?.({modelContent:{compassPosition:closed?'folded':'open',extensionMm:goal[0]},privateContent:null})?.catch(()=>{});
+ const dr=goal[0]-r0,da=goal[1]-a0;
+ const t0=performance.now(),slide=Math.abs(dr)*10,fold=Math.abs(da)*6;
+ if(!save||window.matchMedia('(prefers-reduced-motion: reduce)').matches){reach=goal[0];angle=goal[1];draw();return}
+ function ease(t,len){const s=len?Math.min(1,Math.max(0,t/len)):1;return s*s*(3-2*s)}
+ function frame(now){
+  const t=now-t0;
+  reach=r0+dr*ease(t-(closed?0:fold),slide);
+  angle=a0+da*ease(t-(closed?slide:0),fold);
+  draw();
+  if(t<slide+fold)anim=requestAnimationFrame(frame)
+ }
+ anim=requestAnimationFrame(frame)
+}
+function restore(state){
+ const st=state?.modelContent;
+ show(st?.compassPosition==='folded'?'fold':[0,15,30].includes(st?.extensionMm)?String(st.extensionMm):'15',false)
+}
+options.forEach(b=>b.addEventListener('click',()=>show(b.dataset.position,true)));
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals && 'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)});
+restore(window.openai?.widgetState);
+new ResizeObserver(draw).observe(root)
+})();
+</script>
+</body>
+</html>

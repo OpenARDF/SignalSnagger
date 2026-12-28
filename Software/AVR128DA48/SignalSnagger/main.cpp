@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <avr/sleep.h>
+#include <avr/wdt.h>
 #include <atomic.h>
 #include <math.h>
 
@@ -28,9 +29,13 @@
 #include "display.h"
 #include "dac0.h"
 #include "memory_channels.h"
+#include "menu_entry_timeout.h"
 #include "periodic_countdown.h"
+#include "power_on_clock.h"
 #include "receiver_frequency.h"
 #include "rf_gain_audio_cue.h"
+#include "rstctrl.h"
+#include "runtime_liveness.h"
 #include "sense_switches.h"
 #include "shared_state.h"
 #include "signal_score.h"
@@ -95,6 +100,7 @@ enum MenuState_t {
 	MenuSettings,
 	MenuSetAudioFilter,
 	MenuSetCwOffset,
+	MenuSetTuningStep,
 	MenuAbout,
 	MenuInactivityPoweroff,
 	MenuNoHeadphones,
@@ -132,6 +138,7 @@ enum SoundsMenu_t {
 enum SettingsMenu_t {
 	SETTING_AUDIO_FILTER,
 	SETTING_CW_OFFSET,
+	SETTING_TUNING_STEP,
 	NUMBER_OF_SETTINGS_MENUS,
 	INVALID_SETTINGS_MENU
 };
@@ -187,7 +194,8 @@ extern BatteryCapacity_t g_battery_capacity;
 extern BatteryWarnThreshold_t g_battery_warning_threshold;
 extern uint8_t g_active_memory;
 
-static time_t g_seconds_since_poweron = 0; /* Read and written only by RTC_CNT_vect. */
+/* The RTC owns increments; foreground reads this multi-byte uptime atomically. */
+static volatile uint32_t g_seconds_since_poweron = 0;
 volatile uint8_t g_display_active_countdown = false;
 
 extern uint16_t g_clock_calibration;
@@ -237,6 +245,15 @@ static volatile bool g_leftsense_pressed = false;
 static volatile bool g_rightsense_pressed = false;
 static volatile bool g_doublesense_pressed = false;
 static volatile bool g_encoderswitch_pressed = false;
+/* The switch ISR publishes the RF paths actually enabled so the foreground
+ * LED policy never reports a direction that frequency editing suppresses. */
+static volatile bool g_cardioid_front_enabled = false;
+static volatile bool g_cardioid_back_enabled = false;
+/* Gesture state is ISR-owned; foreground only exchanges the one-byte requests. */
+static ClockDisplayGesture g_clock_display_gesture;
+static volatile bool g_clock_display_toggle_requested = false;
+static volatile bool g_clock_display_gesture_cancel_requested = false;
+static volatile MenuEntryTimeoutState g_menu_entry_timeout = {};
 /* Foreground owns this flag; the switch ISR reads it to preserve the RF path while editing. */
 static volatile bool g_frequency_updates_enabled = false;
 /* A long accept press must remain RF-neutral until the physical button is released. */
@@ -253,6 +270,9 @@ static bool g_audio_filter_edit_active = false;
  * oscillator, detector, and filter-center snapshot. */
 static uint8_t g_cw_offset_edit_original = CW_OFFSET_DEFAULT_SETTING;
 static bool g_cw_offset_edit_active = false;
+static TuningStepSetting g_tuning_step_edit_original =
+	TUNING_STEP_DEFAULT_SETTING;
+static bool g_tuning_step_edit_active = false;
 volatile bool g_pushbutton_audio_feedback_enabled =
 	PUSHBUTTON_AUDIO_FEEDBACK_DEFAULT;
 /* Foreground restores this snapshot when live feedback preview is cancelled. */
@@ -288,8 +308,48 @@ volatile bool g_audio_test = false;
 static AudioPathProcessor g_audio_path;
 static volatile int16_t g_pending_audio_sample = 0;
 static volatile bool g_audio_frame_ready = false;
-/* Debugger-visible deadline evidence: nonzero means 12 kHz DSP lost a frame. */
+/* Debugger-visible liveness evidence. The ADC owns dropped frames and backlog;
+ * each service owns its byte-sized heartbeat. */
 static volatile uint16_t g_audio_dropped_frames = 0;
+static volatile uint8_t g_audio_consecutive_drops = 0;
+static volatile bool g_audio_lockout = false;
+static volatile uint8_t g_adc_capture_heartbeat = 0;
+static volatile uint8_t g_audio_dsp_heartbeat = 0;
+static volatile uint8_t g_switch_service_heartbeat = 0;
+
+struct AudioLockoutEvidence
+{
+	uint8_t marker;
+	uint8_t inverseMarker;
+	uint16_t droppedFrames;
+};
+
+/* .noinit survives watchdog reset without wearing EEPROM. The marker pair is
+ * published last and validated only together with the hardware WDRF flag. */
+static AudioLockoutEvidence g_audio_lockout_evidence
+	__attribute__((section(".noinit")));
+static bool g_startup_watchdog_reset = false;
+static bool g_previous_audio_lockout = false;
+static uint16_t g_previous_audio_drops = 0;
+static RuntimeLivenessGate g_runtime_liveness_gate;
+
+#define AUDIO_LOCKOUT_MARKER UINT8_C(0xA5)
+#define AUDIO_LOCKOUT_INVERSE_MARKER UINT8_C(0x5A)
+
+struct AudioControlFrame
+{
+	int16_t injectedSample;
+	uint8_t gain;
+	bool feedthrough;
+};
+
+/* TCA1 writes the inactive slot completely, then publishes it with one atomic
+ * byte store. The higher-priority ADC ISR therefore never sees a torn frame. */
+static volatile AudioControlFrame g_audio_control_frames[2] = {
+	{0, AUDIO_NEUTRAL_GAIN, true},
+	{0, AUDIO_NEUTRAL_GAIN, true}
+};
+static volatile uint8_t g_audio_control_active = 0;
 
 /* VREF start-up time */
 #define VREF_STARTUP_TIME       (50)
@@ -298,6 +358,7 @@ static volatile uint16_t g_audio_dropped_frames = 0;
 #define MAX_SINE_PERIOD_STEPS   (201)
 #define SINE_AMPLITUDE          (256)
 
+static void fillSineWave(int16_t* samples, uint8_t sinePeriodSteps);
 static void sineWaveInit(int sine_period_steps);
 static void startAudioFlow(void);
 static void commitMenuEditsIfActive(void);
@@ -305,16 +366,94 @@ static void rollbackMenuEditsIfActive(void);
 static void acceptOperationalFrequencyUpdate(uint8_t* displayedMemory,
 	Frequency_Hz* displayedFrequency);
 static bool tuneReceiverTo(Frequency_Hz carrierFrequency);
+static bool tuneActiveMemoryStep(int8_t direction, uint32_t stepHz);
 static void configureCwDetector(void);
 static bool applyCwOffsetSetting(uint8_t setting);
+static uint16_t selectedTuningStepHz(void);
+static AudioControlFrame nextAudioControlFrame(void);
+static void publishAudioControlFrame(const AudioControlFrame& frame);
+static RuntimeLivenessSnapshot captureRuntimeLiveness(void);
+static void armRuntimeWatchdog(void);
+static void serviceRuntimeWatchdog(bool audioExpected);
 
 /* Buffer to store the sine wave samples */
 int16_t sineWave[MAX_SINE_PERIOD_STEPS];
+/* Gain cues use a low, fixed pitch so they remain distinct from received CW.
+ * A 48-frame period divides every approved tone duration without edge clicks. */
+static int16_t g_rf_gain_cue_sine_wave[RF_GAIN_CUE_TONE_PERIOD_FRAMES];
+static_assert(AUDIO_DSP_SAMPLE_RATE_HZ ==
+	RF_GAIN_CUE_TONE_HZ * RF_GAIN_CUE_TONE_PERIOD_FRAMES,
+	"gain cue tone constants must match the DSP sample rate");
+static_assert(RF_GAIN_CUE_DOT_FRAMES % RF_GAIN_CUE_TONE_PERIOD_FRAMES == 0 &&
+	RF_GAIN_CUE_DASH_FRAMES % RF_GAIN_CUE_TONE_PERIOD_FRAMES == 0 &&
+	RF_GAIN_CUE_LONG_FRAMES % RF_GAIN_CUE_TONE_PERIOD_FRAMES == 0,
+	"gain cue elements must contain complete tone cycles");
 static volatile uint8_t g_sine_period_steps = 25;
 static volatile uint16_t g_beep = 0;
 static volatile uint8_t g_tick = 0;
 static volatile uint8_t g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
 static RfGainAudioCue g_rf_gain_audio_cue;
+
+static AudioControlFrame nextAudioControlFrame(void)
+{
+	static uint8_t sineIndex = 0;
+	static uint8_t gainCueSineIndex = 0;
+	AudioControlFrame frame = {
+		0,
+		(uint8_t)(g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain),
+		g_enable_audio_feedthrough && !g_audio_test
+	};
+	const uint8_t requestedRfGainCue = g_requested_rf_gain_cue;
+	if (!g_gain_indicator_audio_feedback_enabled)
+	{
+		g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
+		g_rf_gain_audio_cue.Cancel();
+	}
+	else if (requestedRfGainCue != RF_GAIN_CUE_NO_REQUEST)
+	{
+		g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
+		g_rf_gain_audio_cue.Schedule(requestedRfGainCue);
+	}
+
+	if (g_beep && g_sine_period_steps)
+	{
+		frame.injectedSample = sineWave[sineIndex++];
+		if(sineIndex >= g_sine_period_steps) sineIndex = 0;
+		g_beep--;
+		return frame;
+	}
+
+	bool gainCueToneStarted = false;
+	if (g_rf_gain_audio_cue.NextFrame(&gainCueToneStarted))
+	{
+		if (gainCueToneStarted)
+		{
+			gainCueSineIndex = 0;
+		}
+		frame.injectedSample = g_rf_gain_cue_sine_wave[gainCueSineIndex++];
+		if(gainCueSineIndex >= RF_GAIN_CUE_TONE_PERIOD_FRAMES)
+		{
+			gainCueSineIndex = 0;
+		}
+	}
+	else if (g_tick)
+	{
+		g_tick--;
+		frame.feedthrough = false;
+	}
+	return frame;
+}
+
+static void publishAudioControlFrame(const AudioControlFrame& frame)
+{
+	const uint8_t inactive = g_audio_control_active ^ 1U;
+	g_audio_control_frames[inactive].injectedSample = frame.injectedSample;
+	g_audio_control_frames[inactive].gain = frame.gain;
+	g_audio_control_frames[inactive].feedthrough = frame.feedthrough;
+	/* Publish last; the ADC cannot preempt this byte store and then observe a
+	 * partially written inactive slot. */
+	g_audio_control_active = inactive;
+}
 
 /* User-interface sounds have independent settings; safety alerts remain
  * audible because they use separate feedback paths. */
@@ -322,7 +461,7 @@ static void schedulePushbuttonAudioFeedback(void)
 {
 	if (g_pushbutton_audio_feedback_enabled)
 	{
-		g_beep = 1000;
+		atomicWriteU16(&g_beep, 1000);
 	}
 }
 
@@ -345,6 +484,27 @@ static void scheduleRfGainAudioFeedback(uint8_t displayedGain)
 		/* The request is one byte and is consumed only by the audio ISR. A newer
 		 * detent safely replaces an older request before it is consumed. */
 		g_requested_rf_gain_cue = displayedGain;
+	}
+}
+
+static void applyReceiverLedColor(ReceiverLedColor color)
+{
+	switch (color)
+	{
+		case RECEIVER_LED_RED:
+			LEDS.blink(LEDS_RED_ON_CONSTANT, true);
+			LEDS.blink(LEDS_GREEN_OFF);
+			break;
+
+		case RECEIVER_LED_GREEN:
+			LEDS.blink(LEDS_GREEN_ON_CONSTANT, true);
+			LEDS.blink(LEDS_RED_OFF);
+			break;
+
+		case RECEIVER_LED_OFF:
+		default:
+			LEDS.blink(LEDS_OFF, true);
+			break;
 	}
 }
 
@@ -377,7 +537,12 @@ ISR(RTC_CNT_vect)
     {
         system_tick();
 		if(g_powerdown_seconds) g_powerdown_seconds--;
-		g_seconds_since_poweron++;
+		/* Saturating the source counter guarantees the visible clock can never
+		 * wrap, even if the receiver remains powered for the lifetime of uint32_t. */
+		if(g_seconds_since_poweron < POWER_ON_CLOCK_MAX_TRACKED_SECONDS)
+		{
+			g_seconds_since_poweron++;
+		}
 		if(g_seconds_since_poweron == 2) g_rotary_enable = true;
 		if(g_display_active_countdown) g_display_active_countdown--;
 	}
@@ -402,12 +567,48 @@ ADC Result Ready Interrupt
 ISR(ADC0_RESRDY_vect)
 {
 	const uint16_t sample = ADC0.RES; /* Reading RES clears RESRDY. */
+	g_adc_capture_heartbeat++;
+	const uint8_t controlIndex = g_audio_control_active;
+	const int16_t injectedSample =
+		g_audio_control_frames[controlIndex].injectedSample;
+	const uint8_t gain = g_audio_control_frames[controlIndex].gain;
+	const bool feedthrough = g_audio_control_frames[controlIndex].feedthrough;
+	/* OFF is the direct-listening experiment: preserve the 48 kHz sample stream
+	 * while using the corrected signed gain and DAC conversion. The decimated
+	 * stream below continues to feed signal analysis and filtered A/B modes. */
+	if (g_audio_filter_mode == AUDIO_FILTER_OFF)
+	{
+		DAC0_setVal(audioDirectDacValue(sample, gain, feedthrough,
+			injectedSample));
+	}
+
 	int16_t decimatedSample = 0;
 	if (g_audio_path.CaptureAdcSample(sample, &decimatedSample))
 	{
 		if (g_audio_frame_ready)
 		{
-			g_audio_dropped_frames++;
+			if (g_audio_dropped_frames != UINT16_MAX)
+			{
+				g_audio_dropped_frames++;
+			}
+			g_audio_consecutive_drops = audioBacklogAfterFrame(
+				g_audio_consecutive_drops, true);
+			if (audioBacklogMustTrip(g_audio_consecutive_drops) &&
+				!g_audio_lockout)
+			{
+				/* Stop the interrupt source immediately. If lower-priority work is
+				 * starved, the foreground will no longer feed the watchdog and the
+				 * receiver will restart within two seconds. */
+				g_audio_lockout = true;
+				g_audio_lockout_evidence.marker = 0;
+				g_audio_lockout_evidence.droppedFrames =
+					g_audio_dropped_frames;
+				g_audio_lockout_evidence.inverseMarker =
+					AUDIO_LOCKOUT_INVERSE_MARKER;
+				g_audio_lockout_evidence.marker = AUDIO_LOCKOUT_MARKER;
+				DAC0_setVal(AUDIO_DAC_CENTER);
+				ADC0_emergencyStopAudio();
+			}
 		}
 		else
 		{
@@ -422,7 +623,6 @@ ISR(ADC0_RESRDY_vect)
  * enabling same-level UI interrupts, which would add DAC timing jitter. */
 ISR(TCA1_CMP0_vect)
 {
-	static uint8_t sineIndex = 0;
 	ADC0_audioFrameHandled();
 	if (!g_audio_frame_ready)
 	{
@@ -431,61 +631,24 @@ ISR(TCA1_CMP0_vect)
 
 	const int16_t decimatedSample = g_pending_audio_sample;
 	g_audio_frame_ready = false;
-	int16_t injectedSample = 0;
-	bool feedthrough = g_enable_audio_feedthrough && !g_audio_test;
-	const uint8_t gain = g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain;
-	const uint8_t requestedRfGainCue = g_requested_rf_gain_cue;
-	if (!g_gain_indicator_audio_feedback_enabled)
-	{
-		/* Cancel in the owning ISR so foreground menu edits never race the cue
-		 * sequencer's multi-byte frame counters. */
-		g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
-		g_rf_gain_audio_cue.Cancel();
-	}
-	else if (requestedRfGainCue != RF_GAIN_CUE_NO_REQUEST)
-	{
-		g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
-		g_rf_gain_audio_cue.Schedule(requestedRfGainCue);
-	}
-
-	/* Tone/tick durations are counted at the 12 ksample/s output rate. */
-	if (g_beep && g_sine_period_steps)
-	{
-		injectedSample = sineWave[sineIndex++];
-		if(sineIndex >= g_sine_period_steps) sineIndex = 0;
-		g_beep--;
-	}
-	else
-	{
-		bool gainCueToneStarted = false;
-		if (g_rf_gain_audio_cue.NextFrame(&gainCueToneStarted) &&
-			g_sine_period_steps)
-		{
-			/* Every demonstrated element spans an integer number of 480 Hz cycles;
-			 * restarting at phase zero keeps each edge free of waveform steps. */
-			if (gainCueToneStarted)
-			{
-				sineIndex = 0;
-			}
-			injectedSample = sineWave[sineIndex++];
-			if(sineIndex >= g_sine_period_steps) sineIndex = 0;
-		}
-		else if (g_tick)
-		{
-			g_tick--;
-			feedthrough = false;
-		}
-	}
+	g_audio_consecutive_drops = 0;
+	const AudioControlFrame control = nextAudioControlFrame();
+	publishAudioControlFrame(control);
 
 	AudioFrame frame;
 	const uint8_t cwOffsetSetting = g_cw_offset_setting;
-	g_audio_path.ProcessFrame(decimatedSample, gain, feedthrough,
-		injectedSample, g_audio_filter_mode, cwOffsetSetting, &frame);
-	DAC0_setVal(frame.dacValue);
+	g_audio_path.ProcessFrame(decimatedSample, control.gain,
+		control.feedthrough, control.injectedSample, g_audio_filter_mode,
+		cwOffsetSetting, &frame);
+	if (g_audio_filter_mode != AUDIO_FILTER_OFF)
+	{
+		DAC0_setVal(frame.dacValue);
+	}
 	if (cwOffsetSetting != CW_OFFSET_ZERO_SETTING)
 	{
 		g_goertzel.DataPoint(frame.analysisSample);
 	}
+	g_audio_dsp_heartbeat++;
 }
 
 
@@ -511,9 +674,15 @@ ISR(TCB0_INT_vect)
 		
 		if(g_rssi_countdown) g_rssi_countdown--;
 		if(g_battery_sample_countdown) g_battery_sample_countdown--;
+		if(g_clock_display_gesture_cancel_requested)
+		{
+			g_clock_display_gesture.Cancel();
+			g_clock_display_gesture_cancel_requested = false;
+		}
 		
 		if(periodicCountdownTick(&switchScanTicksRemaining, 6))
 		{
+			tickMenuEntryTimeout(&g_menu_entry_timeout);
 			uint8_t switch_bits = ((1 << SENSE_SWITCH_LEFT) | (1 << SENSE_SWITCH_RIGHT) | (1 << ENCODER_SWITCH) | (1 << HEADPHONE_DETECT));
 
 			holdSwitch = portAdebouncedVals() & switch_bits;
@@ -556,6 +725,8 @@ ISR(TCB0_INT_vect)
 			const SenseSwitchState senseSwitches = resolveSenseSwitches(leftSense,
 				rightSense,
 				!g_frequency_updates_enabled && !g_suppress_cardioid_until_side_release);
+			g_cardioid_front_enabled = senseSwitches.cardioidFrontEnabled;
+			g_cardioid_back_enabled = senseSwitches.cardioidBackEnabled;
 			PORTA_set_pin_level(CARDIOID_FRONT, senseSwitches.cardioidFrontEnabled ? HIGH : LOW);
 			PORTA_set_pin_level(CARDIOID_BACK, senseSwitches.cardioidBackEnabled ? HIGH : LOW);
 			
@@ -604,6 +775,23 @@ ISR(TCB0_INT_vect)
 				{
 					rightsenseAction = SwitchUnchanged;
 				}
+
+				const bool encoderClosure =
+					(changed & (1 << ENCODER_SWITCH)) && g_encoderswitch_pressed;
+				const bool senseClosure = leftsenseAction == SwitchClosure ||
+					rightsenseAction == SwitchClosure;
+				if(encoderClosure || (senseSwitches.bothPressed && senseClosure))
+				{
+					g_clock_display_gesture.Cancel();
+				}
+				else if(leftsenseAction == SwitchClosure)
+				{
+					g_clock_display_gesture.RecordSensePress(CLOCK_SENSE_LEFT);
+				}
+				else if(rightsenseAction == SwitchClosure)
+				{
+					g_clock_display_gesture.RecordSensePress(CLOCK_SENSE_RIGHT);
+				}
 				
 				if(senseSwitches.bothPressed) /* Both sense switches are closed */
 				{
@@ -651,6 +839,10 @@ ISR(TCB0_INT_vect)
 				{
 					if(g_encoderswitch_pressed) 
 					{
+						/* Any debounced encoder-button closure makes this an intentional
+						 * menu session, permanently disarming the entry timeout. */
+						cancelMenuEntryTimeout(&g_menu_entry_timeout);
+						g_clock_display_gesture.Cancel();
 						g_encoder_presses_count++;
 						encoderswitchAction = SwitchClosure;
 					}
@@ -730,6 +922,13 @@ ISR(TCB0_INT_vect)
 						}
 					}
 				}
+			}
+
+			/* Resolve after processing this scan so any other button activation
+			 * cancels the pending burst before it can dispatch. */
+			if(g_clock_display_gesture.Tick())
+			{
+				g_clock_display_toggle_requested = true;
 			}
 			
 			if(doublesense_closures_count_period)
@@ -867,6 +1066,9 @@ ISR(TCB0_INT_vect)
 				
 				if(val > 3)
 				{
+					/* A completed detent is menu activity even when the encoder switch
+					 * is also held. Invalid/noisy partial edges do not cancel timeout. */
+					cancelMenuEntryTimeout(&g_menu_entry_timeout);
 					if(g_encoderswitch_pressed)
 					{
 						encoderLongPressEnabled = false; /* prevent press activation while turning */
@@ -893,7 +1095,8 @@ ISR(TCB0_INT_vect)
 		}
     }
 
-    TCB0.INTFLAGS = (TCB_CAPT_bm | TCB_OVF_bm); /* clear all interrupt flags */
+	g_switch_service_heartbeat++;
+	TCB0.INTFLAGS = (TCB_CAPT_bm | TCB_OVF_bm); /* clear all interrupt flags */
 }
 
 /**
@@ -948,6 +1151,7 @@ ISR(PORTF_PORT_vect)
 				case 0b1110:
 				case 0b1000:
 				{
+					g_clock_display_gesture.Cancel();
 					g_rotary_edges++;
 				}
 				break;
@@ -957,6 +1161,7 @@ ISR(PORTF_PORT_vect)
 				case 0b1101:
 				case 0b1011:
 				{
+					g_clock_display_gesture.Cancel();
 					g_rotary_edges--;
 				}
 				break;
@@ -973,10 +1178,17 @@ ISR(PORTF_PORT_vect)
 }
 
 
+static void fillSineWave(int16_t* samples, uint8_t sinePeriodSteps)
+{
+	for(uint8_t i = 0; i < sinePeriodSteps; i++)
+	{
+		samples[i] = (int16_t)(SINE_AMPLITUDE *
+			sin(2 * M_PI * i / sinePeriodSteps));
+	}
+}
+
 static void sineWaveInit(int sine_period_steps)
 {
-    uint8_t i;
-	
 	if((sine_period_steps > 10) && (sine_period_steps <= MAX_SINE_PERIOD_STEPS))
 	{
 		bool hold_at = g_audio_test;
@@ -984,11 +1196,7 @@ static void sineWaveInit(int sine_period_steps)
 		g_audio_test = false;
 		g_sine_period_steps = 0;
 	
-		for(i = 0; i < sine_period_steps; i++)
-		{
-			sineWave[i] = (int16_t)(SINE_AMPLITUDE *
-				sin(2 * M_PI * i / sine_period_steps));
-		}
+		fillSineWave(sineWave, (uint8_t)sine_period_steps);
 	
 		g_sine_period_steps = sine_period_steps;
 		g_audio_test = hold_at;
@@ -1003,6 +1211,30 @@ static bool tuneReceiverTo(Frequency_Hz carrierFrequency)
 		return false;
 	}
 	g_rx_frequency = carrierFrequency;
+	/* RF retuning changes the detector input spectrum. Do not compare its first
+	 * blocks at the new frequency with thresholds learned at the old frequency. */
+	g_signal_analysis_reset_requested = true;
+	return true;
+}
+
+static uint16_t selectedTuningStepHz(void)
+{
+	const TuningStepSetting setting = g_tuning_step_setting;
+	return g_encoderswitch_pressed ? tuningCoarseStepHz(setting)
+		: tuningStepHz(setting);
+}
+
+static bool tuneActiveMemoryStep(int8_t direction, uint32_t stepHz)
+{
+	if (!rxTuneMemoryStep(&g_rx_frequency,
+		&g_channel_frequency[g_active_memory], direction, stepHz))
+	{
+		return false;
+	}
+
+	/* Memory editing tunes through its shared receiver helper rather than
+	 * tuneReceiverTo(), so it must invalidate the same analysis history here. */
+	g_signal_analysis_reset_requested = true;
 	return true;
 }
 
@@ -1019,12 +1251,9 @@ static void configureCwDetector(void)
 		return;
 	}
 
-	const float targets[MAX_GOERTZEL_TARGETS] = {
-		(float)(centerHz - AUDIO_CW_DETECTOR_SPACING_HZ),
-		(float)centerHz,
-		(float)(centerHz + AUDIO_CW_DETECTOR_SPACING_HZ)
-	};
-	g_goertzel.SetTargetFrequencies(targets, MAX_GOERTZEL_TARGETS);
+	/* This test candidate intentionally measures only the filter-center bin so
+	 * hardware evaluation can compare it directly with the released three-bin sum. */
+	g_goertzel.SetTargetFrequency((float)centerHz);
 	/* A completed block may belong to the previous center frequency. Discard it;
 	 * the ISR-owned capture buffer can continue safely because it stores raw data. */
 	if (g_goertzel.SamplesReady())
@@ -1048,12 +1277,51 @@ static void startAudioFlow(void)
 {
 	g_audio_frame_ready = false;
 	g_audio_dropped_frames = 0;
+	g_audio_consecutive_drops = 0;
+	g_audio_lockout = false;
 	g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
 	g_rf_gain_audio_cue.Cancel();
+	const AudioControlFrame initialControl = {
+		0,
+		(uint8_t)(g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain),
+		g_enable_audio_feedthrough && !g_audio_test
+	};
+	g_audio_control_active = 0;
+	for (uint8_t index = 0; index < 2; ++index)
+	{
+		g_audio_control_frames[index].injectedSample = initialControl.injectedSample;
+		g_audio_control_frames[index].gain = initialControl.gain;
+		g_audio_control_frames[index].feedthrough = initialControl.feedthrough;
+	}
 	g_audio_path.Reset(g_audio_filter_mode, g_cw_offset_setting);
 	g_goertzel.Flush();
 	ADC0.MUXPOS = ADC_I_AMPED;
 	ADC0_SYSTEM_init(ADC12BIT, true);
+}
+
+static RuntimeLivenessSnapshot captureRuntimeLiveness(void)
+{
+	const RuntimeLivenessSnapshot snapshot = {
+		g_switch_service_heartbeat,
+		g_adc_capture_heartbeat,
+		g_audio_dsp_heartbeat
+	};
+	return snapshot;
+}
+
+static void armRuntimeWatchdog(void)
+{
+	g_runtime_liveness_gate.Reset(captureRuntimeLiveness());
+	wdt_init(WD_HW_RESETS);
+}
+
+static void serviceRuntimeWatchdog(bool audioExpected)
+{
+	if (g_runtime_liveness_gate.ShouldFeed(captureRuntimeLiveness(),
+		audioExpected, g_audio_lockout))
+	{
+		wdt_reset();
+	}
 }
 
 static void acceptOperationalFrequencyUpdate(uint8_t* displayedMemory,
@@ -1155,6 +1423,14 @@ static void commitMenuEditsIfActive(void)
 		g_cw_offset_edit_active = false;
 	}
 
+	if (g_tuning_step_edit_active)
+	{
+		g_tuning_step_edit_original = g_tuning_step_setting;
+		uint8_t storedSetting = (uint8_t)g_tuning_step_setting;
+		EEPromMgr.updateEEPROMVar(Tuning_Step_Setting, &storedSetting);
+		g_tuning_step_edit_active = false;
+	}
+
 	if (g_pushbutton_audio_feedback_edit_active)
 	{
 		g_pushbutton_audio_feedback_edit_original =
@@ -1201,6 +1477,12 @@ static void rollbackMenuEditsIfActive(void)
 		g_cw_offset_edit_active = false;
 	}
 
+	if (g_tuning_step_edit_active)
+	{
+		g_tuning_step_setting = g_tuning_step_edit_original;
+		g_tuning_step_edit_active = false;
+	}
+
 	if (g_pushbutton_audio_feedback_edit_active)
 	{
 		g_pushbutton_audio_feedback_enabled =
@@ -1225,7 +1507,30 @@ static void rollbackMenuEditsIfActive(void)
 
 int main(void)
 {
+	/* A watchdog reset can leave the watchdog running. Disable it before any
+	 * potentially slow hardware initialization, then preserve and clear the
+	 * reset evidence before drivers can alter peripheral state. */
+	wdt_reset();
+	wdt_disable();
+	while (WDT.STATUS & WDT_SYNCBUSY_bm)
+	{
+	}
+	const uint8_t startupResetCause = RSTCTRL_get_reset_cause();
+	g_startup_watchdog_reset =
+		(startupResetCause & RSTCTRL_WDRF_bm) != 0;
+	g_previous_audio_lockout = g_startup_watchdog_reset &&
+		g_audio_lockout_evidence.marker == AUDIO_LOCKOUT_MARKER &&
+		g_audio_lockout_evidence.inverseMarker ==
+			AUDIO_LOCKOUT_INVERSE_MARKER;
+	g_previous_audio_drops = g_previous_audio_lockout
+		? g_audio_lockout_evidence.droppedFrames : 0;
+	g_audio_lockout_evidence.marker = 0;
+	g_audio_lockout_evidence.inverseMarker = 0;
+	g_audio_lockout_evidence.droppedFrames = 0;
+	RSTCTRL_clear_reset_cause();
+
 	sineWaveInit(25);
+	fillSineWave(g_rf_gain_cue_sine_wave, RF_GAIN_CUE_TONE_PERIOD_FRAMES);
 	
 	MenuState_t hold_menuState = MenuOperational;
 	uint8_t hold_activeMemory = 0;
@@ -1244,6 +1549,7 @@ int main(void)
 	uint8_t hold_audio_gain = 0;
 	AudioFilterMode hold_audio_filter_mode = AUDIO_FILTER_MODE_INVALID;
 	uint8_t hold_cw_offset_setting = UINT8_MAX;
+	uint8_t hold_tuning_step_setting = UINT8_MAX;
 	uint8_t hold_pushbutton_audio_feedback = 0xff;
 	uint8_t hold_turn_tick_audio_feedback = 0xff;
 	uint8_t hold_gain_indicator_audio_feedback = 0xff;
@@ -1253,10 +1559,16 @@ int main(void)
 	float filtered_battery_adc_counts = 0.0f;
 	bool battery_filter_initialized = false;
 	uint16_t hold_goertzel_rssi = 0;
+	uint32_t hold_clock_seconds = UINT32_MAX;
 	bool hold_headphone_state = true;
+	bool clock_display_active = false;
+	bool hold_clock_display_active = false;
+	bool clock_display_before_menu_entry = false;
 	bool refresh_display = true;
 	uint8_t x;
 	EC ec;
+	ReceiverLedColor detectorLedColor = RECEIVER_LED_OFF;
+	ReceiverLedColor holdReceiverLedColor = NUMBER_OF_RECEIVER_LED_COLORS;
 	bool inhibit_long_encoder_press = false;
 	
 	float temp_float = 0.;
@@ -1371,16 +1683,57 @@ int main(void)
 	
 	/* Start the timer/event-driven audio flow. */
 	startAudioFlow();
+	armRuntimeWatchdog();
 
 	while (1) 
 	{
+		bool refreshReceiverLed = false;
 		EEPromMgr.serviceQueuedWrites();
 
 		if(!g_display_active_countdown)
 		{
 			MenuState_t currentMenu = setMenu(MenuGetCurrent);
+			if(currentMenu != MenuMain)
+			{
+				cancelMenuEntryTimeout(&g_menu_entry_timeout);
+			}
+			else if(takeMenuEntryTimeoutExpired(&g_menu_entry_timeout))
+			{
+				/* No encoder activity occurred after entry. Discard queued menu text
+				 * and restore the exact operational display mode from before entry. */
+				rollbackMenuEditsIfActive();
+				g_text_buff.reset();
+				clock_display_active = clock_display_before_menu_entry;
+				setMenu(MenuOperational);
+				currentMenu = MenuOperational;
+				refresh_display = true;
+			}
+			if(currentMenu != MenuOperational)
+			{
+				g_clock_display_gesture_cancel_requested = true;
+				if(clock_display_active)
+				{
+					clock_display_active = false;
+					refresh_display = true;
+				}
+			}
+			if(atomicExchangeBool(&g_clock_display_toggle_requested, false))
+			{
+				if(currentMenu == MenuOperational)
+				{
+					clock_display_active = !clock_display_active;
+					/* Drop queued text from the prior mode before changing LCD geometry. */
+					g_text_buff.reset();
+					refresh_display = true;
+				}
+				else
+				{
+					g_clock_display_gesture_cancel_requested = true;
+				}
+			}
 			
-			if(refresh_display || (currentMenu != hold_menuState))
+			if(refresh_display || (currentMenu != hold_menuState) ||
+				(clock_display_active != hold_clock_display_active))
 			{
 				refresh_display = false;
 				const bool currentIsBatteryMenu =
@@ -1407,12 +1760,15 @@ int main(void)
 				}
 				
 				hold_menuState = currentMenu;
+				hold_clock_display_active = clock_display_active;
 				display.cls();
+				hold_clock_seconds = UINT32_MAX; /* force update */
 				hold_rx_frequency = 0; /* force update */
 				hold_rf_gain_setting = 0xff; /* force update */
 				hold_audio_gain = 0xff; /* force update */
 				hold_audio_filter_mode = AUDIO_FILTER_MODE_INVALID; /* force update */
 				hold_cw_offset_setting = UINT8_MAX; /* force update */
+				hold_tuning_step_setting = UINT8_MAX; /* force update */
 				hold_pushbutton_audio_feedback = 0xff; /* force update */
 				hold_turn_tick_audio_feedback = 0xff; /* force update */
 				hold_gain_indicator_audio_feedback = 0xff; /* force update */
@@ -1428,7 +1784,9 @@ int main(void)
 				if(currentMenu == MenuOperational)
 				{
 					EEPromMgr.saveAllEEPROM();					
-					display.display(LINES_4);						
+					/* In two-line mode, logical rows 0 and 1 each occupy a
+					 * double-height pair of physical LCD rows. */
+					display.display(clock_display_active ? LINES_2 : LINES_4);
 				}
 				else if(currentMenu == MenuNoHeadphones)
 				{
@@ -1436,8 +1794,25 @@ int main(void)
 				}
 			}
 			
-			switch(currentMenu)
+			if(currentMenu == MenuOperational && clock_display_active)
 			{
+				const uint32_t clockSeconds = atomicReadU32(&g_seconds_since_poweron);
+				if(clockSeconds != hold_clock_seconds)
+				{
+					hold_clock_seconds = clockSeconds;
+					char timeRow[POWER_ON_CLOCK_TIME_ROW_SIZE];
+					char cycleRow[POWER_ON_CLOCK_CYCLE_ROW_SIZE];
+					formatPowerOnClockRows(clockSeconds, timeRow, cycleRow);
+					snprintf(g_tempStr, 13, "00%s", timeRow);
+					g_text_buff.putString(g_tempStr);
+					snprintf(g_tempStr, 13, "10%s", cycleRow);
+					g_text_buff.putString(g_tempStr);
+				}
+			}
+			else
+			{
+				switch(currentMenu)
+				{
 				case MenuOperational:
 				{
 					char str[11];
@@ -1448,7 +1823,8 @@ int main(void)
 							hold_rx_frequency = g_rx_frequency;
 				
 							frequencyString(str, hold_rx_frequency);
-							sprintf(g_tempStr, "00VFO%s%s", g_frequency_updates_enabled ? ">":" ", str);
+							snprintf(g_tempStr, 13, "00V%s%s ",
+								g_frequency_updates_enabled ? ">":" ", str);
 							g_text_buff.putString(g_tempStr);
 						}
 					}
@@ -1466,7 +1842,8 @@ int main(void)
 							else
 							{
 								frequencyString(str, hold_rx_frequency);
-								snprintf(g_tempStr, 13, "00M%02d%s%s", hold_activeMemory + 1, g_frequency_updates_enabled ? ">":" ", str);
+								snprintf(g_tempStr, 13, "00%02d%s%s", hold_activeMemory + 1,
+									g_frequency_updates_enabled ? ">":" ", str);
 							}
 							
 							g_text_buff.putString(g_tempStr);
@@ -1558,21 +1935,29 @@ int main(void)
 				case MenuSettings:
 				case MenuSetAudioFilter:
 				case MenuSetCwOffset:
+				case MenuSetTuningStep:
 				{
 					const bool showAudioFilter = currentMenu == MenuSetAudioFilter ||
 						(currentMenu == MenuSettings &&
 							settingsMenuRow == SETTING_AUDIO_FILTER);
+					const bool showCwOffset = currentMenu == MenuSetCwOffset ||
+						(currentMenu == MenuSettings &&
+							settingsMenuRow == SETTING_CW_OFFSET);
 					const AudioFilterMode mode = g_audio_filter_mode;
 					const uint8_t offsetSetting = g_cw_offset_setting;
+					const TuningStepSetting tuningStepSetting =
+						g_tuning_step_setting;
 					if (hold_settingsMenuRow != settingsMenuRow ||
 						hold_audio_filter_mode != mode ||
-						hold_cw_offset_setting != offsetSetting)
+						hold_cw_offset_setting != offsetSetting ||
+						hold_tuning_step_setting != (uint8_t)tuningStepSetting)
 					{
 						hold_settingsMenuRow = settingsMenuRow;
 						hold_audio_filter_mode = mode;
 						hold_cw_offset_setting = offsetSetting;
-						g_text_buff.putString(showAudioFilter
-							? "00Audio Filt" : "00CW Offset ");
+						hold_tuning_step_setting = (uint8_t)tuningStepSetting;
+						g_text_buff.putString(showAudioFilter ? "00Audio Filt"
+							: (showCwOffset ? "00CW Offset " : "00Tune Step "));
 						g_text_buff.putString("10          ");
 
 						const char selection = currentMenu == MenuSettings ? ' ' : '>';
@@ -1582,12 +1967,12 @@ int main(void)
 							const uint16_t centerHz = cwOffsetHz(offsetSetting);
 							if (bandwidth)
 							{
-								snprintf(g_tempStr, 13, "20%c%3u Hz", selection,
+								snprintf(g_tempStr, 13, "20%c%3u Hz   ", selection,
 									(unsigned int)bandwidth);
 								g_text_buff.putString(g_tempStr);
 								if (centerHz)
 								{
-									snprintf(g_tempStr, 13, "30%u-%uHz",
+									snprintf(g_tempStr, 13, "30%u-%uHz ",
 										(unsigned int)(centerHz - bandwidth / 2U),
 										(unsigned int)(centerHz + bandwidth / 2U));
 									g_text_buff.putString(g_tempStr);
@@ -1599,18 +1984,25 @@ int main(void)
 							}
 							else
 							{
-								snprintf(g_tempStr, 13, "20%cOFF     ", selection);
+								snprintf(g_tempStr, 13, "20%cOFF      ", selection);
 								g_text_buff.putString(g_tempStr);
 								g_text_buff.putString("30BYPASS    ");
 							}
 						}
-						else
+						else if (showCwOffset)
 						{
-							snprintf(g_tempStr, 13, "20%c%4u Hz", selection,
+							snprintf(g_tempStr, 13, "20%c%4u Hz  ", selection,
 								(unsigned int)cwOffsetHz(offsetSetting));
 							g_text_buff.putString(g_tempStr);
 							g_text_buff.putString(offsetSetting == CW_OFFSET_ZERO_SETTING
 								? "30ZERO BEAT " : "30HIGH-SIDE ");
+						}
+						else
+						{
+							snprintf(g_tempStr, 13, "20%c%3u Hz   ", selection,
+								(unsigned int)tuningStepHz(tuningStepSetting));
+							g_text_buff.putString(g_tempStr);
+							g_text_buff.putString("30PUSH x10  ");
 						}
 					}
 				}
@@ -1722,7 +2114,7 @@ int main(void)
 							frequencyString(str, chanF);
 							if(currentMenu == MenuFreqMemories)
 							{
-								snprintf(g_tempStr, 13, "20  %s  ", str);
+								snprintf(g_tempStr, 13, "20 %s  ", str);
 								g_text_buff.putString(g_tempStr);
 								
 								if(g_channel_name[g_active_memory])
@@ -1738,7 +2130,7 @@ int main(void)
 							{
 								if(currentMenu == MenuSetMemFreq)
 								{
-									snprintf(g_tempStr, 13, "20> %s  ", str);
+									snprintf(g_tempStr, 13, "20>%s  ", str);
 								}
 								else
 								{
@@ -1780,9 +2172,22 @@ int main(void)
 					if(hold_menuRow != menuRow)
 					{
 						hold_menuRow = menuRow;
+						/* About is entered from the three-line Main Menu. Restore all
+						 * four physical rows before writing the diagnostic row. */
+						display.display(LINES_4);
 						g_text_buff.putString("00Signal");
 						g_text_buff.putString("12Snagger!");
-						sprintf(g_tempStr, "20Ver:%s", SW_REVISION);
+						/* The display row has ten visible columns. Keep suffixed test
+						 * versions visible instead of truncating the final character. */
+						snprintf(g_tempStr, sizeof(g_tempStr), "20V:%s", SW_REVISION);
+						g_text_buff.putString(g_tempStr);
+						const uint16_t droppedFrames = MIN(
+							g_previous_audio_lockout ? g_previous_audio_drops :
+								atomicReadU16(&g_audio_dropped_frames), 999U);
+						snprintf(g_tempStr, sizeof(g_tempStr), "30D%u W%uL%u",
+							(unsigned int)droppedFrames,
+							g_startup_watchdog_reset ? 1U : 0U,
+							g_previous_audio_lockout ? 1U : 0U);
 						g_text_buff.putString(g_tempStr);
 					}
 				}
@@ -1792,6 +2197,7 @@ int main(void)
 				{
 				}
 				break;
+				}
 			}
 		}
 			
@@ -1904,12 +2310,22 @@ int main(void)
 		
 			if(atomicExchangeBool(&g_long_doublesense_press, false))
 			{
+				g_clock_display_gesture_cancel_requested = true;
 				if(setMenu(MenuGetCurrent) == MenuOperational) 
 				{
+					clock_display_before_menu_entry = clock_display_active;
+					clock_display_active = false;
+					refresh_display = true;
 					setMenu(MenuMain);
+					startMenuEntryTimeout(&g_menu_entry_timeout);
+					if(g_encoderswitch_pressed)
+					{
+						cancelMenuEntryTimeout(&g_menu_entry_timeout);
+					}
 				}
 				else
 				{
+					cancelMenuEntryTimeout(&g_menu_entry_timeout);
 					commitMenuEditsIfActive();
 					setMenu(MenuOperational);
 				}
@@ -2012,11 +2428,7 @@ int main(void)
 			uint16_t rightsense_presses = atomicExchangeU16(&g_handle_counted_rightsense_presses, 0);
 			if(rightsense_presses)
 			{
-				if(rightsense_presses == 1)
-				{
-					LEDS.blink(LEDS_OFF, true);
-				}
-				else if (rightsense_presses == 2)
+				if (rightsense_presses == 2)
 				{
 					if(g_encoderswitch_pressed)
 					{
@@ -2107,21 +2519,38 @@ int main(void)
 			uint16_t encoder_presses = atomicExchangeU16(&g_handle_counted_encoder_presses, 0);
 			if(encoder_presses)
 			{
+				/* Also cancel here in case the closure was queued just before menu
+				 * entry and its counted action arrived just afterward. */
+				cancelMenuEntryTimeout(&g_menu_entry_timeout);
 				if(encoder_presses == 1)
 				{
-					if((g_frequency_mode == MODE_VFO) && advanceActiveMemory(UP))
+					/* Receiver-mode selection belongs only to the normal operational
+					 * display; menu and clock screens must retain their current state. */
+					if((setMenu(MenuGetCurrent) == MenuOperational) && !clock_display_active)
 					{
-						if (tuneReceiverTo(g_channel_frequency[g_active_memory]))
+						if(g_frequency_mode == MODE_VFO)
 						{
-							g_frequency_mode = MODE_MEMORY;
+							const uint8_t selectedMemory = findCurrentOrNextActiveMemory(
+								g_channel_frequency,
+								NUMBER_OF_FREQUENCY_CHANNELS,
+								g_active_memory,
+								INVALID_CHANNEL);
+							if(selectedMemory != INVALID_CHANNEL)
+							{
+								g_active_memory = selectedMemory;
+								if (tuneReceiverTo(g_channel_frequency[g_active_memory]))
+								{
+									g_frequency_mode = MODE_MEMORY;
+								}
+							}
 						}
-					}
-					else
-					{
-						g_frequency_mode = MODE_VFO;
-					}
+						else
+						{
+							g_frequency_mode = MODE_VFO;
+						}
 				
-					refresh_display = true;
+						refresh_display = true;
+					}
 				}
 				else if (encoder_presses == 2)
 				{
@@ -2206,6 +2635,12 @@ int main(void)
 								g_cw_offset_edit_active = true;
 								setMenu(MenuSetCwOffset);
 							}
+							else if (settingsMenuRow == SETTING_TUNING_STEP)
+							{
+								g_tuning_step_edit_original = g_tuning_step_setting;
+								g_tuning_step_edit_active = true;
+								setMenu(MenuSetTuningStep);
+							}
 							else
 							{
 								g_audio_filter_edit_original = g_audio_filter_mode;
@@ -2217,6 +2652,7 @@ int main(void)
 
 						case MenuSetAudioFilter:
 						case MenuSetCwOffset:
+						case MenuSetTuningStep:
 						{
 							commitMenuEditsIfActive();
 							setMenu(MenuBackOne);
@@ -2287,6 +2723,7 @@ int main(void)
 		
 			if(atomicExchangeBool(&g_long_encoder_press, false))
 			{
+				cancelMenuEntryTimeout(&g_menu_entry_timeout);
 				if(!inhibit_long_encoder_press)
 				{
 				}
@@ -2300,6 +2737,9 @@ int main(void)
 			int rotary_step = atomicConsumeIntStep(&g_rotary_count);
 			if(rotary_step)
 			{
+				/* Recheck in the foreground so a detent queued just before menu
+				 * entry still disarms the newly started timeout. */
+				cancelMenuEntryTimeout(&g_menu_entry_timeout);
 				uint8_t pwm = g_rf_gain_setting;
 			
 				atomicWriteU16(&g_powerdown_seconds, INACTIVITY_POWER_DOWN_DELAY_SECONDS);
@@ -2320,7 +2760,7 @@ int main(void)
 								if(g_frequency_mode == MODE_VFO)
 								{
 									Frequency_Hz requested_frequency = g_rx_frequency;
-									uint32_t step_hz = g_encoderswitch_pressed ? 1000 : 100;
+									uint32_t step_hz = selectedTuningStepHz();
 									if(receiverFrequencyStep(g_rx_frequency, 1, step_hz, &requested_frequency))
 									{
 									(void)tuneReceiverTo(requested_frequency);
@@ -2383,11 +2823,8 @@ int main(void)
 					
 						case MenuSetMemFreq:
 						{
-							uint32_t step_hz = g_encoderswitch_pressed ? 1000 : 100;
-							(void)rxTuneMemoryStep(&g_rx_frequency,
-								&g_channel_frequency[g_active_memory],
-								1,
-								step_hz);
+							uint32_t step_hz = selectedTuningStepHz();
+							(void)tuneActiveMemoryStep(1, step_hz);
 						}
 						break;
 					
@@ -2446,6 +2883,13 @@ int main(void)
 							{
 								(void)applyCwOffsetSetting(nextSetting);
 							}
+						}
+						break;
+
+						case MenuSetTuningStep:
+						{
+							g_tuning_step_setting = nextTuningStepSetting(
+								g_tuning_step_setting, true);
 						}
 						break;
 
@@ -2518,7 +2962,7 @@ int main(void)
 								if(g_frequency_mode == MODE_VFO)
 								{
 									Frequency_Hz requested_frequency = g_rx_frequency;
-									uint32_t step_hz = g_encoderswitch_pressed ? 1000 : 100;
+									uint32_t step_hz = selectedTuningStepHz();
 									if(receiverFrequencyStep(g_rx_frequency, -1, step_hz, &requested_frequency))
 									{
 									(void)tuneReceiverTo(requested_frequency);
@@ -2587,11 +3031,8 @@ int main(void)
 					
 						case MenuSetMemFreq:
 						{
-							uint32_t step_hz = g_encoderswitch_pressed ? 1000 : 100;
-							(void)rxTuneMemoryStep(&g_rx_frequency,
-								&g_channel_frequency[g_active_memory],
-								-1,
-								step_hz);
+							uint32_t step_hz = selectedTuningStepHz();
+							(void)tuneActiveMemoryStep(-1, step_hz);
 						}
 						break;
 					
@@ -2661,11 +3102,18 @@ int main(void)
 						}
 						break;
 
+						case MenuSetTuningStep:
+						{
+							g_tuning_step_setting = nextTuningStepSetting(
+								g_tuning_step_setting, false);
+						}
+						break;
+
 						case MenuSettings:
 						{
 							if (settingsMenuRow == SETTING_AUDIO_FILTER)
 							{
-								settingsMenuRow = SETTING_CW_OFFSET;
+								settingsMenuRow = SETTING_TUNING_STEP;
 							}
 							else
 							{
@@ -2746,6 +3194,7 @@ int main(void)
 			uint16_t signal_to_noise = 0.;
 			static uint16_t consecutiveDetect=0, consecutiveNoise=0;
 			static uint8_t holdPWM = 255;
+			static SignalDetectorStability detectorStability;
 			bool sigDetected = false;
 
 			if (g_signal_analysis_reset_requested)
@@ -2762,6 +3211,7 @@ int main(void)
 				consecutiveDetect = 0;
 				consecutiveNoise = 0;
 				holdPWM = 255;
+				detectorStability.Reset();
 				g_signal_analysis_reset_requested = false;
 			}
 								
@@ -2769,12 +3219,8 @@ int main(void)
 
 			int clipCount = 0;
 
-			float levels[MAX_GOERTZEL_TARGETS] = {};
-			g_goertzel.Magnitudes2(levels, MAX_GOERTZEL_TARGETS,
-				&clipCount);
+			level = g_goertzel.Magnitude2(&clipCount);
 			g_goertzel.ReleaseSamples();
-
-			level = levels[0] + levels[1] + levels[2];
 
 			if(1)
 			{		
@@ -2785,7 +3231,10 @@ int main(void)
 					low_water = 999999.;
 					nominal = 0.;
 					init = 20;
+					detectorStability.Reset();
 				}
+
+				level = detectorStability.Smooth(level);
 				
 				if(init)
 				{
@@ -2812,13 +3261,17 @@ int main(void)
 						g_high_water_buff.put(high_water);
 						highSigDetectThreshold = nominal + (g_high_water_buff.olympic() / 4.);
 						
-						sigDetected = level > highSigDetectThreshold;					
 					}
 					else // if(level < (nominal - 100.)) 
 					{
 						low_water = ((9. * low_water + level) / 10.);
 						g_nominal_buff.put(low_water);
 					}
+
+					/* A lower release threshold prevents one noisy block from breaking
+					 * a valid tone while retaining the established acquisition level. */
+					sigDetected = detectorStability.Update(level, nominal,
+						highSigDetectThreshold);
 										
 					g_rssi_buff.put(receiverSignalScore(highSigDetectThreshold, nominal));
 					signal_to_noise = g_rssi_buff.olympic();
@@ -2831,8 +3284,8 @@ int main(void)
 						{
 							if(signal_to_noise > 13)
 							{
-								LEDS.blink(LEDS_GREEN_ON_CONSTANT, true);
-								LEDS.blink(LEDS_RED_OFF);
+								detectorLedColor = RECEIVER_LED_GREEN;
+								refreshReceiverLed = true;
 							}
 							
 							consecutiveNoise = 0;	
@@ -2859,8 +3312,8 @@ int main(void)
 
 						if(consecutiveNoise > 2)
 						{
-							LEDS.blink(LEDS_RED_ON_CONSTANT, true);
-							LEDS.blink(LEDS_GREEN_OFF, true);
+							detectorLedColor = RECEIVER_LED_RED;
+							refreshReceiverLed = true;
 						}
 					}									
 				}
@@ -2873,16 +3326,34 @@ int main(void)
 				}
 			}
 		}
+
+		/* Direction indication is derived from the RF outputs actually enabled.
+		 * Releasing the sense button restores the latest detector color. */
+		const ReceiverLedColor receiverLedColor = resolveReceiverLedColor(
+			g_cardioid_front_enabled,
+			g_cardioid_back_enabled,
+			detectorLedColor);
+		if(refreshReceiverLed || receiverLedColor != holdReceiverLedColor)
+		{
+			applyReceiverLedColor(receiverLedColor);
+			holdReceiverLedColor = receiverLedColor;
+		}
 		
 		
 		
 //======================================================= 
 				
+		const MenuState_t watchdogMenu = setMenu(MenuGetCurrent);
+		const bool audioExpected = watchdogMenu != MenuBattery &&
+			watchdogMenu != MenuSetmAh && watchdogMenu != MenuSetBatThresh;
+		serviceRuntimeWatchdog(audioExpected);
+
 		/********************************
 		 * Handle sleep
 		 ******************************/
 		if(g_go_to_sleep_now)
 		{
+			wdt_init(WD_DISABLE);
 			LEDS.deactivate();
 			shutdown_receiver();
 			PORTA_set_pin_level(PWR_5V_ENABLE, LOW);	
@@ -2911,6 +3382,8 @@ int main(void)
 			atmel_start_init();
 			PORTA_set_pin_level(PWR_5V_ENABLE, HIGH);  /* Enable 5V power regulator */
 			init_receiver();
+			startAudioFlow();
+			armRuntimeWatchdog();
 			
 			if(g_awakenedBy == AWAKENED_BY_BUTTONPRESS)
 			{	
@@ -2928,8 +3401,25 @@ int main(void)
 
 void wdt_init(WDReset resetType)
 {
-	/* Watchdog control is not implemented in the released 0.38 firmware. */
-	(void)resetType;
+	wdt_reset();
+	while (WDT.STATUS & WDT_SYNCBUSY_bm)
+	{
+	}
+
+	uint8_t period = WDT_PERIOD_2KCLK_gc;
+	if (resetType == WD_DISABLE)
+	{
+		period = WDT_PERIOD_OFF_gc;
+	}
+	else if (resetType == WD_FORCE_RESET)
+	{
+		period = WDT_PERIOD_8CLK_gc;
+	}
+
+	ccp_write_io((void*)&WDT.CTRLA, period);
+	while (WDT.STATUS & WDT_SYNCBUSY_bm)
+	{
+	}
 }
 
 EC hw_init()

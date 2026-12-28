@@ -1,0 +1,134 @@
+SignalSnagger 80m receiver   /   2W Dual Lock   /   Design review only
+
+First round only
+Open SignalSnagger-2W-Fit-Guide.pdf. Print one of each of the nine pieces
+in 1-Fit-checks. A and B check closure. C checks a pair of PCB mounting bosses.
+D uses both right-hand wall sections plus the actual button. The same
+button geometry appears in 2-Receiver as part 05. Use two buttons for
+one complete receiver. Please share the results before printing a full case.
+Leave 3-Optional-compass for a later trial.
+
+Import each STEP as a separate solid in mm at 100%. Each file is centered
+around X = Y = 0 with its lowest point at Z = 0. They will overlap if you
+import them all at a common origin. Keep them separate and place them
+individually. Preserve the supplied axes for the trial, including the
+90 degree difference between the long axes of B1 and B2. Page 1 shows
+the proposed orientation on the plate. Pages 2 and 3 show how to fit
+the parts after printing.
+
+Turn B1 so the rim that touched the bed faces up. Turn B2 so the tongue
+faces down. Align the long edges and the two rounded ends. The straight
+cut across each piece points toward the omitted screw end. Start with B2
+offset 1.80 mm toward that cut, then slide it toward the rounded end.
+
+X1 Carbon setup
+Bambu Studio 2.9.2.65, 0.4 mm nozzle, textured PEI plate and gray
+Bambu PETG Basic. The STEP files contain geometry only. Arrange the
+objects on your plates and choose layer height, wall count and infill
+for each part. Use the same settings for each sample and its full part.
+The "Parent for test" column in Parts.csv gives the full part number.
+
+Choose standard or tree supports to suit each overhang. Skip brims and
+rafts where practical. A1 has a small footprint and an overhanging hook.
+Check its stability in Preview and use a local brim if needed. Check
+that supports can be removed from the latch slot and button opening.
+
+Please share the saved Bambu Studio 3MF projects for the test pieces
+and any full parts you print. The projects let us reproduce the layout,
+orientations, supports and settings. Please flag any CAD edits or changes
+to flow, hole, contour or elephant foot compensation.
+
+Earlier Prusa trial settings, for comparison only (first / later layers)
+  A1, B1, C1, D1    Rear shell     0.20 / 0.10 mm
+  A2, C2, D2        Front cover    0.24 / 0.16 mm
+  B2                Battery lid    0.20 / 0.10 mm
+  D3                Button         0.15 / 0.075 mm
+
+The old shells used three walls and 20% infill. The button was solid.
+These values are examples from an earlier design. Choose your own X1C
+settings. Check the first layer and the full toolpath before printing.
+Keep the hook, latch ramp, boss faces, barrel, recess and guide clear.
+Check the dry fit before filing or sanding. Keep the original dimensions
+for the first trial so we can tell which features need adjustment.
+
+What to report
+A    Does the corner seat and stay engaged without prying? Where does it rub?
+B    Does the lid slide home evenly along all 29 mm? Check release after cycling.
+C    What measured shim fits with the seam seated? Contact is on the inner
+     ledge. Leave the designed gap between the outer lips alone.
+D    Does the button move freely in both directions and stay captured outward?
+     Hold it from inside. There is no switch spring or PCB stop in this sample.
+A photo of the contact area and an unmodified sample are helpful if a fit fails.
+
+Second round after reviewing the samples
+For one receiver, use parts 01 through 06 in 2-Receiver. Print one of
+each except 05, which needs two copies. Center each shell separately,
+long axis along X. Check that supports and any brim clear the front-left
+exclusion zone. Keep all four 2 mm drains open.
+
+The 2W rear and cover have the bottom skirt. The removable holder uses
+a separate backplate. Keep both shells from this revision together. Avoid
+the old Prusa projects. The 25 mm encoder shaft and Rev 0.4 PCB layout
+must match the test hardware. Print only the plastic parts listed here.
+The axle, keeper, screws, tape, shims, electronics and compass are separate.
+The sample results do not establish full-shell flatness, water resistance,
+switch operation, antenna performance or breakaway strength.
+
+Verification and remaining checks
+Source file   SignalSnagger-2W-Dual-Lock.FCStd
+Source SHA-256   1d090ca956b8294c9ceafa806d1591a4352ba0d25b0c3b6cf0226b9f3bf1c4db
+The STEP files were reopened in FreeCAD and compared with the source
+geometry. Each was one valid solid and gave a closed test mesh. The
+reassembled samples were checked at multiple positions in CAD. The hook
+was tested from 0 to 30 degrees. The latch was checked every 0.05 mm
+along the 1.80 mm slide. The button was checked from 0.31 mm inward to
+0.25 mm outward. These are geometric checks without friction or print error.
+All four nominal boss gaps measure 1.625 mm. The short samples start
+on different surfaces from the complete shells, so the layer positions
+may change. Recheck all four seats in the full slice and in the print.
+
+[ ] Match the hardware
+   Identify the enclosure revision, PCB revision and layout, sense switch
+   positions, encoder bushing and shaft length. Check the wheel and cover
+   against the actual parts. Flag any differences between the test
+   hardware and the design.
+   Pending. Compare the actual board, switches and encoder with this design.
+
+[ ] Confirm the printer
+   Record the printer model, nozzle diameter, usable build volume, sheet,
+   filament and slicer version. Confirm the selected printer preset
+   matches the recipient's machine.
+   Confirmed by Robert on December 23-24, 2026. X1 Carbon, 0.4 mm nozzle,
+   256 x 256 x 250 mm usable, 18 x 28 mm front-left exclusion, textured PEI,
+   gray Bambu PETG Basic and Bambu Studio 2.9.2.65. Check the selected
+   presets in the saved projects when available.
+
+[ ] Bundle the matching files
+   Include the FreeCAD assembly, drawings, slice specifications and
+   configured 3MF projects for every print job. Verify the actual
+   attachments or download contents against the file list and quantities.
+   Include the files referenced by the instructions and tell the
+   recipient to open each 3MF as a project.
+   Partial. STEP geometry, guide and inventory only. The original FreeCAD
+   source, final slice specifications and X1C projects are outside this set.
+
+[ ] Reopen and slice each delivered 3MF
+   Open it as a project in a fresh slicer session. Verify scale, bed face,
+   orientation, first and subsequent layer heights, infill, brim,
+   supports and local modifiers. Resolve slicer errors and unwaived
+   warnings before handoff.
+   Pending. No Bambu Studio 3MF or G-code is included.
+
+[ ] Check the complete print envelope
+   Inspect the first layer and full preview. Check bed contact, lifting
+   risks, unsupported spans and support removal. Confirm the part, skirt,
+   brim and supports fit the bed and the complete job stays within the
+   machine's travel limits.
+   Pending. Confirm the centered footprint in Studio, including all supports.
+
+[ ] Measure the sliced fit
+   Check all PCB seat pairs against the board thickness, switch alignment,
+   encoder clearance, mating seams, latch and drain openings. Record
+   those results with the job estimates and list physical tests still
+   pending. Repeat affected checks after changes.
+   Pending. Check the four seats, seams, moving parts and four 2 mm drains.
