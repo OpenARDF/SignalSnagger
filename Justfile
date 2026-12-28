@@ -52,6 +52,10 @@ test:
 spice-check:
     ./scripts/check-spice-models.sh
 
+# Run the recovered rev 0.4.1 RF-to-headphone case with standalone ngspice.
+receiver-sim rf_peak_uv="10":
+    python3 ./scripts/receiver-sim.py --rf-peak-uv "{{rf_peak_uv}}"
+
 # Reproducible firmware build using the pinned released toolchain inputs.
 avr-build:
     ./scripts/avr-build.sh

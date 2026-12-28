@@ -1,0 +1,292 @@
+(footprint "DO-219AD"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Diode SMF (DO-219AB), http://www.vishay.com/docs/95572/smf_do-219ab.pdf")
+	(tags "Diode SMF (DO-214AB)")
+	(property "Reference" "REF**"
+		(at 0.95 1.55 180)
+		(layer "F.SilkS")
+		(uuid "78d72c1b-dafe-49ae-aa9e-de2c79ecdc0b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DO-219AD"
+		(at 0 2 180)
+		(layer "F.Fab")
+		(uuid "3f6ee3b0-d875-482b-bdb8-7c0689c767b1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/89019/mss1p4.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d4991f45-bcfa-46ff-ac2e-0d01858d5eba")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "DIODE SCHOTTKY 40V 1A MICROSMP"
+		(at 328.9 206.5 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ab763e4-f23a-4777-bef9-6cada8949010")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.28 -1.01)
+		(end -2.28 1.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6b443ab8-d13c-4f46-81ca-abbf12c12bfe")
+	)
+	(fp_line
+		(start -2.28 -1.01)
+		(end 1.4 -1.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "67ffbf9a-9d71-43da-9431-95254cf9512f")
+	)
+	(fp_line
+		(start -2.28 1.01)
+		(end 1.4 1.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c666e752-30d5-413a-9574-348943906c9e")
+	)
+	(fp_line
+		(start -0.835 -1.915)
+		(end 1.095 -1.905)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4796cc0e-08f8-4712-9b81-9a72ebdfe464")
+	)
+	(fp_line
+		(start -0.255 -2.365)
+		(end -0.245 -1.395)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a4724b59-9fdd-46e1-a37f-4e0695258fe6")
+	)
+	(fp_poly
+		(pts
+			(xy 0.405 -1.585) (xy -0.175 -1.905) (xy 0.405 -2.265)
+		)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "8c8bf826-0d8f-47c8-ba32-f6b7ba5685f5")
+	)
+	(fp_line
+		(start -2.35 -1.15)
+		(end 2.35 -1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d70f5d09-6615-44f1-b6e0-eedec883d879")
+	)
+	(fp_line
+		(start -2.35 1.15)
+		(end -2.35 -1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "51922175-4c44-4a31-bb11-efc74e3866fe")
+	)
+	(fp_line
+		(start 2.35 -1.15)
+		(end 2.35 1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "dfd80ab4-a65f-4c13-ab69-b7a57a38de5a")
+	)
+	(fp_line
+		(start 2.35 1.15)
+		(end -2.35 1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "70d8d5c4-6ca3-4d9d-b0ee-1b92bdb07be0")
+	)
+	(fp_line
+		(start -1.4 0.9)
+		(end -1.4 -0.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f080c537-71c6-4dd9-bb4a-555a57d72838")
+	)
+	(fp_line
+		(start -0.3 -0.4)
+		(end -0.3 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6570818d-b65a-4af2-a941-77a34cdee375")
+	)
+	(fp_line
+		(start -0.3 0)
+		(end -0.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "eb136cc3-693a-48e0-b2f1-5f3abbed5429")
+	)
+	(fp_line
+		(start -0.3 0)
+		(end 0.3 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "19a7dc8f-95c1-4aed-b807-27027ace376b")
+	)
+	(fp_line
+		(start -0.3 0.00102)
+		(end 0.3 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3eec8770-0c7b-4bb2-86fa-8b30cd211c1c")
+	)
+	(fp_line
+		(start 0.3 0)
+		(end 0.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0b6bb0fd-afaf-441d-98b6-095ac00e7062")
+	)
+	(fp_line
+		(start 0.3 0.4)
+		(end 0.3 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "08d6ed6b-83d0-422a-901a-ee867601b833")
+	)
+	(fp_line
+		(start 1.4 -0.9)
+		(end -1.4 -0.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d1cd004f-5133-4cc3-8970-e57a12bda7bd")
+	)
+	(fp_line
+		(start 1.4 -0.9)
+		(end 1.4 0.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "78e77660-71db-4fcc-880a-f3661429fbe5")
+	)
+	(fp_line
+		(start 1.4 0.9)
+		(end -1.4 0.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "91071e44-e7cf-47b2-b33b-9fbb68533ee5")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -2 180)
+		(layer "F.Fab")
+		(uuid "a2e2a35a-1639-4a45-9317-1cb5d6d19f92")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1 0)
+		(size 2 1.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "af0cbc82-9747-4f5c-bf7b-a3e94024473a")
+	)
+	(pad "2" smd rect
+		(at 0.9 0)
+		(size 0.8 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ff8ac255-28e9-4efa-a61c-7a94d4ff99da")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMF.wrl"
+		(offset
+			(xyz -0.3 0 0)
+		)
+		(scale
+			(xyz 0.35 0.25 0.5)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

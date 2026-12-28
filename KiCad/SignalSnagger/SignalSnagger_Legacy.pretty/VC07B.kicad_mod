@@ -1,0 +1,199 @@
+(footprint "VC07B"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "CP, Radial series, Radial, pin pitch=10.00mm, diameter=11.5mm, Supercapacitor, http://www.elna.co.jp/en/capacitor/double_layer/catalog/pdf/dx_e.pdf")
+	(tags "CP Radial series Radial pin pitch 10.00mm diameter 11.5mm supercapacitor")
+	(property "Reference" "REF**"
+		(at -3.56 7.16 90)
+		(layer "F.SilkS")
+		(uuid "e2130da5-6bfd-4cff-a6e0-ce36fa9ed320")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "VC07B"
+		(at -0.23 1.58 180)
+		(layer "F.Fab")
+		(uuid "fad026d3-0846-44b8-ac9b-fc5c71aeb7d2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "f1f935bb-68ab-4a33-b7c6-bb4b792d4b97")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "20df0e99-db9d-4daa-a20f-7f5dd63c3d7f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 5.68 -1.97)
+		(end 8.08 -1.97)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "be8713cb-8c69-49bb-acd9-8802d55d218d")
+	)
+	(fp_line
+		(start 8.08 -1.97)
+		(end 8.08 2.03)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ec19e519-279b-4d08-8288-be58fe8a8d44")
+	)
+	(fp_line
+		(start 8.08 2.03)
+		(end 5.68 2.03)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4e8265bd-1126-4666-b4b4-266d80788e2f")
+	)
+	(fp_arc
+		(start 5.67 2)
+		(mid -5.672564 0)
+		(end 5.67 -2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fc4ead07-2c75-4f81-b5b2-9b940d5c0fbf")
+	)
+	(fp_line
+		(start 5.67 -2)
+		(end 8.28 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2be7b066-c2ff-480b-85f2-398b9dc58fb3")
+	)
+	(fp_line
+		(start 8.28 -2)
+		(end 8.28 2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "684b317f-96b2-4563-94b7-a9f9dbce19d3")
+	)
+	(fp_line
+		(start 8.28 2)
+		(end 5.67 2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f373845e-cd0b-4b97-9e4c-8fd56c27cfa7")
+	)
+	(fp_arc
+		(start 5.67 2)
+		(mid -5.672564 0)
+		(end 5.67 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f5f503b5-f93a-4eb0-a9b7-af9692dd025f")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.75 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e1c3e282-b6b0-4028-8ab4-94f132389afb")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 5 0 180)
+		(layer "F.Fab")
+		(uuid "872fc3e3-6f14-4f00-aac2-46697acceeb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 -3.9)
+		(size 3.5 3.5)
+		(drill 2.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(uuid "8f66f8ce-b782-479c-bb13-b0f17be7fa48")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 3.9)
+		(size 3.5 3.5)
+		(drill 2.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(uuid "b22575e4-0838-4d53-a202-9782ea057b6e")
+	)
+	(pad "2" thru_hole oval
+		(at 5.8 0)
+		(size 3.5 3.5)
+		(drill oval 2.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a9099b8e-83d3-42a9-8fc6-6ccc4acfec5a")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Capacitor_THT.3dshapes/Trimmer_Cap.wrl"
+		(offset
+			(xyz 0 0 3)
+		)
+		(scale
+			(xyz 0.4 0.4 0.4)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

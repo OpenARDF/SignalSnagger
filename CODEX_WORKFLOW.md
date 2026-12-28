@@ -38,6 +38,19 @@
 - Keep unrelated KiCad changes outside firmware commits. Use `just
   stage-preview` before `just stage-non-kicad` or `just commit-push`.
 
+## Hardware versioning
+
+- Use the KiCad schematic as the source of truth for component values, BOM
+  fields, footprint assignments, and net connectivity when updating the PCB.
+- Increment the SignalSnagger hardware revision for each new design version
+  that is committed and pushed. For a small change in the 0.4 family, increment
+  the third field, for example from the archived 0.4 baseline to 0.4.1.
+- The 0.4 family starts with the RF amplifier bias redesign from PWM control
+  to a DAC and bias amplifier.
+- Record the hardware revision in the root and hierarchical schematic title
+  blocks and in the PCB title block for the corresponding layout. Track the
+  firmware version independently.
+
 ## Build and verification
 
 - Start with `just --list` and use repository recipes instead of reconstructing

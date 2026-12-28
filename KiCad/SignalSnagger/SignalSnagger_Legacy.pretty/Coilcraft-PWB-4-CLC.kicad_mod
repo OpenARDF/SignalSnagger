@@ -1,0 +1,182 @@
+(footprint "Coilcraft-PWB-4-CLC"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Through hole pin header")
+	(tags "pin header")
+	(property "Reference" "REF**"
+		(at 0.015 2.26 0)
+		(layer "F.SilkS")
+		(uuid "222338e8-266e-459a-8d21-fa4a2df7fe9f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Coilcraft-PWB-4-CLC"
+		(at 0.3175 7.3914 0)
+		(layer "F.Fab")
+		(uuid "90bd1496-eb69-4815-81df-4aa28d3d1509")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0 0)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "7ca163bb-88f1-4e20-9488-a9008c1f6d52")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "8793721a-51e1-4d54-93a7-5c6c6106ff8b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -3.88 -3.61)
+		(end -3.76 -3.67)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "45d28d69-fefe-4220-a07c-f9f871cfbecc")
+	)
+	(fp_text user "CT"
+		(at -4.44 -0.01 0)
+		(layer "F.SilkS")
+		(uuid "2bf3a2e5-f411-46ff-949b-3e7b4170f108")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "S"
+		(at 4.18 -2.51 0)
+		(layer "F.SilkS")
+		(uuid "7ab4a345-285d-451e-a753-1088d3f3653f")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "S'"
+		(at 4.33 2.55 0)
+		(layer "F.SilkS")
+		(uuid "a8729fc5-e34a-410b-9b4f-97d5020b5aef")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "P"
+		(at -4.055 -2.35 0)
+		(layer "F.SilkS")
+		(uuid "cf3dd574-c863-40a4-8936-5183653f5af4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "CT"
+		(at 4.605 0.45 0)
+		(layer "F.SilkS")
+		(uuid "d1bca8f1-b5d3-472f-95e6-28c44bb97037")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "P'"
+		(at -4.185 3.1 0)
+		(layer "F.SilkS")
+		(uuid "ec72418e-b42d-4928-a1fc-8dcb6159d7ce")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.925 -2.54 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8edfe57b-664e-47c8-b9bc-742187f29899")
+	)
+	(pad "2" smd rect
+		(at -2.925 0 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f7bd35a0-6a1e-4a56-81af-b3b82a2e5670")
+	)
+	(pad "3" smd rect
+		(at -2.925 2.54 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "40976abb-a8c4-4da6-8c83-a7d3d3bf9783")
+	)
+	(pad "4" smd rect
+		(at 2.925 2.54 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7677ede6-1f85-4d8f-a7c2-17bea74f83e9")
+	)
+	(pad "5" smd rect
+		(at 2.925 0 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "08ae0cd5-029b-4100-9008-bcd27e2408da")
+	)
+	(pad "6" smd rect
+		(at 2.925 -2.54 270)
+		(size 1.27 1.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "09e14f91-fe29-49d2-898b-f2d9b0e888bd")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Transformer_SMD.3dshapes/Coilcraft-PWB1Series.wrl"
+		(offset
+			(xyz 0 0 0.75)
+		)
+		(scale
+			(xyz 395 395 395)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)

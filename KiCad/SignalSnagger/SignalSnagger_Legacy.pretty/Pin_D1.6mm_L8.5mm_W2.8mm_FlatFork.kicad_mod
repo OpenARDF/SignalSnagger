@@ -1,0 +1,208 @@
+(footprint "Pin_D1.6mm_L8.5mm_W2.8mm_FlatFork"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "solder Pin_ with flat with fork, hole diameter 1.4mm, length 8.5mm, width 2.8mm, e.g. Ettinger 13.13.890, https://katalog.ettinger.de/#p=434")
+	(tags "solder Pin_ with flat fork")
+	(property "Reference" "REF**"
+		(at -2.575 -0.22 270)
+		(layer "F.SilkS")
+		(uuid "6b4233f5-5305-4aaf-88b4-ac31b968380b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pin_D1.6mm_L8.5mm_W2.8mm_FlatFork"
+		(at 7.89 -0.4 0)
+		(layer "F.Fab")
+		(uuid "7f3a0fa5-3bf6-4db5-bf39-2e3495a935ab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "480e0a51-4992-409e-a497-066efb858abd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "fa9211de-bd80-48b4-af2e-12bec9c673dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.6 -1.6)
+		(end -1.6 1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3d8fc3d2-fb25-43d2-b7f4-8d376182ebaa")
+	)
+	(fp_line
+		(start -1.6 -1.6)
+		(end 1.6 -1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ec8b9020-44fa-4221-ac54-01ed0dede4e8")
+	)
+	(fp_line
+		(start -1.6 1.6)
+		(end 1.6 1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a9214392-af75-4a15-a07d-61386ec5455f")
+	)
+	(fp_line
+		(start 1.6 -1.6)
+		(end 1.6 1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96ca84c5-f5e4-4952-9280-357fb06f3a9e")
+	)
+	(fp_line
+		(start -1.9 -1.8)
+		(end -1.9 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "977c9fc3-c9ab-42e7-a3c6-bd7419df3cdc")
+	)
+	(fp_line
+		(start -1.9 -1.8)
+		(end 1.9 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bbe6d1fa-41f5-4203-bfc1-ec3317627975")
+	)
+	(fp_line
+		(start 1.9 1.8)
+		(end -1.9 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f074bef8-5e6d-4f4f-8d44-54c397c827ce")
+	)
+	(fp_line
+		(start 1.9 1.8)
+		(end 1.9 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "38308367-4562-4a6a-bd15-9e81dd42d931")
+	)
+	(fp_line
+		(start -1.4 -0.25)
+		(end 1.4 -0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "34f4dab6-6acd-4895-9933-9f020e7a4d20")
+	)
+	(fp_line
+		(start -1.4 0.25)
+		(end -1.4 -0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7aa91509-e9ed-4fbe-9f8a-767a189822b1")
+	)
+	(fp_line
+		(start 1.4 -0.25)
+		(end 1.4 0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f370cba4-accf-48ce-97ea-8554447990d0")
+	)
+	(fp_line
+		(start 1.4 0.25)
+		(end -1.4 0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "196028da-dc90-4e6e-a511-0257e5edb92e")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.25 0)
+		(layer "F.Fab")
+		(uuid "3f44e56b-06fb-4a81-96f5-e3128ffe9d91")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.8 2.8)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fe862847-64b0-48df-8309-605ce3303338")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Connector_Pin.3dshapes/5005004.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 0.4 0.4 0.4)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)
