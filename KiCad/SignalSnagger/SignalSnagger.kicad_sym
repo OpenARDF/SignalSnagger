@@ -2826,7 +2826,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Jumper:Jumper_THT-1x02_Bridged_Circular"
+		(property "Footprint" "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2862,7 +2862,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "Jumper_THT-1x02_Bridged_Circular"
+		(property "ki_fp_filters" "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5701,7 +5701,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+		(property "Footprint" "SignalSnagger_Legacy:SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 			(at 0 1.524 90)
 			(effects
 				(font
@@ -5737,7 +5737,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+		(property "ki_fp_filters" "SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 			(at 0 0 0)
 			(effects
 				(font

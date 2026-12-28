@@ -183,7 +183,7 @@ def main():
 
     summary = {
         "kicad": version,
-        "schematic_revision": "0.4.5",
+        "schematic_revision": "0.4.6",
         "gain_dac_output_v": mean(row[4] for row in rf_waveform),
         "rf_bias_output_v": mean(row[5] for row in rf_waveform),
         "ngspice": next(line.strip() for line in subprocess.check_output(

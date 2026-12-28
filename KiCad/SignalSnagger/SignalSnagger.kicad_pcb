@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.5")
+		(rev "0.4.6")
 		(date "2026-02-13")
 	)
 	(layers
@@ -559,12 +559,12 @@
 			)
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm_M3"
+	(footprint "SignalSnagger_Legacy:MountingHole_3.175mm_Plated_Pad5mm"
 		(layer "F.Cu")
 		(uuid "015f1094-05b4-43f2-b598-43454812a520")
 		(at 81.964 113.665)
-		(descr "Mounting Hole 3.2mm, no annular, M3")
-		(tags "mounting hole 3.2mm no annular m3")
+		(descr "Plated mounting hole, 3.175 mm drill and 5 mm copper pad")
+		(tags "MountingHole 3.175mm Plated Pad5mm")
 		(property "Reference" "H902"
 			(at 0 -4.2 0)
 			(layer "F.SilkS")
@@ -4796,12 +4796,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x03_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinHeader_1x03_P1.27mm_NoCourtyard"
 		(layer "F.Cu")
 		(uuid "19884859-332c-41f4-b6f7-a067524bd20f")
 		(at 109.3725 104.3 90)
-		(descr "Through hole straight pin header, 1x03, 1.27mm pitch, single row")
-		(tags "Through hole pin header THT 1x03 1.27mm single row")
+		(descr "Vertical 1x03 header, 1.27 mm pitch, no courtyard at RV102")
+		(tags "PinHeader 1x03 P1.27mm NoCourtyard")
 		(property "Reference" "RV102"
 			(at -1.24 1.225 0)
 			(layer "B.SilkS")
@@ -23170,12 +23170,12 @@
 			)
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm_M3"
+	(footprint "SignalSnagger_Legacy:MountingHole_3.175mm_Plated_Pad5mm"
 		(layer "F.Cu")
 		(uuid "7c5d9931-18f0-4e7e-baea-20af142772a5")
 		(at 205.9178 113.665)
-		(descr "Mounting Hole 3.2mm, no annular, M3")
-		(tags "mounting hole 3.2mm no annular m3")
+		(descr "Plated mounting hole, 3.175 mm drill and 5 mm copper pad")
+		(tags "MountingHole 3.175mm Plated Pad5mm")
 		(property "Reference" "H904"
 			(at 0 -4.2 0)
 			(layer "F.SilkS")
@@ -27586,12 +27586,12 @@
 			)
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm_M3"
+	(footprint "SignalSnagger_Legacy:MountingHole_3.175mm_Plated_Pad5mm"
 		(layer "F.Cu")
 		(uuid "90122b24-5e40-4e91-8146-97c493f98282")
 		(at 81.964 78.711)
-		(descr "Mounting Hole 3.2mm, no annular, M3")
-		(tags "mounting hole 3.2mm no annular m3")
+		(descr "Plated mounting hole, 3.175 mm drill and 5 mm copper pad")
+		(tags "MountingHole 3.175mm Plated Pad5mm")
 		(property "Reference" "H901"
 			(at 0 -4.2 0)
 			(layer "F.SilkS")
@@ -40344,12 +40344,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 		(layer "F.Cu")
 		(uuid "d6822fa7-2849-43a7-9970-6d4245fd7dd8")
 		(at 95.91 87.04 180)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole jumper, 1.30 mm pitch, single copper bridge on the component side")
+		(tags "Jumper THT 1x02 Bridged Circular")
 		(property "Reference" "JP105"
 			(at -0.09 -1.69 0)
 			(layer "F.SilkS")
@@ -40408,7 +40408,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/5170ca02-dda1-4bb5-8bb3-5970dd0c5024")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -43657,12 +43657,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_P2mm_BothSides"
 		(layer "F.Cu")
 		(uuid "e8102207-b131-4f26-b7a8-2cc1e6da11d1")
 		(at 131.33 79.39 -90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole ground jumper, 2 mm pitch, copper bridges on both sides, pad 1 mask and clearance overrides")
+		(tags "Jumper THT 1x02 Bridged P2mm BothSides")
 		(property "Reference" "JP202"
 			(at 0 -1.8 90)
 			(layer "F.SilkS")
@@ -43721,7 +43721,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/32c9f7eb-9207-407c-987d-84cdf500dcc9")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -45919,12 +45919,12 @@
 			)
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm_M3"
+	(footprint "SignalSnagger_Legacy:MountingHole_3.175mm_Plated_Pad5mm"
 		(layer "F.Cu")
 		(uuid "f2894aed-210e-42f6-ba27-8d72a0db89b4")
 		(at 205.9178 78.711)
-		(descr "Mounting Hole 3.2mm, no annular, M3")
-		(tags "mounting hole 3.2mm no annular m3")
+		(descr "Plated mounting hole, 3.175 mm drill and 5 mm copper pad")
+		(tags "MountingHole 3.175mm Plated Pad5mm")
 		(property "Reference" "H903"
 			(at 0 -4.2 0)
 			(layer "F.SilkS")
@@ -46923,12 +46923,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+	(footprint "SignalSnagger_Legacy:SolderJumper-2_P1.3mm_Open_SeparateMask"
 		(layer "F.Cu")
 		(uuid "f64f2693-505b-49bd-9bae-447c7e02829d")
 		(at 205.21 96.61 -90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, open")
-		(tags "solder jumper open")
+		(descr "Open solder jumper, 1.30 mm pitch, rounded pads with separate mask openings")
+		(tags "SolderJumper 2 P1.3mm Open SeparateMask")
 		(property "Reference" "JP301"
 			(at 2.16 0.03 0)
 			(layer "F.SilkS")
@@ -48925,12 +48925,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 		(layer "B.Cu")
 		(uuid "18fd914a-7ab0-423a-bce1-cab8b457fe03")
 		(at 89.44 110.16 90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole jumper, 1.30 mm pitch, single copper bridge on the component side")
+		(tags "Jumper THT 1x02 Bridged Circular")
 		(property "Reference" "JP102"
 			(at -3.38 0.02 90)
 			(layer "B.SilkS")
@@ -48992,7 +48992,7 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/d8f57bf1-b28c-4ee5-b8b0-ed037635f906")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -49628,12 +49628,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Open_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Open_Circular"
 		(layer "B.Cu")
 		(uuid "1d2e21aa-c80b-45c1-a530-b19b38d54671")
 		(at 87.01 82.16 -90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Open through-hole jumper, 1.30 mm pitch, full outline")
+		(tags "Jumper THT 1x02 Open Circular")
 		(property "Reference" "JP103"
 			(at -3.43 -0.15 90)
 			(layer "B.SilkS")
@@ -49700,7 +49700,6 @@
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
-		(net_tie_pad_groups "1, 2")
 		(fp_line
 			(start -0.7 1)
 			(end 0.7 1)
@@ -49863,12 +49862,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x03_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinHeader_1x03_P1.27mm_Test"
 		(layer "B.Cu")
 		(uuid "2db5cb17-d911-4b66-8ccb-289c81efc135")
 		(at 154.69 93.9 180)
-		(descr "Through hole straight pin header, 1x03, 1.27mm pitch, single row")
-		(tags "Through hole pin header THT 1x03 1.27mm single row")
+		(descr "Vertical 1x03 test header, 1.27 mm pitch, custom courtyard and outline")
+		(tags "PinHeader 1x03 P1.27mm Test")
 		(property "Reference" "TP301"
 			(at 1.86 -1.125 90)
 			(layer "B.SilkS")
@@ -50392,12 +50391,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 		(layer "B.Cu")
 		(uuid "47781928-843d-406b-8736-7b3041272d98")
 		(at 89.59 82.16 -90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole jumper, 1.30 mm pitch, single copper bridge on the component side")
+		(tags "Jumper THT 1x02 Bridged Circular")
 		(property "Reference" "JP101"
 			(at -3.38 0.02 90)
 			(layer "B.SilkS")
@@ -50459,7 +50458,7 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/a02b79db-cd64-4fe6-a4ff-546efbbc5258")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -50639,12 +50638,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 		(layer "B.Cu")
 		(uuid "48d1e52a-2236-4c12-94d5-ffccc100ea49")
 		(at 90.29 100.94 180)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole jumper, 1.30 mm pitch, single copper bridge on the component side")
+		(tags "Jumper THT 1x02 Bridged Circular")
 		(property "Reference" "JP106"
 			(at -0.14 1.64 0)
 			(layer "B.SilkS")
@@ -50706,7 +50705,7 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/b74ca561-f165-41a3-ba71-bf404ed79ef8")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -52067,12 +52066,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinHeader_1x04_P1.27mm_NoCourtyard"
 		(layer "B.Cu")
 		(uuid "59bb2b31-6de8-41d1-a118-9d8168b1b8c5")
 		(at 176.79 100.63 -90)
-		(descr "Through hole straight pin header, 1x04, 1.27mm pitch, single row")
-		(tags "Through hole pin header THT 1x04 1.27mm single row")
+		(descr "Vertical 1x04 header, 1.27 mm pitch, no courtyard at J208")
+		(tags "PinHeader 1x04 P1.27mm NoCourtyard")
 		(property "Reference" "J208"
 			(at 1.83 -2.91 180)
 			(layer "B.SilkS")
@@ -52591,7 +52590,7 @@
 			(pintype "passive")
 			(uuid "1b5d8856-b5a0-4f7b-9e1d-8c0f7a42137b")
 		)
-		(pad "2" thru_hole oval
+		(pad "2" thru_hole circle
 			(at 0 -1.27 270)
 			(size 1 1)
 			(drill 0.7)
@@ -52616,13 +52615,13 @@
 			)
 		)
 	)
-	(footprint "Display:EA_DOGS104X-A"
+	(footprint "SignalSnagger_Legacy:EA_DOGS104X-A_SquarePads12_14_18_19"
 		(locked yes)
 		(layer "B.Cu")
 		(uuid "77ca26dd-9072-4aef-888c-fa2d59fb00e0")
 		(at 168.8 85.88 -90)
-		(descr "LCD 4x10 character 3.3V VDD I2C or SPI http://www.lcd-module.com/fileadmin/eng/pdf/doma/dogs104e.pdf")
-		(tags "LCD 4x10 character 3.3V VDD I2C or SPI")
+		(descr "EA DOGS104 display, square pads 12, 14, 18 and 19, round pad 1")
+		(tags "EA DOGS104X A SquarePads12 14 18 19")
 		(property "Reference" "U205"
 			(at 10.07 -11.73 0)
 			(layer "B.SilkS")
@@ -53147,12 +53146,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Open_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Open_Circular_PartialSilk"
 		(layer "B.Cu")
 		(uuid "83d057a7-242e-4e31-948d-fbf95083960a")
 		(at 86.86 110.15 90)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Open through-hole jumper, 1.30 mm pitch, part of the outline on the fabrication layer")
+		(tags "Jumper THT 1x02 Open Circular PartialSilk")
 		(property "Reference" "JP107"
 			(at -3.34 -0.04 90)
 			(layer "B.SilkS")
@@ -53219,7 +53218,6 @@
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
-		(net_tie_pad_groups "1, 2")
 		(fp_line
 			(start -1.4 -0.3)
 			(end -1.4 0.3)
@@ -53647,7 +53645,7 @@
 			(pintype "passive")
 			(uuid "1fcbb2b1-f2a3-4ab5-a0ab-8648f5171884")
 		)
-		(pad "2" thru_hole oval
+		(pad "2" thru_hole circle
 			(at 0 -1.27 270)
 			(size 1 1)
 			(drill 0.7)
@@ -53672,12 +53670,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinHeader_1x04_P1.27mm_Compact"
 		(layer "B.Cu")
 		(uuid "8ae2c698-cadb-4ede-a11b-197bc23097af")
 		(at 194.44 82.88 90)
-		(descr "Through hole straight pin header, 1x04, 1.27mm pitch, single row")
-		(tags "Through hole pin header THT 1x04 1.27mm single row")
+		(descr "Vertical 1x04 header, 1.27 mm pitch, custom courtyard and outline")
+		(tags "PinHeader 1x04 P1.27mm Compact")
 		(property "Reference" "J209"
 			(at -0.37 2.76 0)
 			(layer "B.SilkS")
@@ -54217,12 +54215,12 @@
 			)
 		)
 	)
-	(footprint "Jumper:Jumper_THT-1x02_Bridged_Circular"
+	(footprint "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 		(layer "B.Cu")
 		(uuid "91d80474-12a4-42ec-a430-0f4bfc41a2cd")
 		(at 89.84 91.38 180)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
-		(tags "net tie solder jumper bridged")
+		(descr "Through-hole jumper, 1.30 mm pitch, single copper bridge on the component side")
+		(tags "Jumper THT 1x02 Bridged Circular")
 		(property "Reference" "JP104"
 			(at -0.17 -1.85 0)
 			(layer "B.SilkS")
@@ -54284,7 +54282,7 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides")
 		(path "/ddb06994-986b-4c62-b6b5-f2ee0d80bb9e")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -56725,12 +56723,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinSocket_1.27mm:PinSocket_1x02_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinSocket_1x02_P1.27mm_D0.6mm"
 		(layer "B.Cu")
 		(uuid "be7275e8-26e3-460a-882f-486d7a3cf341")
 		(at 127.015 116.9725)
-		(descr "Through hole straight socket strip, 1x02, 1.27mm pitch, single row (from Kicad 4.0.7), script generated")
-		(tags "Through hole socket strip THT 1x02 1.27mm single row")
+		(descr "Vertical 1x02 socket, 1.27 mm pitch, 0.6 mm drills")
+		(tags "PinSocket 1x02 P1.27mm D0.6mm")
 		(property "Reference" "J219"
 			(at -1.445 -0.6025 90)
 			(layer "B.SilkS")
@@ -57751,12 +57749,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinSocket_1.27mm:PinSocket_1x02_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinSocket_1x02_P1.27mm_D0.6mm_Mask0.1mm"
 		(layer "B.Cu")
 		(uuid "d673c8e7-ca57-4727-922a-45de3e8fb2e0")
 		(at 128.21 75.27 90)
-		(descr "Through hole straight socket strip, 1x02, 1.27mm pitch, single row (from Kicad 4.0.7), script generated")
-		(tags "Through hole socket strip THT 1x02 1.27mm single row")
+		(descr "Vertical 1x02 socket, 1.27 mm pitch, 0.6 mm drills with 0.1 mm mask expansion and clearance")
+		(tags "PinSocket 1x02 P1.27mm D0.6mm Mask0.1mm")
 		(property "Reference" "J218"
 			(at -1.685 -0.765 0)
 			(layer "B.SilkS")
@@ -58310,7 +58308,7 @@
 			(pintype "passive")
 			(uuid "420d34b4-3010-4c28-8f50-a13c623352af")
 		)
-		(pad "2" thru_hole oval
+		(pad "2" thru_hole circle
 			(at 0 -1.27 90)
 			(size 1 1)
 			(drill 0.7)
@@ -58321,7 +58319,7 @@
 			(pintype "passive")
 			(uuid "240ed4a4-595b-4800-9de6-f15adeb656b5")
 		)
-		(pad "3" thru_hole oval
+		(pad "3" thru_hole circle
 			(at 0 -2.54 90)
 			(size 1 1)
 			(drill 0.7)
@@ -58332,7 +58330,7 @@
 			(pintype "passive")
 			(uuid "b630646e-8eb8-41ce-8b76-a0d38abcfa4e")
 		)
-		(pad "4" thru_hole oval
+		(pad "4" thru_hole circle
 			(at 0 -3.81 90)
 			(size 1 1)
 			(drill 0.7)
@@ -58853,12 +58851,12 @@
 			)
 		)
 	)
-	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x03_P1.27mm_Vertical"
+	(footprint "SignalSnagger_Legacy:PinHeader_1x03_P1.27mm_Test"
 		(layer "B.Cu")
 		(uuid "e673b520-219e-40ff-927c-3cd1df37d5ed")
 		(at 156.55 112.56 180)
-		(descr "Through hole straight pin header, 1x03, 1.27mm pitch, single row")
-		(tags "Through hole pin header THT 1x03 1.27mm single row")
+		(descr "Vertical 1x03 test header, 1.27 mm pitch, custom courtyard and outline")
+		(tags "PinHeader 1x03 P1.27mm Test")
 		(property "Reference" "TP901"
 			(at 1.7 -1.225 270)
 			(layer "B.SilkS")
@@ -60314,12 +60312,12 @@
 			)
 		)
 	)
-	(footprint "Connector_Wire:SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+	(footprint "SignalSnagger_Legacy:SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 		(layer "B.Cu")
 		(uuid "f2a27c58-ccdb-4352-a9af-7429f235ec61")
 		(at 122.415 82.475 -90)
-		(descr "Soldered wire connection with feed through strain relief, for 2 times 1 mm² wires, reinforced insulation, conductor diameter 1.4mm, outer diameter 3.9mm, size source Multi-Contact FLEXI-xV 1.0 (https://ec.staubli.com/AcroFiles/Catalogues/TM_Cab-Main-11014119_(en)_hi.pdf), bend radius 3 times outer diameter, generated with kicad-footprint-generator")
-		(tags "connector wire 1sqmm strain-relief")
+		(descr "Battery wire pair with strain relief, 7.8 mm pitch, 1.75 mm plated drills, 1 mm thermal spoke on negative pad 1")
+		(tags "SolderWire 1x02 P7.8mm D1.75mm Relief")
 		(property "Reference" "BT201"
 			(at 3.9 3.15 90)
 			(layer "B.SilkS")
