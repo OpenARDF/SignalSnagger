@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.5")
+		(rev "0.4.6")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:Conn_01x01_Female"
@@ -749,7 +749,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+			(property "Footprint" "SignalSnagger_Legacy:SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 				(at 0 1.524 90)
 				(effects
 					(font
@@ -785,7 +785,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+			(property "ki_fp_filters" "SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2541,7 +2541,7 @@
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Jumper:Jumper_THT-1x02_Bridged_Circular"
+			(property "Footprint" "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_Circular"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2577,7 +2577,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Jumper_THT-1x02_Bridged_Circular"
+			(property "ki_fp_filters" "Jumper_THT-1x02_Bridged_Circular Jumper_THT-1x02_Bridged_P2mm_BothSides"
 				(at 0 0 0)
 				(effects
 					(font
@@ -13800,7 +13800,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Display:EA_DOGS104X-A"
+		(property "Footprint" "SignalSnagger_Legacy:EA_DOGS104X-A_SquarePads12_14_18_19"
 			(at 163.83 68.58 0)
 			(effects
 				(font
@@ -14845,7 +14845,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Jumper:Jumper_THT-1x02_Bridged_Circular"
+		(property "Footprint" "SignalSnagger_Legacy:Jumper_THT-1x02_Bridged_P2mm_BothSides"
 			(at 31.75 187.96 0)
 			(effects
 				(font
@@ -14990,7 +14990,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x02_P1.27mm_Vertical"
+		(property "Footprint" "SignalSnagger_Legacy:PinSocket_1x02_P1.27mm_D0.6mm_Mask0.1mm"
 			(at 137.16 31.75 0)
 			(effects
 				(font
@@ -16767,7 +16767,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
+		(property "Footprint" "SignalSnagger_Legacy:PinHeader_1x04_P1.27mm_Compact"
 			(at 137.16 124.46 0)
 			(effects
 				(font
@@ -18213,7 +18213,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
+		(property "Footprint" "SignalSnagger_Legacy:PinHeader_1x04_P1.27mm_NoCourtyard"
 			(at 133.35 73.66 0)
 			(effects
 				(font
@@ -22123,7 +22123,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x02_P1.27mm_Vertical"
+		(property "Footprint" "SignalSnagger_Legacy:PinSocket_1x02_P1.27mm_D0.6mm"
 			(at 130.81 48.26 0)
 			(effects
 				(font
@@ -22463,7 +22463,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x02_P7.8mm_D1.4mm_OD3.9mm_Relief"
+		(property "Footprint" "SignalSnagger_Legacy:SolderWire_1x02_P7.8mm_D1.75mm_Relief"
 			(at 74.93 178.816 90)
 			(effects
 				(font

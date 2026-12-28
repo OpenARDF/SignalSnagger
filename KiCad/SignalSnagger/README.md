@@ -1,4 +1,4 @@
-# SignalSnagger hardware 0.4.5
+# SignalSnagger hardware 0.4.6
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -78,6 +78,27 @@ U102 shows QS3253QG8 while the order code is PI5C3253QEX. Check its QSOP
 package against the placed SSOP footprint. D201, D202, D205 and D206 show
 1N914WT while the order code is 1N4148WT-7.
 
+## Mounting, connections and jumpers in 0.4.6
+
+During [#67](https://github.com/OpenARDF/SignalSnagger/issues/67), the
+[KiCad 9.0.4 footprint release](https://gitlab.com/kicad/libraries/kicad-footprints/-/tree/9.0.4)
+revealed that two global jumper definitions existed only on the development
+machine. Keep all eight through-hole jumpers in the
+[project library](SignalSnagger_Legacy.pretty/). The open jumpers must keep
+their pads electrically separate. Only the bridged versions need a net tie.
+
+| References | Details to preserve when updating footprints |
+| --- | --- |
+| H901–H904 | Plated 3.175 mm drill and 5 mm copper pad. The stock M3 hole is unplated. |
+| JP101, JP102, JP104–JP106 | 1.30 mm pitch with a single copper bridge on the placement side. |
+| JP202 | 2 mm pitch with bridges on **both** faces between GND and GNDD. Cutting one face leaves the connection intact. |
+| JP103, JP107, JP301 | JP103 and JP107 are open through-hole jumpers with different outline layers. JP301 has separate mask openings on its surface pads. |
+| J203, J204, TP201 | Standard sockets. Five circular 1 mm pads previously used equal-width, equal-height ovals. |
+| J218, J219 | 0.6 mm drills. Only J218 has 0.1 mm mask and clearance overrides. |
+| RV102, TP301, TP901, J208, J209 | Keep the 1.27 mm header outlines and courtyards specific to these locations. RV102 and J208 have no courtyard. |
+| BT201 | Strain relief holes and a 1 mm thermal spoke width on negative pad 1. |
+| U205 | The locked display uses square pads 12, 14, 18 and 19 and a round pad 1. Keep the 4.39 mm model offset. |
+
 ## I²C labels in 0.4.2
 
 On the processor sheet, the four I²C signals use their AVR port names
@@ -104,19 +125,23 @@ Only its revision field changed from 0.4.3.
 The 0.4.5 board has SHA-256 `b33b7000fc599699fb22521841deb100375e20618a6d94ec93f8fa723b13dbc2`.
 The revision, component metadata and X901 pin 1 name changed. The geometry and routing match 0.4.4.
 
+The 0.4.6 board has SHA-256 `6aa865c7719e7a8ee4e4f01d6f7c88a26834a5f1f92d95861944173f8da9a489`.
+The four copper layers, mask, paste, silk, outline and drills match the 0.4.5
+geometry. All nine locks and both transformer positions are unchanged.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.5 has zero ERC warnings and 103 DRC warnings, with zero errors,
+0.4.6 has zero ERC warnings and 84 DRC warnings, with zero errors,
 disconnected items or parity findings.
 Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
 are temporarily accepted for development. A new ID, duplicate or error fails
 the check. Remove fixed IDs and link the matching issue in each fix PR.
 
-| Check | Remaining in 0.4.5 | High priority work |
+| Check | Remaining in 0.4.6 | High priority work |
 | --- | ---: | --- |
-| DRC | 48 | [#67 Verify footprint differences](https://github.com/OpenARDF/SignalSnagger/issues/67) |
+| DRC | 29 | [#67 Verify footprint differences](https://github.com/OpenARDF/SignalSnagger/issues/67) |
 | DRC | 12 | [#68 Clear silkscreen overlaps](https://github.com/OpenARDF/SignalSnagger/issues/68) |
 | DRC | 43 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
 
@@ -125,4 +150,4 @@ the check. Remove fixed IDs and link the matching issue in each fix PR.
 ## Review before fabrication
 
 - The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Resolve the remaining findings, review the markings and regenerate all manufacturing files from the approved design.
-- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-045-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.
+- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-046-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.
