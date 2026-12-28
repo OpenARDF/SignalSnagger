@@ -29,6 +29,50 @@ BOM: https://docs.google.com/spreadsheets/d/1Z3T1SeX6hfT8fjVtJgXu2S2YWHPFD_kywdS
 
 Also, check out SignalSnagger's sibling transmitter project: <a href="https://github.com/OpenARDF/SignalSlinger">SignalSlinger</a>.
 
+## KiCad development
+
+Use **KiCad 9.0.4** to edit and save the SignalSnagger schematic and PCB.
+On macOS, run this from the repository root to launch the KiCad 9 app explicitly
+when KiCad 10 is also installed.
+
+```sh
+open -n -a "/Applications/KiCad/KiCad.app" "$PWD/KiCad/SignalSnagger/SignalSnagger.kicad_pro"
+```
+
+Verify that this app is version 9.0.4 with
+`/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli version`.
+
+### Evaluate KiCad 10 on a disposable copy
+
+Use KiCad 10 for a second ERC/DRC review, JSON board statistics
+(`pcb export stats --format json`), SPICE netlist export and plotting, or
+prototyping a layout for a future revision. Use the full project directory so
+KiCad can load the project settings, child sheets, and local SPICE models.
+
+From the root of the KiCad collector checkout on macOS, copy the project and
+run DRC with freshly refilled copper zones and a schematic comparison.
+
+```sh
+kicad10="/Applications/KiCad 10/KiCad.app/Contents/MacOS/kicad-cli"
+trial_dir=$(mktemp -d /tmp/signalsnagger-kicad10.XXXXXX) &&
+  ditto "$PWD/KiCad/SignalSnagger" "$trial_dir/SignalSnagger" &&
+  "$kicad10" pcb drc --refill-zones --schematic-parity --severity-all --format json \
+    -o "$trial_dir/drc-refilled.json" "$trial_dir/SignalSnagger/SignalSnagger.kicad_pcb"
+```
+
+`--refill-zones` refills copper in memory. The command writes the JSON report
+and leaves the copied board file intact. To compare with the stored fills,
+repeat the command without `--refill-zones` and use a different report filename.
+In the 10.0.8 trial, the ground-zone clearance finding appeared with the
+stored fills and disappeared after refilling.
+
+Saving the trial schematic and PCB in the 10.0.8 format made both unreadable
+in 9.0.4. Both versions passed the receiver SPICE model check on the
+original-format copy, but upgrading child sheets individually introduced an
+annotation warning. Before migrating, keep a KiCad 9 copy and verify the saved
+hierarchy, ERC, DRC, and `just spice-check` on a migration copy from the KiCad
+collector.
+
 ## Firmware development
 
 Firmware source lives in
