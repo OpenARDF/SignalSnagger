@@ -19,7 +19,7 @@ SignalSnagger is an 80m band radio orienteering (ARDF) direction-finding receive
 
 <b>Mechanical Design</b>
 
-The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [0.4.3 PCB](KiCad/SignalSnagger/) to check the enclosure geometry. Physical fit, drainage and RF checks remain open.
+The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [0.4.4 PCB](KiCad/SignalSnagger/) to check the enclosure geometry. Physical fit, drainage and RF checks remain open.
 
 The [square-loop designs](Docs/enclosure-study/README.md) use a symmetrical grip for either hand, recessed controls and a separately accessible battery. The bottom-facing jack and recessed switches reduce direct splash exposure. Water resistance still needs testing. The schematic and BOM support troubleshooting and repair.
 
@@ -27,7 +27,7 @@ The custom Polycase KT-70 cover requires a continuous 45° exterior bevel around
 
 <b>Electronics Design</b>
 
-[Review the 0.4.3 KiCad project and outstanding checks](KiCad/SignalSnagger/README.md) · [Schematic PDF](Schematic.pdf). The archived Gerber files and HTML parts list predate this layout.
+[Review the 0.4.4 KiCad project and outstanding checks](KiCad/SignalSnagger/README.md) · [Schematic PDF](Schematic.pdf). The archived Gerber files and HTML parts list predate this layout.
 
 The electronics design is optimized to avoid part obsolescence and to provide high performance. SignalSnagger uses a Software Defined Radio design, utilizing a quadrature sampling detector to provide high dynamic range and to maximize software-upgradable features. A 25-MHz processor capable of sampling the baseband signal can filter and process the audio to achieve reliable signal strength indication and signal detection and supports DSP algorithms to achieve unparalleled SNR performance to detect weak signals deep in the noise.
 
