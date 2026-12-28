@@ -4,6 +4,8 @@
 
 **Layout B is the leading candidate. We will choose the layout after reviewing Robert's printed parts.** Keep the integrated 2W design as the reference during the review.
 
+[Download the printable, fillable parts checklist](../../FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-2W-Robert-Parts-Review.pdf) · [V2 clearance findings](../../FreeCAD/rod-antenna/2W/modular-antenna/README.md#v2-antenna-clearance)
+
 - **B · Separate battery box and antenna housing.** Print the grip on its back and the standard battery box with its opening up. Join the box to the selected antenna housing, then mount the pair to the grip. This gives both parts broad printing surfaces but adds a joint to assemble and seal.
 - **A · Separate antenna housing only.** Keep the battery box integral with the grip. This saves a joint but leaves the back of the grip 22.4 mm above the bed with the battery rim down.
 
@@ -11,7 +13,9 @@ Choose the antenna module during kit assembly. It may be permanently attached. K
 
 - [x] **Compare preliminary slices.** For the 101 mm rod, estimated support for both shells and their replacement parts was 62.94 g for integrated 2W, 45.90 g for A flat, 13.45 g for A tilted 25° and 2.00 g for B. Both modular layouts used a separate antenna lid and encoder splash collar. These are matched PrusaSlicer 2.9.8 estimates for MK3S PETG before adding joint features. Robert's V2 is a different prototype.
 - [x] **Check rod lengths in FreeCAD.** The 80 mm, [101 mm](rod-receiver-2V.md#rod-and-shield-without-a-partition) and 140 mm trials fit the same central mounting area. Size the housing, lid, open copper shield and liner for each length. The soft end caps touch the foil and have only 0.06 mm clearance to the liner. Verify the folds and winding on physical samples.
-- [ ] **Review Robert's parts and choose the layout.** Compare the support scars on the original shells with the finish, warping, joint stiffness and battery latch fit on V2. Check the pins against the populated model. Two cap pin heads overlap the trial winding by about 0.28 mm. Two battery box pins and their mounts interfere with the rod and shield. Record the decision and reasons here.
+- [x] **Check Robert's V2 against the populated 2W model.** Two cap pin heads overlap the trial winding by 0.28 mm. Two battery box pins and their mounts interfere with the rod and shield. The V2 floor sits 2.07 mm higher at both rod ends. Each uncompressed soft cap is **0.78 mm taller than the cavity** even before adding the liner and foil.
+- [ ] **Review Robert's parts and choose the layout.** Use the checklist to compare finish, warping, joint stiffness, latch fit and cleanup time. Measure both ends of the V2 cavity and check the pin locations. Record the findings, any untested items and the reasons for choosing A, B or a further trial here.
+- [ ] **Verify antenna clearance for the chosen layout.** Check the floor and lid against the complete wound rod, soft caps, PET liner and open copper shield. Confirm clearance at both ends and around each fastener before printing a full housing.
 - [ ] **Test the joint first.** Print a short, full-width section of a sliding interlock with positive retention at the sidewalls. Check for lifting and rocking. Leave access to route the battery and sense leads without pinching them. Keep fasteners clear of the antenna cavity and avoid adding magnetic hardware.
 - [ ] **Validate the chosen layout before changing the reference print set.** Compare support weight, print and assembly time, cleanup, warping and finish against integrated 2W on the same printer. Verify populated fit, latch action, splash protection, drainage, antenna tuning and directional response. Follow the [print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist).
 
