@@ -129,7 +129,7 @@ def main():
         "Rsource source Net-_J105-Pin_1_ 50",
         *circuit_lines(exported_lines, RF_REFS),
     ]
-    # U302B pin 7 precedes R301/R302 and C304. On 0.4.1 the net named
+    # U302B pin 7 precedes R301/R302 and C304. Since 0.4.1 the net named
     # Q_amped is downstream of that network, at the processor input.
     q_amp = circuit_lines(exported_lines, ["XU302"])[0].split()[7].lower()
     rf_waveform = simulate(
@@ -182,7 +182,7 @@ def main():
 
     summary = {
         "kicad": version,
-        "schematic_revision": "0.4.1",
+        "schematic_revision": "0.4.2",
         "gain_dac_output_v": mean(row[4] for row in rf_waveform),
         "rf_bias_output_v": mean(row[5] for row in rf_waveform),
         "ngspice": next(line.strip() for line in subprocess.check_output(
