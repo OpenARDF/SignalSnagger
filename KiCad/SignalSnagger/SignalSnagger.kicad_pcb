@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.3")
+		(rev "0.4.4")
 		(date "2026-02-13")
 	)
 	(layers

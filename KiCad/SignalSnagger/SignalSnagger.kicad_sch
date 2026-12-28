@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.3")
+		(rev "0.4.4")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:TS912IDT"
@@ -2728,7 +2728,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Antenna_80m_DF"
+		(symbol "SignalSnagger:Antenna_80m_DF"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2737,8 +2737,8 @@
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "AE102"
+			(on_board no)
+			(property "Reference" "AE"
 				(at -1.27 8.6778 0)
 				(effects
 					(font
@@ -2755,7 +2755,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Oddities:Dummy_Empty"
+			(property "Footprint" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -2773,7 +2773,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Off-board 80m direction-finding antenna and ribbon cable"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6185,8 +6185,12 @@
 		)
 		(symbol "power:+5V"
 			(power)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6235,7 +6239,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "global power"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6286,8 +6290,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(hide yes)
-					(name "+5V"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6307,8 +6310,12 @@
 		)
 		(symbol "power:+VSW"
 			(power)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6357,7 +6364,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "global power"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6408,8 +6415,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(hide yes)
-					(name "+VSW"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6429,8 +6435,12 @@
 		)
 		(symbol "power:GND"
 			(power)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6479,7 +6489,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "global power"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6506,8 +6516,7 @@
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
-					(hide yes)
-					(name "GND"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6581,7 +6590,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "flag power"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6594,7 +6603,7 @@
 				(pin power_out line
 					(at 0 0 90)
 					(length 0)
-					(name "pwr"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -21117,7 +21126,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna_80m_DF")
+		(lib_id "SignalSnagger:Antenna_80m_DF")
 		(at 78.74 26.67 0)
 		(unit 1)
 		(exclude_from_sim no)
