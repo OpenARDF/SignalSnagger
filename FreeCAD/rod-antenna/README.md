@@ -9,7 +9,7 @@
 | How do the shield and leads fit around the ferrite rod? | [2V shield study](studies/2V-shield/) · [FreeCAD fit model](studies/2V-shield/SignalSnagger-2V-shield-fit.FCStd) | Separate trial with an insulated copper overlap. |
 | Which Prusa projects go together? | [2V assembly and print set](2V/) · [2V print trials](../../Docs/enclosure-study/ROADMAP.md) | Use the two matching 2V halves. Earlier 2W compass trials have different shells. |
 
-**Board for fit checks.** Use the [recovered 0.4.1 KiCad files](https://github.com/OpenARDF/SignalSnagger/tree/a3d8c9b412b963943fb6abe67bdb6cda401c2533/KiCad/SignalSnagger) and [schematic](https://github.com/OpenARDF/SignalSnagger/blob/a3d8c9b412b963943fb6abe67bdb6cda401c2533/Schematic.pdf). The PCB matches the [Rev 0.4 model source](../../Docs/enclosure-study/rod-receiver-2V.md#board-and-copper) except for its revision field. Review hardware changes on the separate [KiCad branch](https://github.com/OpenARDF/SignalSnagger/tree/Development1-KiCad/KiCad/SignalSnagger) before substituting a board.
+**Board for fit checks.** Use the [recovered 0.4.1 KiCad files](https://github.com/OpenARDF/SignalSnagger/tree/a3d8c9b412b963943fb6abe67bdb6cda401c2533/KiCad/SignalSnagger) and [schematic](https://github.com/OpenARDF/SignalSnagger/blob/a3d8c9b412b963943fb6abe67bdb6cda401c2533/Schematic.pdf). The PCB matches the [Rev 0.4 model source](../../Docs/enclosure-study/rod-receiver-2V.md#board-and-copper) except for its revision field. Review [current hardware changes](../../KiCad/SignalSnagger/README.md) on `Development1` before substituting a board.
 
 ## 2V prototype
 

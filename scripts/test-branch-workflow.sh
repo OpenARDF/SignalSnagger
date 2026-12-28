@@ -31,6 +31,19 @@ git -C "$test_repo" update-ref refs/remotes/origin/Development1 Development1
 
 git -C "$test_repo" switch -q Development1
 "$test_repo/scripts/check-branch-workflow.sh" Development1 --promotion >/dev/null
+# One release candidate must be able to contain both design and firmware changes.
+mkdir -p "$test_repo/KiCad" "$test_repo/Software"
+touch "$test_repo/KiCad/board.kicad_pcb" "$test_repo/Software/main.cpp"
+git -C "$test_repo" add KiCad Software
+git -C "$test_repo" commit -q -m "Integrate hardware and firmware"
+expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1 --promotion
+git -C "$test_repo" update-ref refs/remotes/origin/Development1 Development1
+"$test_repo/scripts/check-branch-workflow.sh" Development1 --promotion >/dev/null
+touch "$test_repo/untracked.step"
+expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1 --promotion
+mv "$test_repo/untracked.step" "$test_root/"
+git -C "$test_repo" update-ref refs/remotes/origin/Development1-KiCad Development1
+expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1-KiCad
 git -C "$test_repo" switch -q -c codex/topic
 "$test_repo/scripts/check-branch-workflow.sh" Development1 >/dev/null
 
@@ -42,6 +55,7 @@ git -C "$test_repo" update-ref refs/remotes/origin/main main
 
 git -C "$test_repo" switch -q Development1
 expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1 --promotion
+expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1
 git -C "$test_repo" switch -q -c codex/sync-development1
 expect_failure "$test_repo/scripts/check-branch-workflow.sh" Development1 --sync
 git -C "$test_repo" merge -q --no-ff --no-edit origin/main

@@ -1,17 +1,25 @@
 # SignalSnagger
+
+**Contributors** · Start from [Development1](https://github.com/OpenARDF/SignalSnagger/tree/Development1)
+for the latest software, [rod antenna](FreeCAD/rod-antenna/),
+[square loop](FreeCAD/square-loop/) and [PCB](KiCad/SignalSnagger/).
+Open a short-lived topic PR back to `Development1`. Reserve `main` for fully
+passing releases. See [the handoff checklist](CODEX_WORKFLOW.md) and
+[high priority issues](https://github.com/OpenARDF/SignalSnagger/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22priority%3A%20high%22).
+
 <b>Project Status</b>
 
 SignalSnagger is still in development. Product design and BOM contents are preliminary and incomplete.
 
 <b>Concept</b>
 
-SignalSnagger is an 80-meter band radio orienteering (ARDF) direction-finding receiver designed to operate in the Amateur Radio Service 3.5 MHz to 3.7 MHz frequency range. The receiver is designed to perform well in all common radio orienteering event formats: classic, sprint, and foxoring. SignalSnagger's frequency is stable and accurate using a precision temperature-compensated signal generator. A tuned loop with a "sense antenna," based on Dale Hunt's WB6BYU proven design, provides reliable signal-direction readings over a wide range of signal levels. This is an affordable, modern, competition-grade receiver design.
+SignalSnagger is an 80m band radio orienteering (ARDF) direction-finding receiver designed to operate in the Amateur Radio Service 3.5 MHz to 3.7 MHz frequency range. The receiver is designed to perform well in all common radio orienteering event formats: classic, sprint, and foxoring. SignalSnagger's frequency is stable and accurate using a precision temperature-compensated signal generator. A tuned loop with a "sense antenna," based on Dale Hunt's WB6BYU proven design, provides reliable signal-direction readings over a wide range of signal levels. This is an affordable, modern, competition-grade receiver design.
 
 ![Docs/SignalSnagger1.png](Docs/SignalSnagger1.png)
 
 <b>Mechanical Design</b>
 
-The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [recovered 0.4.1 PCB](https://github.com/OpenARDF/SignalSnagger/tree/a3d8c9b412b963943fb6abe67bdb6cda401c2533/KiCad/SignalSnagger) to check the enclosure geometry. The PCB in this branch predates the rod design. Physical fit, drainage and RF checks remain open.
+The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [recovered 0.4.1 PCB](KiCad/SignalSnagger/) to check the enclosure geometry. Physical fit, drainage and RF checks remain open.
 
 The [square-loop designs](Docs/enclosure-study/README.md) use a symmetrical grip for either hand, recessed controls and a separately accessible battery. The bottom-facing jack and recessed switches reduce direct splash exposure. Water resistance still needs testing. The schematic and BOM support troubleshooting and repair.
 
@@ -51,7 +59,7 @@ Use KiCad 10 for a second ERC/DRC review, JSON board statistics
 prototyping a layout for a future revision. Use the full project directory so
 KiCad can load the project settings, child sheets, and local SPICE models.
 
-From the root of the KiCad collector checkout on macOS, copy the project and
+From the root of your Development1 topic checkout on macOS, copy the project and
 run DRC with freshly refilled copper zones and a schematic comparison.
 
 ```sh
@@ -72,8 +80,8 @@ Saving the trial schematic and PCB in the 10.0.8 format made both unreadable
 in 9.0.4. Both versions passed the receiver SPICE model check on the
 original-format copy, but upgrading child sheets individually introduced an
 annotation warning. Before migrating, keep a KiCad 9 copy and verify the saved
-hierarchy, ERC, DRC, and `just spice-check` on a migration copy from the KiCad
-collector.
+hierarchy, ERC, DRC, and `just spice-check` on a migration copy from
+`Development1`.
 
 ## Firmware development
 
@@ -97,14 +105,8 @@ Si5351 quadrature strategy is experimentally established and must not be
 changed without focused regression tests and representative hardware
 measurements.
 
-Firmware and software topics integrate through `Development1`; KiCad and
-receiver-simulation topics integrate separately through `Development1-KiCad`.
-Each collector is promoted to `main` with its own cumulative pull request. Use
-`just branch-route-check <collector>` before topic work and `just
-collector-preflight <collector>` before promotion. `main` remains linear;
-collector pull requests use merge commits so topic and synchronized `main`
-ancestry are preserved. After a promotion, use `just collector-sync-check
-<collector>` on each focused synchronization topic before merging it.
+Run `just branch-route-check` before starting a topic. Use `just integration-status`
+at handoff to find work that has yet to reach GitHub or `Development1`.
 
 Every GitHub release follows the mandatory ordered process in
 [RELEASE_WORKFLOW.md](RELEASE_WORKFLOW.md), including a reviewed release commit,

@@ -2,21 +2,19 @@
 
 ## Branch and version policy
 
-- `main` contains only deployed or release-ready integrated work.
-- `Development1` collects firmware, software, tests, release notes, and release
-  workflow changes. Focused topics start from and return to this branch. One
-  cumulative promotion pull request brings the completed set to `main`.
-- `Development1-KiCad` separately collects schematics, PCB data, libraries, and
-  receiver-simulation changes. It uses its own promotion pull request to `main`;
-  pending KiCad work is not merged into `Development1`.
-- Keep `main` linear by using squash or rebase pull requests. Collectors use
-  merge-commit pull requests so topic and `main` ancestry remain auditable.
-  Synchronize both collectors from `main` after either promotion: create a
-  focused topic from each remote collector, merge exact `origin/main` with
-  `--no-ff`, run `just collector-sync-check <collector>`, and merge the pull
-  request with a merge commit. Run `just branch-route-check <collector>` before
-  topic work and `just collector-preflight <collector>` before opening a
-  collector promotion pull request.
+- `Development1` collects firmware, software, tests, FreeCAD, KiCad, receiver
+  simulations, documentation and release work. Use short-lived topics and
+  [the daily integration routine](CODEX_WORKFLOW.md). Preserve ancestry with
+  merge commits into `Development1`.
+- `main` is the fully passing release branch. Promote the complete reviewed
+  `Development1` candidate through a single squash or rebase PR for linear
+  history. Run `just collector-preflight` on clean, synchronized `Development1`
+  and require the full release gate and applicable hardware evidence before
+  merging. Both gates require zero KiCad warnings.
+- After promotion, create a sync topic from the exact `origin/Development1`
+  tip, merge the fetched `origin/main` with `--no-ff`, and run
+  `just collector-sync-check`. Merge that reviewed PR with a merge commit
+  before starting the next topic. Preserve both exact parents.
 - The legacy deployed version string `0.38` is retained while reproducing the
   baseline. New stable versions use `x.y.z`; test builds append letters, such as
   `0.38.1a`, `0.38.1b`, through `0.38.1z`, then `0.38.1aa`.
@@ -32,11 +30,11 @@
 ## Common release gate
 
 1. Begin from a clean, synchronized `Development1` and announce the branch.
-2. Confirm that unrelated KiCad edits are excluded.
+2. Review the complete hardware and software diff and all warning issues.
 3. Complete versioned notes at `release-notes/vX.Y.Z.md`, separating user-visible
    changes from stability/reliability work.
 4. Run `just release-preflight`.
-5. Require byte-identical repeated ELF and HEX builds, zero unwaived warnings,
+5. Require byte-identical repeated ELF and HEX builds, zero warnings,
    and expected flash/RAM size.
 6. Whenever a target is programmed, back up flash, EEPROM, fuses, lock bits,
    and user row. For AVR128DA48 UPDI programming, prefer a device-supported
@@ -91,9 +89,8 @@ successful upload alone is not a completed release.
    changes on focused branches based on `Development1`. Run the applicable
    gates and integrate those topics into `Development1`.
 2. Run `just collector-preflight Development1`, review the complete cumulative
-   diff, and promote `Development1` to `main` through one pull request. Do not
-   include pending `Development1-KiCad` work in that promotion. Synchronize a
-   clean `main` after the merge.
+   diff, and promote `Development1` to `main` through one pull request once
+   the common release gate passes. Synchronize a clean `main` after the merge.
 3. On that exact clean `main` commit, run `just release-preflight`, then `just
    release-package`. Run `just release-package-validate
    build/release-packages/SignalSnagger-X.Y.Z` and require the release-info JSON
@@ -114,14 +111,15 @@ successful upload alone is not a completed release.
    standalone HEX with the ZIP member, validate the ZIP's exact members and
    clean-source metadata, confirm the annotated tag target, compare the release
    body byte-for-byte, and verify the embedded version.
-8. Add `release-evidence/vX.Y.Z.json` on a new topic branch based on
+8. Synchronize `Development1` with the exact release commit as described above.
+   Add `release-evidence/vX.Y.Z.json` on a new topic branch based on
    `Development1`, run `just check`, and integrate it into `Development1`.
    Because publication evidence cannot exist before the release, promote this
    evidence afterward in a separate evidence-only pull request to `main`; this
    is the explicit exception to the single pre-release promotion pull request.
    Leave the release tag fixed at the earlier release commit. Run `just
    release-published-verify X.Y.Z` again from synchronized `main`, then
-   synchronize both collectors with ancestry-preserving merge pull requests
+   synchronize `Development1` through an ancestry-preserving merge PR
    and delete safely integrated topic branches.
 
 SignalSnagger publishes one AVR128DA48 firmware image. The ZIP contains that

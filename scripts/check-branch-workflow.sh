@@ -6,8 +6,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 collector="${1:-}"
 mode="${2:-}"
 
-if [[ "$collector" != "Development1" && "$collector" != "Development1-KiCad" ]]; then
-	printf 'ERROR: collector must be Development1 or Development1-KiCad\n' >&2
+if [[ "$collector" != "Development1" ]]; then
+	printf 'ERROR: collector must be Development1\n' >&2
 	exit 1
 fi
 if [[ -n "$mode" && "$mode" != "--promotion" && "$mode" != "--sync" ]]; then
@@ -34,6 +34,25 @@ for required_ref in "$main_ref" "$collector_ref"; do
 	exit 1
 done
 
+# A linear release rewrites ancestry. Only the dedicated sync may proceed
+# until the exact main tip is back in Development1.
+if [[ "$mode" != "--sync" ]] && ! git -C "$repo_root" merge-base --is-ancestor "$main_ref" "$collector_ref"; then
+	printf 'ERROR: synchronize %s with %s before topic work or promotion\n' "$collector" "$main_ref" >&2
+	exit 1
+fi
+
+# A release or sync is evidence for the exact committed files.
+if [[ -n "$mode" || "$current_branch" == "$collector" ]]; then
+	if [[ -n "$(git -C "$repo_root" status --porcelain)" ]]; then
+		printf 'ERROR: clean checkout required for %s\n' "$current_branch" >&2
+		exit 1
+	fi
+fi
+if [[ "$current_branch" == "main" || "$current_branch" == "Development1-KiCad" ]]; then
+	printf 'ERROR: start a topic from Development1\n' >&2
+	exit 1
+fi
+
 if [[ "$mode" == "--promotion" ]]; then
 	if [[ "$current_branch" != "$collector" ]]; then
 		printf 'ERROR: promotion preflight must run on %s, not %s\n' \
@@ -44,32 +63,8 @@ if [[ "$mode" == "--promotion" ]]; then
 		printf 'ERROR: local %s does not match %s\n' "$collector" "$collector_ref" >&2
 		exit 1
 	fi
-	if ! git -C "$repo_root" merge-base --is-ancestor "$main_ref" HEAD; then
-		printf 'ERROR: %s does not contain the fetched main baseline\n' "$collector" >&2
-		exit 1
-	fi
-
-	if [[ "$collector" == "Development1" ]]; then
-		while IFS= read -r path; do
-			if [[ "$path" == KiCad/* ]]; then
-				printf 'ERROR: firmware/software collector contains KiCad path: %s\n' \
-					"$path" >&2
-				exit 1
-			fi
-		done < <(git -C "$repo_root" diff --name-only "$main_ref"...HEAD)
-	else
-		while IFS= read -r path; do
-			case "$path" in
-			Software/* | tests/* | release-notes/* | release-evidence/*)
-				printf 'ERROR: KiCad collector contains firmware/release path: %s\n' \
-					"$path" >&2
-				exit 1
-				;;
-			esac
-		done < <(git -C "$repo_root" diff --name-only "$main_ref"...HEAD)
-	fi
 elif [[ "$mode" == "--sync" ]]; then
-	if [[ "$current_branch" == "$collector" || "$current_branch" == "main" ]]; then
+	if [[ "$current_branch" == "$collector" ]]; then
 		printf 'ERROR: synchronization must run on a focused topic branch, not %s\n' \
 			"$current_branch" >&2
 		exit 1
@@ -85,10 +80,6 @@ elif [[ "$mode" == "--sync" ]]; then
 		"${second_parent:-}" != "$main_oid" ]]; then
 		printf 'ERROR: sync HEAD must merge %s first and %s second\n' \
 			"$collector_ref" "$main_ref" >&2
-		exit 1
-	fi
-	if ! git -C "$repo_root" diff --quiet || ! git -C "$repo_root" diff --cached --quiet; then
-		printf 'ERROR: synchronization checkout must be clean\n' >&2
 		exit 1
 	fi
 else
