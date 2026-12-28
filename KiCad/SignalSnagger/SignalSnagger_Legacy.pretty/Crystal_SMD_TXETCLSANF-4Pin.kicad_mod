@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "Abracon Miniature Ceramic Smd Crystal ABM3C http://www.abracon.com/Resonators/abm3c.pdf, 5.0x3.2mm^2 package")
-	(tags "SMD SMT crystal")
+	(descr "25 MHz TCXO, 3.2 x 2.5 mm, pin 1 unused, verify part before assembly")
+	(tags "TCXO oscillator")
 	(property "Reference" "REF**"
 		(at 0.02 2.375 0)
 		(layer "F.SilkS")
@@ -39,7 +39,7 @@
 			)
 		)
 	)
-	(property "Description" "XTAL OSC TCXO 25.0000MHZ SNWV"
+	(property "Description" "25 MHz TCXO, 3.2 x 2.5 mm, pin 1 unused, verify part before assembly"
 		(at 230.51 -39.79 270)
 		(layer "F.Fab")
 		(hide yes)

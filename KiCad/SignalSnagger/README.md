@@ -1,8 +1,40 @@
-# SignalSnagger hardware 0.4.2
+# SignalSnagger hardware 0.4.3
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
 The previous published layout dated from June 2024. The 0.4 design in commit `16ff2ec` replaced PWM bias control with an MCP4726 DAC and a bias amplifier. The recovered layout also includes the AC-coupled I-channel ADC input (C227, R217 and R218), the REF4132B25 reference, routed test pins, local footprint definitions and label cleanup. T101 and T901 are alternative transformer footprints. Keep both options and the nine locked component positions.
+
+## Project symbols in 0.4.3
+
+Install the standard KiCad 9.0.4 symbol and footprint libraries and use the
+default global library tables. Open the project from a clean checkout.
+The [project table](sym-lib-table) loads [14 symbols](SignalSnagger.kicad_sym)
+through `${KIPRJMOD}`. Keep it beside the [footprint table](fp-lib-table).
+No custom global entries are needed. Run `just kicad-check` and confirm that
+`build/kicad/erc.json` has no `lib_symbol_issues` findings
+([#65](https://github.com/OpenARDF/SignalSnagger/issues/65)).
+
+The library preserves the embedded graphics, units, electrical pin types and
+numbering. The following defaults reflect the existing circuit.
+
+| References | Library details |
+| --- | --- |
+| J101, J103 and the ten single socket contacts | Off the board, with no footprint. Keep 1A–8A on the left plug and 1B–8B on the right. |
+| JP101, JP102, JP104–JP106, JP202 | Bridged circular through-hole jumper. All nine jumper descriptions are hidden on the sheets. |
+| U101, U302, U901 | MIC6211 in SOT-23-5 and dual TS912IDT in SO-8. Each TS912 spans two sheets. |
+| U103 and Vref | REF4132B25 in SOT-23-5 drives the 2.5 V reference net. |
+| U106, U201, U202 | MCP4726 in SOT-23-6, AVR128DA48 in TQFP-48 and Si5351A-B-GT in MSOP-10. |
+| T101, J301 | Use the local Coilcraft PWB-4-CLC and Switchcraft 35RASMT2BHSNTRX footprints. The stereo jack uses pads 1, 4 and 5. |
+| X202 | Vendor-neutral 25 MHz TCXO with pin 1 unused. Keep the existing four-pad land pattern pending qualification. |
+
+**Hold X202 for verification before ordering.** The placed fields retain the
+historical Taitien TXETCLSANF-25.000000 entry. The library makes no manufacturer
+selection. The footprint name and its legacy 3D model do not establish which
+oscillator was tested. The old symbol mixed an [ASTX-H11](https://abracon.com/Oscillators/ASTX-H11.pdf)
+name with an [I537](https://abracon.com/datasheets/ILSI/I537.pdf) order code
+for 3.0 V ±5%. U206 supplies 3.3 V. Verify the actual part on a working
+receiver and check its output at U202 as tracked in
+[#75](https://github.com/OpenARDF/SignalSnagger/issues/75).
 
 ## I²C labels in 0.4.2
 
@@ -21,19 +53,21 @@ netlist matches 0.4.1 across all 179 nets and 663 pin connections.
 
 The recovered PCB used to model the rod receiver has SHA-256 `917fed24e2890b2d0eb447ca1b56ba0804786704a0d6086ef326e53f60fbb96a`. Adding the 0.4.1 title-block revision changes that digest to `ecd9b1c3eafa6c33f057a4a382e3d8b480d7350b2db7e56b5bf7d9132398b86b`. The 0.4.2 board has SHA-256 `d97393cb3b84b6fd3107fddfdace74584e8b3a53cdf55060fe41c7a6c0a8c4d5`. All three board files match byte for byte with the revision line removed. Copper, pads, holes and component positions are unchanged from the fit model's source.
 
+The 0.4.3 board has SHA-256 `9984ef8397210c1a457506818e83257970bf4594472952c50c18383764ad85f3`.
+Only the revision, descriptions, tags and datasheet links changed from 0.4.2.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.2 has 233 ERC warnings and 103 DRC warnings, with zero errors,
+0.4.3 has 198 ERC warnings and 103 DRC warnings, with zero errors,
 disconnected items or parity findings.
 Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
 are temporarily accepted for development. A new ID, duplicate or error fails
 the check. Remove fixed IDs and link the matching issue in each fix PR.
 
-| Check | Remaining in 0.4.2 | High priority work |
+| Check | Remaining in 0.4.3 | High priority work |
 | --- | ---: | --- |
-| ERC | 35 | [#65 Restore missing library definitions](https://github.com/OpenARDF/SignalSnagger/issues/65) |
 | ERC | 198 | [#66 Reconcile symbol differences](https://github.com/OpenARDF/SignalSnagger/issues/66) |
 | DRC | 48 | [#67 Verify footprint differences](https://github.com/OpenARDF/SignalSnagger/issues/67) |
 | DRC | 12 | [#68 Clear silkscreen overlaps](https://github.com/OpenARDF/SignalSnagger/issues/68) |
@@ -44,4 +78,4 @@ the check. Remove fixed IDs and link the matching issue in each fix PR.
 ## Review before fabrication
 
 - The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Resolve the remaining findings, review the markings and regenerate all manufacturing files from the approved design.
-- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-042-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.
+- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-043-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.

@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.2")
+		(rev "0.4.3")
 		(date "2026-02-13")
 	)
 	(layers
@@ -7260,7 +7260,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.silabs.com/Support%20Documents/TechnicalDocs/Si5351-B.pdf"
+		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/SL/documents/public/data-sheets/Si5351-B.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7272,7 +7272,7 @@
 				)
 			)
 		)
-		(property "Description" "IC CLK GENERATOR 200MHZ 10MSOP"
+		(property "Description" "Si5351A-B-GT programmable three-output I2C clock generator, MSOP-10"
 			(at 31.585 227.285 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11132,7 +11132,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm675.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MIC6211-Operational-Amplifier-DS20006346A.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11144,7 +11144,7 @@
 				)
 			)
 		)
-		(property "Description" "IC OPAMP GP 1 CIRCUIT SOT23-5"
+		(property "Description" "Microchip MIC6211 single operational amplifier, SOT-23-5"
 			(at 224.72 225.935 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11926,7 +11926,7 @@
 				)
 			)
 		)
-		(property "Description" "IC VREF SERIES 0.05% SOT23-5"
+		(property "Description" "TI REF4132B25 precision 2.5 V series voltage reference, SOT-23-5"
 			(at 235.17 -12.29 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14644,7 +14644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14656,7 +14656,7 @@
 				)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16402,7 +16402,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16414,7 +16414,7 @@
 				)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20877,7 +20877,7 @@
 				)
 			)
 		)
-		(property "Description" "IC DAC 12BIT V-OUT SOT23-6"
+		(property "Description" "Microchip MCP4726 12-bit I2C DAC with EEPROM, SOT-23-6"
 			(at 227.64 -5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21903,8 +21903,8 @@
 		(layer "F.Cu")
 		(uuid "758d8f94-ae50-46a1-9ddd-3b3a4259f167")
 		(at 135.15 95.36 90)
-		(descr "Abracon Miniature Ceramic Smd Crystal ABM3C http://www.abracon.com/Resonators/abm3c.pdf, 5.0x3.2mm^2 package")
-		(tags "SMD SMT crystal")
+		(descr "25 MHz TCXO, 3.2 x 2.5 mm, pin 1 unused, verify part before assembly")
+		(tags "TCXO oscillator")
 		(property "Reference" "X202"
 			(at 0.02 2.375 90)
 			(layer "F.SilkS")
@@ -21939,7 +21939,7 @@
 				)
 			)
 		)
-		(property "Description" "XTAL OSC TCXO 25.0000MHZ SNWV"
+		(property "Description" "25 MHz TCXO, 3.2 x 2.5 mm, pin 1 unused, verify part before assembly"
 			(at 230.51 -39.79 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25498,7 +25498,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.microchip.com/en-us/product/AVR128DA48"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25510,7 +25510,7 @@
 				)
 			)
 		)
-		(property "Description" "IC MCU 8BIT 128KB FLASH 48TQFP"
+		(property "Description" "Microchip AVR128DA48 8-bit microcontroller, 128 KB flash, TQFP-48"
 			(at 272.2125 -87.143302 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40384,7 +40384,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -43697,7 +43697,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -48967,7 +48967,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49176,8 +49176,8 @@
 		(layer "B.Cu")
 		(uuid "199588f6-1bf8-4226-9eb7-d6d75bac09cd")
 		(at 121.77 101.515 -90)
-		(descr "Through hole pin header")
-		(tags "pin header")
+		(descr "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount")
+		(tags "transformer RF wideband")
 		(property "Reference" "T101"
 			(at 0.015 -2.26 90)
 			(layer "B.SilkS")
@@ -49202,7 +49202,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.coilcraft.com/en-us/products/transformers/wideband-rf-transformers/smt/pwb/pwb-4-c/"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49214,7 +49214,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -50434,7 +50434,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -50681,7 +50681,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54259,7 +54259,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55667,7 +55667,7 @@
 				)
 			)
 		)
-		(property "Description" "3.5MM SURFACE MOUNT JACK, STEREO"
+		(property "Description" "Switchcraft 35RASMT2BHSNTRX 3.5 mm stereo jack, three contacts, surface mount"
 			(at 114.314 306.686 0)
 			(layer "F.Fab")
 			(hide yes)

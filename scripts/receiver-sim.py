@@ -26,6 +26,7 @@ RF_PEAK_VOLTS = 10e-6
 
 # J105 bypasses the antenna and sense paths. U106 holds its configured
 # gain code and U101 drives the recovered RF stage's bias network.
+# U202 supplies ideal clocks here, so this run cannot qualify X202.
 RF_REFS = """
 C924 R113 C116 C919 R914 C122 XU302 XU103 C111 XT101 XU102 R109 R108
 C114 C918 R112 R915 R117 C121 C920 R916 XU901 C106 R106 XQ102 XQ103 R105
@@ -182,7 +183,7 @@ def main():
 
     summary = {
         "kicad": version,
-        "schematic_revision": "0.4.2",
+        "schematic_revision": "0.4.3",
         "gain_dac_output_v": mean(row[4] for row in rf_waveform),
         "rf_bias_output_v": mean(row[5] for row in rf_waveform),
         "ngspice": next(line.strip() for line in subprocess.check_output(

@@ -38,7 +38,7 @@
 			(justify mirror)
 		)
 	)
-	(property "Description" "3.5MM SURFACE MOUNT JACK, STEREO"
+	(property "Description" "Switchcraft 35RASMT2BHSNTRX 3.5 mm stereo jack, three contacts, surface mount"
 		(at 114.314 -306.686 90)
 		(layer "B.Fab")
 		(hide yes)
