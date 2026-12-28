@@ -1,4 +1,4 @@
-# SignalSnagger hardware 0.4.6
+# SignalSnagger hardware 0.4.7
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -99,6 +99,33 @@ their pads electrically separate. Only the bridged versions need a net tie.
 | BT201 | Strain relief holes and a 1 mm thermal spoke width on negative pad 1. |
 | U205 | The locked display uses square pads 12, 14, 18 and 19 and a round pad 1. Keep the 4.39 mm model offset. |
 
+## Surface-mount footprints in 0.4.7
+
+The remaining 29 placements in [#67](https://github.com/OpenARDF/SignalSnagger/issues/67)
+use 21 patterns in [SignalSnagger_Legacy.pretty](SignalSnagger_Legacy.pretty/).
+Keep the footprint assigned to each placement when updating symbols. Parts
+with the same package can have different land patterns, assembly marks or
+mask openings. Dimensions below are in mm.
+
+| References | Details to preserve |
+| --- | --- |
+| C210, C907 | Different 1210 outlines. Only C210 has 0.10 mask expansion and clearance. C211 and C320 remain standard. |
+| D201, D202, D205, D206 | Rectangular SOD-523 pads with three different polarity mark positions. D205 and D206 share one pattern. |
+| D203, D204 | Locked 0805 LEDs with extended polarity marks on the back. |
+| Q101–Q104 | Three-pin SOT-23 with a rectangular courtyard and a line marking pin 1. The pin functions differ between the NPN and JFET. |
+| Q201, Q202 | The rectangular SC-70 pads measure 0.70 × 0.90 on 1.90 row centers and 0.45 × 0.70 on 2.00 row centers, respectively. Keep the 0.30 thermal gaps. |
+| U101, U103, U203, U204, U206 | SOT-23-5 mask and clearance settings vary. U101 uses 0.06 with 0.07 on pad 3. U103 inherits board settings. U203 and U206 use 0.10, U204 uses 0.07. U206 pad 2 has 0.20 thermal spokes and a 0.30 gap. |
+| U102, U106, U201 | Keep the 0.07 mask and clearance settings and the existing pin 1 markings. U102 still needs the package check in #79. |
+| U104, U105 | Both have a line marking pin 1. U301 uses the stock TSOP-6 pattern. |
+| U202 | Rectangular 1.40 × 0.30 MSOP pads on 4.40 row centers with 0.07 mask expansion and clearance. |
+| U302, U901, U304, U902 | The TS912 uses 1.55 × 0.60 pads on 5.40 row centers. The LM386 uses 1.75 × 0.60 pads on 5.15 row centers. |
+
+**[Confirm Q104 before ordering](https://github.com/OpenARDF/SignalSnagger/issues/82).**
+The schematic shows MBFJ310 on a BF545B JFET symbol with source, drain
+and gate on pads 1, 2 and 3. The old PCB-only SMMBT2222ALT1G purchasing
+fields belonged to the NPN parts and have been removed from Q104.
+The sense path bypassed by the conducted simulation still needs a bench test.
+
 ## I²C labels in 0.4.2
 
 On the processor sheet, the four I²C signals use their AVR port names
@@ -129,19 +156,22 @@ The 0.4.6 board has SHA-256 `6aa865c7719e7a8ee4e4f01d6f7c88a26834a5f1f92d9586194
 The four copper layers, mask, paste, silk, outline and drills match the 0.4.5
 geometry. All nine locks and both transformer positions are unchanged.
 
+The 0.4.7 board has SHA-256 `b09aafb83b9cefaba5b5baac480a2087b68a478bc8098fa99cc370a68c9f3a09`.
+Its surface-mount footprint references and metadata changed. The fabrication
+geometry and component positions still match 0.4.5.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.6 has zero ERC warnings and 84 DRC warnings, with zero errors,
+0.4.7 has zero ERC warnings and 55 DRC warnings, with zero errors,
 disconnected items or parity findings.
 Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
 are temporarily accepted for development. A new ID, duplicate or error fails
 the check. Remove fixed IDs and link the matching issue in each fix PR.
 
-| Check | Remaining in 0.4.6 | High priority work |
+| Check | Remaining in 0.4.7 | High priority work |
 | --- | ---: | --- |
-| DRC | 29 | [#67 Verify footprint differences](https://github.com/OpenARDF/SignalSnagger/issues/67) |
 | DRC | 12 | [#68 Clear silkscreen overlaps](https://github.com/OpenARDF/SignalSnagger/issues/68) |
 | DRC | 43 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
 
@@ -150,4 +180,4 @@ the check. Remove fixed IDs and link the matching issue in each fix PR.
 ## Review before fabrication
 
 - The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Resolve the remaining findings, review the markings and regenerate all manufacturing files from the approved design.
-- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-046-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.
+- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-047-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.

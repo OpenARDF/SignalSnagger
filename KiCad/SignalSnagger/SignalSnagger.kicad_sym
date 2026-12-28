@@ -27,7 +27,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-48_7x7mm_P0.5mm"
+		(property "Footprint" "SignalSnagger_Legacy:TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 			(at 30.48 6.096 0)
 			(effects
 				(font
@@ -89,7 +89,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "TQFP-48_7x7mm_P0.5mm"
+		(property "ki_fp_filters" "TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2972,7 +2972,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-6_Mask0.07mm"
 			(at 0 -6.35 0)
 			(effects
 				(font
@@ -3026,7 +3026,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-23-6"
+		(property "ki_fp_filters" "SOT-23-6_Mask0.07mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3185,7 +3185,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-5_Mask0.06mm_Pad3"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3239,7 +3239,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-23-5"
+		(property "ki_fp_filters" "SOT-23-5_Mask0.06mm_Pad3"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4171,7 +4171,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-5_Line"
 			(at -7.62 7.62 0)
 			(effects
 				(font
@@ -4227,7 +4227,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-23-5"
+		(property "ki_fp_filters" "SOT-23-5_Line"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4369,7 +4369,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+		(property "Footprint" "SignalSnagger_Legacy:MSOP-10_3x3mm_P0.5mm_Rect"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4423,7 +4423,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "MSOP-10_3x3mm_P0.5mm"
+		(property "ki_fp_filters" "MSOP-10_3x3mm_P0.5mm_Rect"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4997,7 +4997,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 			(at 0 -6.35 0)
 			(effects
 				(font
@@ -5051,7 +5051,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm"
+		(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5381,7 +5381,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.45x0.7mm"
 			(at 5.08 -1.905 0)
 			(effects
 				(font
@@ -5438,7 +5438,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-323_SC-70"
+		(property "ki_fp_filters" "SOT-323_SC-70_Rect0.45x0.7mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5948,7 +5948,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SSOP-16_4.4x5.2mm_P0.65mm"
+		(property "Footprint" "SignalSnagger_Legacy:SSOP-16_4.4x5.2mm_P0.65mm_Mask0.07mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5984,7 +5984,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SSOP-16_4.4x5.2mm_P0.65mm"
+		(property "ki_fp_filters" "SSOP-16_4.4x5.2mm_P0.65mm_Mask0.07mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6388,7 +6388,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm"
+		(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm_Line TSOP-6_1.65x3.05mm_P0.95mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -7180,7 +7180,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.7x0.9mm"
 			(at 5.08 -1.905 0)
 			(effects
 				(font
@@ -7237,7 +7237,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-323_SC-70"
+		(property "ki_fp_filters" "SOT-323_SC-70_Rect0.7x0.9mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -7497,7 +7497,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23_Line"
 			(at 5.08 -1.905 0)
 			(effects
 				(font
@@ -7554,7 +7554,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT-23"
+		(property "ki_fp_filters" "SOT-23_Line"
 			(at 0 0 0)
 			(effects
 				(font
@@ -7709,7 +7709,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 			(at 0 -4.445 0)
 			(effects
 				(font
@@ -7745,7 +7745,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "D_SOD-523"
+		(property "ki_fp_filters" "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206"
 			(at 0 0 0)
 			(effects
 				(font

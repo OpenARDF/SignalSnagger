@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.6")
+		(rev "0.4.7")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:Conn_01x01_Female"
@@ -2050,7 +2050,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SOD-523"
+			(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 				(at 0 -4.445 0)
 				(effects
 					(font
@@ -2086,7 +2086,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "D_SOD-523"
+			(property "ki_fp_filters" "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2689,7 +2689,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_QFP:TQFP-48_7x7mm_P0.5mm"
+			(property "Footprint" "SignalSnagger_Legacy:TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 				(at 30.48 6.096 0)
 				(effects
 					(font
@@ -2751,7 +2751,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TQFP-48_7x7mm_P0.5mm"
+			(property "ki_fp_filters" "TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4017,7 +4017,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+			(property "Footprint" "SignalSnagger_Legacy:MSOP-10_3x3mm_P0.5mm_Rect"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4071,7 +4071,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "MSOP-10_3x3mm_P0.5mm"
+			(property "ki_fp_filters" "MSOP-10_3x3mm_P0.5mm_Rect"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4614,7 +4614,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+			(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.45x0.7mm"
 				(at 5.08 -1.905 0)
 				(effects
 					(font
@@ -4671,7 +4671,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT-323_SC-70"
+			(property "ki_fp_filters" "SOT-323_SC-70_Rect0.45x0.7mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4930,7 +4930,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+			(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.7x0.9mm"
 				(at 5.08 -1.905 0)
 				(effects
 					(font
@@ -4987,7 +4987,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT-323_SC-70"
+			(property "ki_fp_filters" "SOT-323_SC-70_Rect0.7x0.9mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -12458,7 +12458,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-5_Mask0.1mm_ThermalPad2"
 			(at 179.07 116.205 0)
 			(effects
 				(font
@@ -13251,7 +13251,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 			(at 222.25 126.365 0)
 			(effects
 				(font
@@ -15068,7 +15068,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "SignalSnagger_Legacy:LED_0805_2012Metric_Polarity"
 			(at 144.78 86.36 0)
 			(effects
 				(font
@@ -15668,7 +15668,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "SignalSnagger_Legacy:C_1210_3225Metric_Mask0.1mm"
 			(at 199.39 152.4 0)
 			(effects
 				(font
@@ -15830,7 +15830,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D201"
 			(at 252.73 117.475 0)
 			(effects
 				(font
@@ -15944,7 +15944,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 			(at 125.73 37.465 0)
 			(effects
 				(font
@@ -17311,7 +17311,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-5_Mask0.1mm"
 			(at 179.07 146.685 0)
 			(effects
 				(font
@@ -17491,7 +17491,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.45x0.7mm"
 			(at 237.49 111.125 0)
 			(effects
 				(font
@@ -19140,7 +19140,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-23-5_Mask0.07mm"
 			(at 119.38 174.625 0)
 			(effects
 				(font
@@ -19317,7 +19317,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+		(property "Footprint" "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.7x0.9mm"
 			(at 238.125 137.16 0)
 			(effects
 				(font
@@ -19770,7 +19770,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-48_7x7mm_P0.5mm"
+		(property "Footprint" "SignalSnagger_Legacy:TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 			(at 62.23 35.814 0)
 			(effects
 				(font
@@ -20105,7 +20105,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+		(property "Footprint" "SignalSnagger_Legacy:MSOP-10_3x3mm_P0.5mm_Rect"
 			(at 242.57 62.23 0)
 			(effects
 				(font
@@ -20324,7 +20324,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "SignalSnagger_Legacy:LED_0805_2012Metric_Polarity"
 			(at 176.53 88.9 0)
 			(effects
 				(font
@@ -22009,7 +22009,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "SignalSnagger_Legacy:D_SOD-523_Rect_D202"
 			(at 278.765 113.03 0)
 			(effects
 				(font

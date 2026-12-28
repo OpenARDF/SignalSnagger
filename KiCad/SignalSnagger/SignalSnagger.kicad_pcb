@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.6")
+		(rev "0.4.7")
 		(date "2026-02-13")
 	)
 	(layers
@@ -904,12 +904,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23"
+	(footprint "SignalSnagger_Legacy:SOT-23_Line"
 		(layer "F.Cu")
 		(uuid "04631d50-d2ab-45aa-a2a6-cd1a1eded1e0")
 		(at 103.42 83.84 90)
-		(descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23, three pins, rectangular courtyard and pin 1 line")
+		(tags "SOT 23 Line")
 		(property "Reference" "Q104"
 			(at 1.48 2.33 90)
 			(layer "F.SilkS")
@@ -952,54 +952,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Digi-Key Part No." "SMMBT2222ALT1GOSCT-ND"
-			(at 183.03 -15.47 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "afd121cb-07b0-450d-b8bc-6b36e47b5e17")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Link" "https://www.digikey.com/short/4mtqzzhm"
-			(at 183.03 -15.47 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4d00950c-9d33-4d92-8dbd-5819e0716a97")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "onsemi"
-			(at 183.03 -15.47 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c5daaf6c-159b-48ed-ba5d-87003a0cf729")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer PN" "SMMBT2222ALT1G"
-			(at 183.03 -15.47 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31305104-0820-4290-a010-45e38ea3d073")
-			(effects
-				(font
-					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -1193,12 +1145,12 @@
 			)
 		)
 	)
-	(footprint "Diode_SMD:D_SOD-523"
+	(footprint "SignalSnagger_Legacy:D_SOD-523_Rect_D202"
 		(layer "F.Cu")
 		(uuid "04d104b4-8cd8-4ff8-8378-5f1e31624493")
 		(at 125.75 85.61 180)
-		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
-		(tags "Diode SOD523")
+		(descr "SOD-523, rectangular pads and cathode marking at D202")
+		(tags "D SOD 523 Rect D202")
 		(property "Reference" "D202"
 			(at 0.77 2.18 90)
 			(layer "F.SilkS")
@@ -1305,7 +1257,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D_SOD-523")
+		(property ki_fp_filters "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/c53319c7-e340-4d3a-9443-6d6e3788520a")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -7232,12 +7184,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm"
+	(footprint "SignalSnagger_Legacy:MSOP-10_3x3mm_P0.5mm_Rect"
 		(layer "F.Cu")
 		(uuid "2b76cefd-3e5b-46ea-aeb2-6a2b85d260ff")
 		(at 129.435 97.85 -90)
-		(descr "10-Lead Plastic Micro Small Outline Package (MS) [MSOP] (see Microchip Packaging Specification 00000049BS.pdf)")
-		(tags "SSOP 0.5")
+		(descr "MSOP-10, 1.4 x 0.3 mm rectangular pads on 4.4 mm row centers, 0.07 mm mask expansion and clearance")
+		(tags "MSOP 10 3x3mm P0.5mm Rect")
 		(property "Reference" "U202"
 			(at -0.1 0.055 0)
 			(layer "F.SilkS")
@@ -7624,12 +7576,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+	(footprint "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.75mm"
 		(layer "F.Cu")
 		(uuid "2b9b9f74-b1ba-4d4f-8996-a25c1b85c3f7")
 		(at 201.16 87.86)
-		(descr "SOIC, 8 Pin (https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SO SO")
+		(descr "SO-8, 1.75 x 0.6 mm pads on 5.15 mm row centers for the LM386")
+		(tags "SO 8 3.9x4.9mm P1.27mm Pad1.75mm")
 		(property "Reference" "U304"
 			(at -0.06 -0.02 90)
 			(layer "F.SilkS")
@@ -11104,12 +11056,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-5"
+	(footprint "SignalSnagger_Legacy:SOT-23-5_Mask0.06mm_Pad3"
 		(layer "F.Cu")
 		(uuid "3dfceb59-84ae-4dbb-81e3-fe0807ec92c0")
 		(at 112.36 112.9675 180)
-		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-5, 0.06 mm mask expansion and clearance with 0.07 mm on pad 3")
+		(tags "SOT 23 5 Mask0.06mm Pad3")
 		(property "Reference" "U101"
 			(at 0.91 0.0275 0)
 			(layer "F.SilkS")
@@ -11192,7 +11144,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TO?220?5*StaggerOdd*")
+		(property ki_fp_filters "SOT-23-5_Mask0.06mm_Pad3")
 		(path "/45fe61c1-d283-4915-95cc-74a44d401cc1")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -11886,12 +11838,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-5"
+	(footprint "SignalSnagger_Legacy:SOT-23-5_Line"
 		(layer "F.Cu")
 		(uuid "44d709bd-a0a0-423d-bd87-ef80d484d645")
 		(at 123.73 111.44 90)
-		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-5, rectangular courtyard and pin 1 line")
+		(tags "SOT 23 5 Line")
 		(property "Reference" "U103"
 			(at -0.01 0.04 0)
 			(layer "F.SilkS")
@@ -11986,7 +11938,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm*")
+		(property ki_fp_filters "SOT-23-5_Line")
 		(path "/2fa45223-79ea-411b-839f-8bddbb1c8fec")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -12936,12 +12888,12 @@
 			)
 		)
 	)
-	(footprint "Diode_SMD:D_SOD-523"
+	(footprint "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 		(layer "F.Cu")
 		(uuid "49e6b07c-b6de-4ecf-b80d-87d7aaa05577")
 		(at 132.73 76.06)
-		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
-		(tags "Diode SOD523")
+		(descr "SOD-523, rectangular pads and cathode marking at D205 and D206")
+		(tags "D SOD 523 Rect D205 D206")
 		(property "Reference" "D206"
 			(at 2.61 0.82 0)
 			(layer "F.SilkS")
@@ -13048,7 +13000,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D_SOD-523")
+		(property ki_fp_filters "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/4cbe2a39-bca4-4293-85ad-15c3b3f27304")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -14326,12 +14278,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:TSOP-6_1.65x3.05mm_P0.95mm"
+	(footprint "SignalSnagger_Legacy:TSOP-6_1.65x3.05mm_P0.95mm_Line"
 		(layer "F.Cu")
 		(uuid "4e5c0499-4917-48e7-9f4d-c201cc63ee81")
 		(at 92.5 104.11 90)
-		(descr "TSOP-6 package (comparable to TSOT-23), https://www.vishay.com/docs/71200/71200.pdf")
-		(tags "Jedec MO-193C TSOP-6L")
+		(descr "TSOP-6, 0.95 mm pitch, line marks pin 1 for U104 and U105")
+		(tags "TSOP 6 1.65x3.05mm P0.95mm Line")
 		(property "Reference" "U105"
 			(at -0.06 0.02 0)
 			(layer "F.SilkS")
@@ -14426,7 +14378,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm")
+		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm_Line TSOP-6_1.65x3.05mm_P0.95mm")
 		(path "/a059d4e7-cf12-42be-9310-19950abff474")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -14616,12 +14568,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+	(footprint "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 		(layer "F.Cu")
 		(uuid "4f6eb446-58b0-40e6-b5d8-78c8cd018e3e")
 		(at 142.11 103.3)
-		(descr "SOIC, 8 Pin (https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SO SO")
+		(descr "SO-8, 1.55 x 0.6 mm pads on 5.4 mm row centers for the TS912")
+		(tags "SO 8 3.9x4.9mm P1.27mm Pad1.55mm")
 		(property "Reference" "U302"
 			(at -0.03 0.06 0)
 			(layer "F.SilkS")
@@ -14716,7 +14668,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOT*23*")
+		(property ki_fp_filters "SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm")
 		(path "/bfc43478-0eec-41ea-9e07-06240c40a7bd")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -16374,12 +16326,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+	(footprint "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 		(layer "F.Cu")
 		(uuid "5a434773-817e-415f-8aa6-c28818bab13a")
 		(at 141.64 111.32)
-		(descr "SOIC, 8 Pin (https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SO SO")
+		(descr "SO-8, 1.55 x 0.6 mm pads on 5.4 mm row centers for the TS912")
+		(tags "SO 8 3.9x4.9mm P1.27mm Pad1.55mm")
 		(property "Reference" "U901"
 			(at 0.03 0.18 0)
 			(layer "F.SilkS")
@@ -16474,7 +16426,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOT*23*")
+		(property ki_fp_filters "SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm")
 		(path "/1c35d517-4319-4d71-b88e-337abe74e736")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -18184,12 +18136,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23"
+	(footprint "SignalSnagger_Legacy:SOT-23_Line"
 		(layer "F.Cu")
 		(uuid "62ea74d0-f682-45b2-ad54-aba358522bab")
 		(at 99.25 83.78 90)
-		(descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23, three pins, rectangular courtyard and pin 1 line")
+		(tags "SOT 23 Line")
 		(property "Reference" "Q101"
 			(at 1.48 2.23 0)
 			(layer "F.SilkS")
@@ -18284,7 +18236,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT-23")
+		(property ki_fp_filters "SOT-23_Line")
 		(path "/4e4d6ad5-c0c4-48b2-ac48-81d8236296d2")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -18473,12 +18425,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+	(footprint "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.75mm"
 		(layer "F.Cu")
 		(uuid "640e9e17-8f0c-4867-8e56-aa0c909daed4")
 		(at 205.7 106.39 90)
-		(descr "SOIC, 8 Pin (https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SO SO")
+		(descr "SO-8, 1.75 x 0.6 mm pads on 5.15 mm row centers for the LM386")
+		(tags "SO 8 3.9x4.9mm P1.27mm Pad1.75mm")
 		(property "Reference" "U902"
 			(at 0.02 0.07 0)
 			(layer "F.SilkS")
@@ -19058,12 +19010,12 @@
 			)
 		)
 	)
-	(footprint "Package_SO:TSOP-6_1.65x3.05mm_P0.95mm"
+	(footprint "SignalSnagger_Legacy:TSOP-6_1.65x3.05mm_P0.95mm_Line"
 		(layer "F.Cu")
 		(uuid "64fe4ef0-94d6-4168-93a5-da4cb1d6b68d")
 		(at 92.41 88.24 -90)
-		(descr "TSOP-6 package (comparable to TSOT-23), https://www.vishay.com/docs/71200/71200.pdf")
-		(tags "Jedec MO-193C TSOP-6L")
+		(descr "TSOP-6, 0.95 mm pitch, line marks pin 1 for U104 and U105")
+		(tags "TSOP 6 1.65x3.05mm P0.95mm Line")
 		(property "Reference" "U104"
 			(at 0.04 -0.05 0)
 			(layer "F.SilkS")
@@ -19158,7 +19110,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm")
+		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm_Line TSOP-6_1.65x3.05mm_P0.95mm")
 		(path "/9d0aef92-211f-41e1-ac99-ba8bde14077e")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -20837,12 +20789,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-6"
+	(footprint "SignalSnagger_Legacy:SOT-23-6_Mask0.07mm"
 		(layer "F.Cu")
 		(uuid "73fbe7b7-9e84-47cd-81b2-0c569d97f630")
 		(at 116.32 111.32 90)
-		(descr "SOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-6, 0.07 mm mask expansion and clearance")
+		(tags "SOT 23 6 Mask0.07mm")
 		(property "Reference" "U106"
 			(at 2.46 -0.1 0)
 			(layer "F.SilkS")
@@ -20925,7 +20877,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?23*")
+		(property ki_fp_filters "SOT-23-6_Mask0.07mm")
 		(path "/f4f6cf7d-8711-44c9-bc6a-0e94a469e6e4")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -22194,12 +22146,12 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_1210_3225Metric"
+	(footprint "SignalSnagger_Legacy:C_1210_3225Metric_OffsetSilk"
 		(layer "F.Cu")
 		(uuid "7713ed82-8cf6-4353-afd2-70755b797496")
 		(at 200.55 101.11 180)
-		(descr "Capacitor SMD 1210 (3225 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
-		(tags "capacitor")
+		(descr "1210 capacitor with offset silkscreen for C907")
+		(tags "C 1210 3225Metric OffsetSilk")
 		(property "Reference" "C907"
 			(at -0.12 0.02 90)
 			(layer "F.SilkS")
@@ -23268,12 +23220,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Package_SO:SSOP-16_4.4x5.2mm_P0.65mm"
+	(footprint "SignalSnagger_Legacy:SSOP-16_4.4x5.2mm_P0.65mm_Mask0.07mm"
 		(layer "F.Cu")
 		(uuid "7e0803ee-cc5d-4380-b811-e96945418c2c")
 		(at 130.005 103.985)
-		(descr "SSOP16: plastic shrink small outline package; 16 leads; body width 4.4 mm; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot369-1_po.pdf)")
-		(tags "SSOP 0.65")
+		(descr "16-pin bus switch, 0.65 mm pitch, 0.07 mm mask expansion and clearance, verify order code and package before fabrication")
+		(tags "SSOP 16 4.4x5.2mm P0.65mm Mask0.07mm")
 		(property "Reference" "U102"
 			(at -0.085 -0.145 0)
 			(layer "F.SilkS")
@@ -23368,7 +23320,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SSOP-16_4.4x5.2mm_P0.65mm")
+		(property ki_fp_filters "SSOP-16_4.4x5.2mm_P0.65mm_Mask0.07mm")
 		(path "/2d0c2951-63ff-4560-b766-36e57ba946b0")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -24907,12 +24859,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-5"
+	(footprint "SignalSnagger_Legacy:SOT-23-5_Mask0.1mm_ThermalPad2"
 		(layer "F.Cu")
 		(uuid "83aea629-cc3b-43de-b08e-d56dc90ee1b2")
 		(at 137.12 90.28)
-		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-5, 0.1 mm mask expansion and clearance, 0.2 mm thermal spokes and 0.3 mm gap on pad 2")
+		(tags "SOT 23 5 Mask0.1mm ThermalPad2")
 		(property "Reference" "U206"
 			(at 0.91 0.03 0)
 			(layer "F.SilkS")
@@ -25470,12 +25422,12 @@
 			)
 		)
 	)
-	(footprint "Package_QFP:TQFP-48_7x7mm_P0.5mm"
+	(footprint "SignalSnagger_Legacy:TQFP-48_7x7mm_P0.5mm_Mask0.07mm"
 		(layer "F.Cu")
 		(uuid "86811d28-95e6-48e6-87eb-968e8baed286")
 		(at 179.677901 92.534599 90)
-		(descr "TQFP, 48 Pin (https://www.jedec.org/system/files/docs/MS-026D.pdf var ABC), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "TQFP QFP")
+		(descr "TQFP-48, 7 x 7 mm, 0.5 mm pitch, 0.07 mm mask expansion and clearance, custom courtyard")
+		(tags "TQFP 48 7x7mm P0.5mm Mask0.07mm")
 		(property "Reference" "U201"
 			(at 0.1 0.17 0)
 			(layer "F.SilkS")
@@ -25582,7 +25534,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TQFP48_PT_MCH TQFP48_PT_MCH-M TQFP48_PT_MCH-L")
+		(property ki_fp_filters "TQFP-48_7x7mm_P0.5mm_Mask0.07mm")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/a65e5890-c33b-43cf-b85f-31cce1f438b8")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -27275,12 +27227,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-5"
+	(footprint "SignalSnagger_Legacy:SOT-23-5_Mask0.07mm"
 		(layer "F.Cu")
 		(uuid "8bb6abd7-9d62-494b-b8f0-1dea13e3fada")
 		(at 164.62 81.19)
-		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-5, 0.07 mm mask expansion and clearance")
+		(tags "SOT 23 5 Mask0.07mm")
 		(property "Reference" "U204"
 			(at -2.56 1.97 0)
 			(layer "F.SilkS")
@@ -28967,12 +28919,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-323_SC-70"
+	(footprint "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.45x0.7mm"
 		(layer "F.Cu")
 		(uuid "9855f0f7-fb83-4601-b78d-05efad48121b")
 		(at 126.78 88.325 90)
-		(descr "SOT-323, SC-70")
-		(tags "SOT-323 SC-70")
+		(descr "SC-70, 0.45 x 0.7 mm rectangular pads, 2 mm row spacing, 0.1 mm mask expansion and clearance, 0.3 mm thermal gap")
+		(tags "SOT 323 SC 70 Rect0.45x0.7mm")
 		(property "Reference" "Q202"
 			(at -0.645 -1.8 90)
 			(layer "F.SilkS")
@@ -29079,7 +29031,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT-323_SC-70")
+		(property ki_fp_filters "SOT-323_SC-70_Rect0.45x0.7mm")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/70818a78-c236-4062-ad93-32016d05acc2")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -33167,12 +33119,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23-5"
+	(footprint "SignalSnagger_Legacy:SOT-23-5_Mask0.1mm"
 		(layer "F.Cu")
 		(uuid "b39d2cf3-2d13-4a7a-8d39-e0f357e39fb5")
 		(at 134.86 83.74 90)
-		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23-5, 0.1 mm mask expansion and clearance")
+		(tags "SOT 23 5 Mask0.1mm")
 		(property "Reference" "U203"
 			(at 2.56 0.21 0)
 			(layer "F.SilkS")
@@ -33713,12 +33665,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-323_SC-70"
+	(footprint "SignalSnagger_Legacy:SOT-323_SC-70_Rect0.7x0.9mm"
 		(layer "F.Cu")
 		(uuid "b58ee507-393c-44f7-a2de-9851a5b9bead")
 		(at 130.07 89.26)
-		(descr "SOT-323, SC-70")
-		(tags "SOT-323 SC-70")
+		(descr "SC-70, 0.7 x 0.9 mm rectangular pads, 1.9 mm row spacing, 0.1 mm mask expansion and clearance, 0.3 mm thermal gap")
+		(tags "SOT 323 SC 70 Rect0.7x0.9mm")
 		(property "Reference" "Q201"
 			(at 2.21 -1.1 0)
 			(layer "F.SilkS")
@@ -33813,7 +33765,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT-323_SC-70")
+		(property ki_fp_filters "SOT-323_SC-70_Rect0.7x0.9mm")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/a09a43e1-08da-4f53-bd30-8877493490a3")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -37701,12 +37653,12 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_1210_3225Metric"
+	(footprint "SignalSnagger_Legacy:C_1210_3225Metric_Mask0.1mm"
 		(layer "F.Cu")
 		(uuid "c526b1c7-4901-4110-8dfe-530311196312")
 		(at 131.4 83.97 90)
-		(descr "Capacitor SMD 1210 (3225 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
-		(tags "capacitor")
+		(descr "1210 capacitor, 0.1 mm mask expansion and clearance, C210 outline")
+		(tags "C 1210 3225Metric Mask0.1mm")
 		(property "Reference" "C210"
 			(at -0.04 -0.02 0)
 			(layer "F.SilkS")
@@ -38667,12 +38619,12 @@
 			)
 		)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23"
+	(footprint "SignalSnagger_Legacy:SOT-23_Line"
 		(layer "F.Cu")
 		(uuid "cb0d92b8-7ea7-4de6-a59e-19ead442e71f")
 		(at 105.03 107.86)
-		(descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23, three pins, rectangular courtyard and pin 1 line")
+		(tags "SOT 23 Line")
 		(property "Reference" "Q103"
 			(at 1.16 -1 0)
 			(layer "F.SilkS")
@@ -38767,7 +38719,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT-23")
+		(property ki_fp_filters "SOT-23_Line")
 		(path "/fbea46f1-dd31-48fd-8c1a-e071c433344e")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -39932,12 +39884,12 @@
 			)
 		)
 	)
-	(footprint "Diode_SMD:D_SOD-523"
+	(footprint "SignalSnagger_Legacy:D_SOD-523_Rect_D205_D206"
 		(layer "F.Cu")
 		(uuid "d5e0a62e-1109-48e3-a1f2-c93520d6a752")
 		(at 128.28 81.25 -90)
-		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
-		(tags "Diode SOD523")
+		(descr "SOD-523, rectangular pads and cathode marking at D205 and D206")
+		(tags "D SOD 523 Rect D205 D206")
 		(property "Reference" "D205"
 			(at -0.8 -1.3 90)
 			(layer "F.SilkS")
@@ -40044,7 +39996,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D_SOD-523")
+		(property ki_fp_filters "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/137ee554-06e3-4c22-9196-ad448971ea72")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -43898,12 +43850,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Package_TO_SOT_SMD:SOT-23"
+	(footprint "SignalSnagger_Legacy:SOT-23_Line"
 		(layer "F.Cu")
 		(uuid "e8fc37b2-739b-4e1a-a7ab-85ad2c069915")
 		(at 108.74 108.96 -90)
-		(descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
-		(tags "SOT TO_SOT_SMD")
+		(descr "SOT-23, three pins, rectangular courtyard and pin 1 line")
+		(tags "SOT 23 Line")
 		(property "Reference" "Q102"
 			(at 1.74 -1.86 0)
 			(layer "F.SilkS")
@@ -43998,7 +43950,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT-23")
+		(property ki_fp_filters "SOT-23_Line")
 		(path "/b1ac755e-ed7f-4f77-83da-017ca5ed68d3")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -46017,12 +45969,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Diode_SMD:D_SOD-523"
+	(footprint "SignalSnagger_Legacy:D_SOD-523_Rect_D201"
 		(layer "F.Cu")
 		(uuid "f2947cd1-32b2-4d7c-98a3-14a6c22abb15")
 		(at 128.33 85.61)
-		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
-		(tags "Diode SOD523")
+		(descr "SOD-523, rectangular pads and cathode marking at D201")
+		(tags "D SOD 523 Rect D201")
 		(property "Reference" "D201"
 			(at 0.19 -1.83 0)
 			(layer "F.SilkS")
@@ -46129,7 +46081,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D_SOD-523")
+		(property ki_fp_filters "D_SOD-523_Rect_D201 D_SOD-523_Rect_D202 D_SOD-523_Rect_D205_D206")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/4bf6affe-aadf-40e2-9239-0b6e863fccc3")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -51744,13 +51696,13 @@
 			)
 		)
 	)
-	(footprint "LED_SMD:LED_0805_2012Metric"
+	(footprint "SignalSnagger_Legacy:LED_0805_2012Metric_Polarity"
 		(locked yes)
 		(layer "B.Cu")
 		(uuid "59b5f1b7-c760-441e-a381-1174dec2679d")
 		(at 191.63 77.99 180)
-		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
-		(tags "LED")
+		(descr "0805 LED with extended polarity mark for D203 and D204")
+		(tags "LED 0805 2012Metric Polarity")
 		(property "Reference" "D203"
 			(at 0 1.65 0)
 			(layer "B.SilkS")
@@ -54462,13 +54414,13 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "LED_SMD:LED_0805_2012Metric"
+	(footprint "SignalSnagger_Legacy:LED_0805_2012Metric_Polarity"
 		(locked yes)
 		(layer "B.Cu")
 		(uuid "942cb6f2-5b79-4a49-bf2c-311176981e8c")
 		(at 191.65 114.4275 180)
-		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
-		(tags "LED")
+		(descr "0805 LED with extended polarity mark for D203 and D204")
+		(tags "LED 0805 2012Metric Polarity")
 		(property "Reference" "D204"
 			(at -0.1175 1.5675 0)
 			(layer "B.SilkS")
