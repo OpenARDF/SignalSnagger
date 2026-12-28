@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "https://foxonline.com/wp-content/uploads/pdfs/T5HN_T5HV.pdf")
-	(tags "Fox TXCO temperature compensated oscillator")
+	(descr "ECS-327TXO 32.768 kHz TCXO, 3.28 x 2.50 mm, https://ecsxtal.com/store/pdf/ECS-327TXO.pdf")
+	(tags "ECS TCXO oscillator 32.768kHz")
 	(property "Reference" "REF**"
 		(at -2.397901 -0.374599 90)
 		(layer "F.SilkS")
@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-327TXO.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -39,7 +39,7 @@
 			)
 		)
 	)
-	(property "Description" "OSC TCXO 32.768KHZ 3.0V SMD"
+	(property "Description" "OSC TCXO 32.768KHZ 3.3V SMD"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

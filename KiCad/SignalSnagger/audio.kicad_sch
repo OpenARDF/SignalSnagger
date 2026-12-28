@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.4")
+		(rev "0.4.5")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Audio:LM386"
@@ -499,7 +499,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Analog_Switch:DG9422DV"
+		(symbol "SignalSnagger:DG9422E"
 			(pin_names
 				(offset 0)
 			)
@@ -515,7 +515,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "DG9422DV"
+			(property "Value" "DG9422E"
 				(at -3.683 3.556 0)
 				(effects
 					(font
@@ -533,7 +533,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+			(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -542,7 +542,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Single SPST Precision Low-Voltage, Low-Glitch CMOS Analog Switch, normally OFF, 2Ohm Ron, TSOP-6"
+			(property "Description" "Vishay DG9422E normally open SPST analog switch, TSOP-6"
 				(at 0 0 0)
 				(effects
 					(font
@@ -551,7 +551,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "CMOS Analog Switch"
+			(property "Manufacturer" "Vishay Siliconix"
 				(at 0 0 0)
 				(effects
 					(font
@@ -560,7 +560,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TSOP*1.65x3.05mm*P0.95mm*"
+			(property "Manufacturer PN" "DG9422EDV-T1-GE3"
 				(at 0 0 0)
 				(effects
 					(font
@@ -569,7 +569,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "DG9422DV_1_0"
+			(property "ki_keywords" "SPST CMOS switch"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DG9422E_1_0"
 				(pin power_in line
 					(at -2.54 -5.08 90)
 					(length 2.54)
@@ -625,7 +643,7 @@
 					)
 				)
 			)
-			(symbol "DG9422DV_1_1"
+			(symbol "DG9422E_1_1"
 				(polyline
 					(pts
 						(xy -5.08 0) (xy -2.794 0)
@@ -1622,7 +1640,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:CDBA340-HF"
+		(symbol "SignalSnagger:MSS1P4-M3"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1640,7 +1658,7 @@
 					)
 				)
 			)
-			(property "Value" "CDBA340-HF"
+			(property "Value" "MSS1P4-M3"
 				(at 0 -2.54 0)
 				(effects
 					(font
@@ -1648,7 +1666,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SMA"
+			(property "Footprint" "SignalSnagger_Legacy:DO-219AD"
 				(at 0 -4.445 0)
 				(effects
 					(font
@@ -1657,7 +1675,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.comchiptech.com/admin/files/product/CDBA340-HF%20Thru193640.%20CDBA3100-HF%20RevB.pdf"
+			(property "Datasheet" "https://www.vishay.com/docs/89019/mss1p4.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1666,7 +1684,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "40V 3A Schottky Barrier Rectifier Diode, SMA(DO-214AC)"
+			(property "Description" "Vishay MSS1P4 40 V 1 A Schottky rectifier, MicroSMP"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1675,7 +1693,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "diode Schottky"
+			(property "Manufacturer" "Vishay General Semiconductor - Diodes Division"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1684,7 +1702,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "D*SMA*"
+			(property "Manufacturer PN" "MSS1P4-M3/89A"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1693,7 +1711,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "CDBA340-HF_0_1"
+			(property "ki_keywords" "Schottky diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "DO-219AD"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MSS1P4-M3_0_1"
 				(polyline
 					(pts
 						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
@@ -1731,7 +1767,7 @@
 					)
 				)
 			)
-			(symbol "CDBA340-HF_1_1"
+			(symbol "MSS1P4-M3_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -1772,12 +1808,15 @@
 			(embedded_fonts no)
 		)
 		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
-			(in_bom yes)
+			(in_bom no)
 			(on_board yes)
 			(property "Reference" "JP"
 				(at 0 2.032 0)
@@ -1855,7 +1894,7 @@
 				)
 				(arc
 					(start -0.254 -1.016)
-					(mid -1.2655 0)
+					(mid -1.2656 0)
 					(end -0.254 1.016)
 					(stroke
 						(width 0)
@@ -1867,7 +1906,7 @@
 				)
 				(arc
 					(start -0.254 -1.016)
-					(mid -1.2655 0)
+					(mid -1.2656 0)
 					(end -0.254 1.016)
 					(stroke
 						(width 0)
@@ -1879,7 +1918,7 @@
 				)
 				(arc
 					(start 0.254 1.016)
-					(mid 1.2655 0)
+					(mid 1.2656 0)
 					(end 0.254 -1.016)
 					(stroke
 						(width 0)
@@ -1891,7 +1930,7 @@
 				)
 				(arc
 					(start 0.254 1.016)
-					(mid 1.2655 0)
+					(mid 1.2656 0)
 					(end 0.254 -1.016)
 					(stroke
 						(width 0)
@@ -6825,7 +6864,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Analog_Switch:DG9422DV")
+		(lib_id "SignalSnagger:DG9422E")
 		(at 105.41 132.08 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6861,7 +6900,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 105.41 132.08 0)
 			(effects
 				(font
@@ -8861,7 +8900,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:CDBA340-HF")
+		(lib_id "SignalSnagger:MSS1P4-M3")
 		(at 142.24 152.4 0)
 		(mirror y)
 		(unit 1)
