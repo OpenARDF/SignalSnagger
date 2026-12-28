@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.4")
+		(rev "0.4.5")
 		(date "2026-02-13")
 	)
 	(layers
@@ -1221,7 +1221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/1N4148WT.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1305,7 +1305,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D*SOD?523*")
+		(property ki_fp_filters "D_SOD-523")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/c53319c7-e340-4d3a-9443-6d6e3788520a")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -12964,7 +12964,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/1N4148WT.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13048,7 +13048,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D*SOD?523*")
+		(property ki_fp_filters "D_SOD-523")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/4cbe2a39-bca4-4293-85ad-15c3b3f27304")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -14354,7 +14354,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14426,7 +14426,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOP*1.65x3.05mm*P0.95mm*")
+		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm")
 		(path "/a059d4e7-cf12-42be-9310-19950abff474")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -18284,7 +18284,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?323*")
+		(property ki_fp_filters "SOT-23")
 		(path "/4e4d6ad5-c0c4-48b2-ac48-81d8236296d2")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -19086,7 +19086,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19158,7 +19158,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOP*1.65x3.05mm*P0.95mm*")
+		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm")
 		(path "/9d0aef92-211f-41e1-ac99-ba8bde14077e")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -23296,7 +23296,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI5C3253.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/PI5C3253.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23368,7 +23368,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm* SSOP*5.3x6.2mm*P0.65mm*")
+		(property ki_fp_filters "SSOP-16_4.4x5.2mm_P0.65mm")
 		(path "/2d0c2951-63ff-4560-b766-36e57ba946b0")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -26995,7 +26995,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27073,7 +27073,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "TSOP*1.65x3.05mm*P0.95mm*")
+		(property ki_fp_filters "TSOP-6_1.65x3.05mm_P0.95mm")
 		(path "/109e0b43-3dac-4be2-a119-08b278e2e7f5/31d41d9d-4db7-4415-bdf1-3091beb81007")
 		(sheetname "/Audio/")
 		(sheetfile "audio.kicad_sch")
@@ -28995,7 +28995,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/BSS138W.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29079,7 +29079,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?23*")
+		(property ki_fp_filters "SOT-323_SC-70")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/70818a78-c236-4062-ad93-32016d05acc2")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -33741,7 +33741,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/nts4173p-d.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33813,7 +33813,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?23*")
+		(property ki_fp_filters "SOT-323_SC-70")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/a09a43e1-08da-4f53-bd30-8877493490a3")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -37174,8 +37174,8 @@
 		(layer "F.Cu")
 		(uuid "c442e6b9-1af0-45bd-a1a9-a28f2c1b2170")
 		(at 176.977901 84.784599)
-		(descr "https://foxonline.com/wp-content/uploads/pdfs/T5HN_T5HV.pdf")
-		(tags "Fox TXCO temperature compensated oscillator")
+		(descr "ECS-327TXO 32.768 kHz TCXO, 3.28 x 2.50 mm, https://ecsxtal.com/store/pdf/ECS-327TXO.pdf")
+		(tags "ECS TCXO oscillator 32.768kHz")
 		(property "Reference" "X901"
 			(at -2.397901 -0.374599 90)
 			(layer "F.SilkS")
@@ -37187,7 +37187,7 @@
 				)
 			)
 		)
-		(property "Value" "ECS-327TXO-30-TR"
+		(property "Value" "ECS-327TXO-33-TR"
 			(at 0 4 0)
 			(layer "F.Fab")
 			(uuid "93fb941e-fd94-4efc-8b80-075d3bfd7bff")
@@ -37198,7 +37198,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-327TXO.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37210,7 +37210,7 @@
 				)
 			)
 		)
-		(property "Description" "OSC TCXO 32.768KHZ 3.0V SMD"
+		(property "Description" "OSC TCXO 32.768KHZ 3.3V SMD"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37222,7 +37222,7 @@
 				)
 			)
 		)
-		(property "Digi-Key Part No." "50-ECS-327TXO-30-CT-ND"
+		(property "Digi-Key Part No." "XC3158CT-ND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37246,7 +37246,7 @@
 				)
 			)
 		)
-		(property "Manufacturer PN" "ECS-327TXO-30-TR"
+		(property "Manufacturer PN" "ECS-327TXO-33-TR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37258,7 +37258,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "Oscillator*SMD*Fox*FT5H*5.0x3.2mm*")
+		(property ki_fp_filters "Oscillator_SMD_ECS_327TXO")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/c4309d15-fc9e-40a5-b2e2-370d1ea18df1")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -37410,7 +37410,7 @@
 			(size 1.05 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net 25 "+3V3")
-			(pinfunction "VC")
+			(pinfunction "OE")
 			(pintype "input")
 			(uuid "9c51a267-4712-4a90-9297-2c41924bdce6")
 		)
@@ -38767,7 +38767,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?323*")
+		(property ki_fp_filters "SOT-23")
 		(path "/fbea46f1-dd31-48fd-8c1a-e071c433344e")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -39960,7 +39960,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/1N4148WT.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40044,7 +40044,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D*SOD?523*")
+		(property ki_fp_filters "D_SOD-523")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/137ee554-06e3-4c22-9196-ad448971ea72")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")
@@ -42677,7 +42677,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D*SMA*")
+		(property ki_fp_filters "DO-219AD")
 		(path "/109e0b43-3dac-4be2-a119-08b278e2e7f5/6044eb93-ce75-4800-a2c5-fc714976775e")
 		(sheetname "/Audio/")
 		(sheetfile "audio.kicad_sch")
@@ -43998,7 +43998,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?323*")
+		(property ki_fp_filters "SOT-23")
 		(path "/b1ac755e-ed7f-4f77-83da-017ca5ed68d3")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -46045,7 +46045,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/1N4148WT.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46129,7 +46129,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "D*SOD?523*")
+		(property ki_fp_filters "D_SOD-523")
 		(path "/b7e6c0d8-791a-469a-85d5-f8e886443224/4bf6affe-aadf-40e2-9239-0b6e863fccc3")
 		(sheetname "/Processor/")
 		(sheetfile "processor.kicad_sch")

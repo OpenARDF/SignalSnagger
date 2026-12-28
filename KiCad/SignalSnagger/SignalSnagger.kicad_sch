@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.4")
+		(rev "0.4.5")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:TS912IDT"
@@ -674,7 +674,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Analog_Switch:DG9422DV"
+		(symbol "SignalSnagger:DG9422E"
 			(pin_names
 				(offset 0)
 			)
@@ -690,7 +690,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "DG9422DV"
+			(property "Value" "DG9422E"
 				(at -3.683 3.556 0)
 				(effects
 					(font
@@ -708,7 +708,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+			(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -717,7 +717,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Single SPST Precision Low-Voltage, Low-Glitch CMOS Analog Switch, normally OFF, 2Ohm Ron, TSOP-6"
+			(property "Description" "Vishay DG9422E normally open SPST analog switch, TSOP-6"
 				(at 0 0 0)
 				(effects
 					(font
@@ -726,7 +726,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "CMOS Analog Switch"
+			(property "Manufacturer" "Vishay Siliconix"
 				(at 0 0 0)
 				(effects
 					(font
@@ -735,7 +735,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TSOP*1.65x3.05mm*P0.95mm*"
+			(property "Manufacturer PN" "DG9422EDV-T1-GE3"
 				(at 0 0 0)
 				(effects
 					(font
@@ -744,7 +744,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "DG9422DV_1_0"
+			(property "ki_keywords" "SPST CMOS switch"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DG9422E_1_0"
 				(pin power_in line
 					(at -2.54 -5.08 90)
 					(length 2.54)
@@ -800,7 +818,7 @@
 					)
 				)
 			)
-			(symbol "DG9422DV_1_1"
+			(symbol "DG9422E_1_1"
 				(polyline
 					(pts
 						(xy -5.08 0) (xy -2.794 0)
@@ -1011,7 +1029,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Analog_Switch:SN74CBT3253"
+		(symbol "SignalSnagger:BusSwitch_3253"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1023,7 +1041,7 @@
 					)
 				)
 			)
-			(property "Value" "SN74CBT3253"
+			(property "Value" "BusSwitch_3253"
 				(at -11.43 -13.97 0)
 				(effects
 					(font
@@ -1031,7 +1049,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_SO:SSOP-16_4.4x5.2mm_P0.65mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1040,7 +1058,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/gpn/sn74cbt3253"
+			(property "Datasheet" "https://www.diodes.com/datasheet/download/PI5C3253.pdf"
 				(at 0 -19.05 0)
 				(effects
 					(font
@@ -1049,7 +1067,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Dual 1 to 4 Analog Multiplexer"
+			(property "Description" "Dual 4-to-1 bus switch, SignalSnagger pin layout, verify ordered package before use"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1058,7 +1076,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "TTL Analog Multiplexer"
+			(property "ki_keywords" "3253 bus multiplexer"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1067,7 +1085,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm* SSOP*5.3x6.2mm*P0.65mm*"
+			(property "ki_fp_filters" "SSOP-16_4.4x5.2mm_P0.65mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1076,7 +1094,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "SN74CBT3253_0_1"
+			(symbol "BusSwitch_3253_0_1"
 				(rectangle
 					(start -7.62 12.7)
 					(end 7.62 -12.7)
@@ -1100,7 +1118,7 @@
 					)
 				)
 			)
-			(symbol "SN74CBT3253_1_1"
+			(symbol "BusSwitch_3253_1_1"
 				(pin input line
 					(at -10.16 11.43 0)
 					(length 2.54)
@@ -5786,7 +5804,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_BJT:2SC4213"
+		(symbol "SignalSnagger:SMMBT2222ALT1G"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -5803,7 +5821,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "2SC4213"
+			(property "Value" "SMMBT2222ALT1G"
 				(at 5.08 0 0)
 				(effects
 					(font
@@ -5812,7 +5830,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 				(at 5.08 -1.905 0)
 				(effects
 					(font
@@ -5823,7 +5841,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://toshiba.semicon-storage.com/info/docget.jsp?did=19305&prodName=2SC4213"
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt2222lt1-d.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5833,7 +5851,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "0.3A Ic, 20V Vce, NPN Transistor, For Muting and Switching, SOT-323"
+			(property "Description" "onsemi SMMBT2222A NPN transistor, SOT-23, B E C"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5842,7 +5860,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "NPN Transistor"
+			(property "Manufacturer" "onsemi"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5851,7 +5869,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?323*"
+			(property "Manufacturer PN" "SMMBT2222ALT1G"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5860,7 +5878,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "2SC4213_0_1"
+			(property "ki_keywords" "NPN transistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SMMBT2222ALT1G_0_1"
 				(polyline
 					(pts
 						(xy 0.635 1.905) (xy 0.635 -1.905) (xy 0.635 -1.905)
@@ -5921,7 +5957,7 @@
 					)
 				)
 			)
-			(symbol "2SC4213_1_1"
+			(symbol "SMMBT2222ALT1G_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 5.715)
@@ -12648,7 +12684,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Analog_Switch:SN74CBT3253")
+		(lib_id "SignalSnagger:BusSwitch_3253")
 		(at 199.39 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12685,7 +12721,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI5C3253.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/PI5C3253.pdf"
 			(at 199.39 54.61 0)
 			(effects
 				(font
@@ -14408,7 +14444,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:2SC4213")
+		(lib_id "SignalSnagger:SMMBT2222ALT1G")
 		(at 40.64 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18404,7 +18440,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Analog_Switch:DG9422DV")
+		(lib_id "SignalSnagger:DG9422E")
 		(at 52.07 125.73 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18440,7 +18476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 52.07 125.73 0)
 			(effects
 				(font
@@ -18826,7 +18862,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Analog_Switch:DG9422DV")
+		(lib_id "SignalSnagger:DG9422E")
 		(at 69.85 132.08 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18862,7 +18898,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/70679/dg9421.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/75411/dg9421e.pdf"
 			(at 69.85 132.08 0)
 			(effects
 				(font
@@ -19868,7 +19904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:2SC4213")
+		(lib_id "SignalSnagger:SMMBT2222ALT1G")
 		(at 137.16 158.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -23800,7 +23836,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:2SC4213")
+		(lib_id "SignalSnagger:SMMBT2222ALT1G")
 		(at 137.16 173.99 0)
 		(unit 1)
 		(exclude_from_sim no)

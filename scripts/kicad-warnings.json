@@ -1,33 +1,4 @@
 {
-  "lib_symbol_mismatch": {
-    "issue": 66,
-    "items": [
-      "1104181a-de46-4820-92d8-357c354569d3",
-      "137ee554-06e3-4c22-9196-ad448971ea72",
-      "2d0c2951-63ff-4560-b766-36e57ba946b0",
-      "2dfe9520-6ff4-40ef-b93f-c324bff9c097",
-      "30c80187-3840-4a8a-9b47-d90bd2736ce3",
-      "31d41d9d-4db7-4415-bdf1-3091beb81007",
-      "3433a5ee-7118-4568-bf67-046adea068c5",
-      "36ee6cee-2684-44cd-9dba-5a4e809c4304",
-      "4bf6affe-aadf-40e2-9239-0b6e863fccc3",
-      "4cbe2a39-bca4-4293-85ad-15c3b3f27304",
-      "4e4d6ad5-c0c4-48b2-ac48-81d8236296d2",
-      "6044eb93-ce75-4800-a2c5-fc714976775e",
-      "70818a78-c236-4062-ad93-32016d05acc2",
-      "7749d2c8-4835-4bd5-a9d4-6881f7b9ed11",
-      "9d0aef92-211f-41e1-ac99-ba8bde14077e",
-      "a059d4e7-cf12-42be-9310-19950abff474",
-      "a09a43e1-08da-4f53-bd30-8877493490a3",
-      "a9008557-af4c-426c-878b-28c7cae64f5c",
-      "b1ac755e-ed7f-4f77-83da-017ca5ed68d3",
-      "c4309d15-fc9e-40a5-b2e2-370d1ea18df1",
-      "c53319c7-e340-4d3a-9443-6d6e3788520a",
-      "d3a97c37-4455-4ee0-8551-7052a3ff31ed",
-      "fbea46f1-dd31-48fd-8c1a-e071c433344e",
-      "fd0f2aa9-5fff-479f-bd7e-313f736a9e67"
-    ]
-  },
   "lib_footprint_mismatch": {
     "issue": 67,
     "items": [
