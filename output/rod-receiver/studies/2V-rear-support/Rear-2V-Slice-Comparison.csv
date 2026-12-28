@@ -1,0 +1,65 @@
+Run,Assessment,Orientation,Support style,Spacing mm,Brim mm,Support incl interface g,Support saved %,Chassis g,Total g,Total saved %,Time (h m s),Height mm,Chassis layers,Interface only g,Sheath,Threshold deg,Perimeter generator,Grip enforcer size XYZ mm,Enforcer X centers mm,Wall direction errors
+1,Current 2V project,Flat on battery rim,grid,2.5,5,48.408,0.0,67.032,115.88,0.0,15h 47m 19s,46.4,463,8.451,yes,20,arachne,,,0
+2,First flat trial,Flat on battery rim,snug,5,5,34.993,27.7,67.032,102.47,11.6,15h 00m 46s,46.4,463,7.563,yes,20,arachne,,,0
+3,Tilt comparison,Raise jack end 25 degrees,grid,2.5,5,12.741,73.7,72.146,85.21,26.5,15h 46m 51s,105.4,1053,0.677,yes,20,arachne,,,0
+4,First tilted trial,Raise jack end 25 degrees,snug,3.5,10,19.034,60.7,72.146,91.74,20.8,16h 04m 01s,105.4,1053,0.581,yes,20,arachne,8 x 38 x 2,X -95 / -48 / -1,0
+5,Comparison only,Raise antenna end 25 degrees,grid,2.5,5,25.228,47.9,72.011,97.48,15.9,16h 46m 52s,98.1,980,0.841,yes,20,arachne,,,0
+6,Comparison only,Raise jack end 45 degrees,grid,2.5,5,20.837,57.0,77.769,98.78,14.8,18h 29m 24s,157.9,1578,0.638,yes,20,arachne,,,0
+7,Comparison only,Roll 90 degrees,grid,2.5,5,62.145,-28.4,73.478,135.85,-17.2,18h 59m 14s,107.0,1069,6.758,yes,20,arachne,,,0
+8,Comparison only,Roll -90 degrees,grid,2.5,5,63.786,-31.8,73.5,137.51,-18.7,19h 00m 37s,107.0,1069,6.957,yes,20,arachne,,,0
+9,Comparison only,Cover seam down,grid,2.5,5,58.813,-21.5,67.493,126.71,-9.3,16h 51m 53s,46.4,463,11.531,yes,20,arachne,,,0
+10,Comparison only,Flat on battery rim,snug,2.5,5,47.396,2.1,67.032,114.87,0.9,15h 43m 25s,46.4,463,7.563,yes,20,arachne,,,0
+11,Comparison only,Flat on battery rim,snug,4,5,38.644,20.2,67.032,106.12,8.4,15h 12m 36s,46.4,463,7.563,yes,20,arachne,,,0
+12,Comparison only,Flat on battery rim,grid,5,5,37.114,23.3,67.032,104.59,9.7,15h 15m 48s,46.4,463,8.961,yes,20,arachne,,,0
+13,Reject - unsupported grip,Raise jack end 25 degrees,snug,2.5,5,1.395,97.1,72.146,73.86,36.3,14h 30m 41s,105.4,1053,0.028,yes,20,arachne,,,0
+14,Comparison only,Flat on battery rim,grid,4,5,39.203,19.0,67.032,106.68,7.9,15h 15m 46s,46.4,463,9.648,no,20,arachne,,,0
+15,Comparison only,Flat on battery rim,grid,4,5,41.655,14.0,67.032,109.13,5.8,15h 24m 59s,46.4,463,9.648,yes,20,arachne,,,0
+16,Comparison only,Flat on battery rim,grid,6,5,35.36,27.0,67.032,102.84,11.3,15h 06m 11s,46.4,463,9.876,yes,20,arachne,,,0
+17,Comparison only,Flat on battery rim,organic,2.5,5,35.927,25.8,67.032,103.40,10.8,24h 39m 41s,46.4,463,3.559,yes,20,arachne,,,0
+18,Comparison only,Flat on battery rim,snug,4,5,36.021,25.6,67.032,103.49,10.7,14h 58m 58s,46.4,463,7.563,no,20,arachne,,,0
+19,Comparison only,Flat on battery rim,snug,5,5,32.481,32.9,67.032,99.95,13.7,14h 46m 25s,46.4,463,7.563,no,20,arachne,,,0
+20,Comparison only,Raise jack end 22 degrees,grid,2.5,5,14.039,71.0,70.861,85.22,26.5,16h 12m 15s,97.3,972,0.688,yes,20,arachne,,,0
+21,Reject - unsupported grip,Raise jack end 25 degrees,snug,2.5,10,1.379,97.2,72.146,74.09,36.1,14h 32m 46s,105.4,1053,0.028,yes,20,arachne,,,0
+22,Comparison only,Raise jack end 25 degrees,snug,4,10,15.618,67.7,72.146,88.32,23.8,15h 45m 21s,105.4,1053,0.505,yes,20,arachne,10 x 38 x 2,X -90 / -23,0
+23,Comparison only,Raise jack end 25 degrees,snug,4,10,13.564,72.0,72.146,86.27,25.6,15h 40m 46s,105.4,1053,0.33,yes,20,arachne,5 x 32 x 2,X -95 / -48 / -1,0
+24,Comparison only,Raise jack end 32 degrees,grid,2.5,5,15.682,67.6,75.15,91.15,21.3,17h 22m 17s,123.1,1230,0.521,yes,20,arachne,,,0
+25,Comparison only,Raise jack end 32 degrees,snug,2.5,5,2.691,94.4,75.15,78.16,32.6,16h 17m 11s,123.1,1230,0.046,yes,20,arachne,,,0
+26,Comparison only,Raise jack end 32 degrees,snug,2.5,10,2.669,94.5,75.15,78.38,32.4,16h 19m 13s,123.1,1230,0.046,yes,20,arachne,,,0
+27,Comparison only,Raise jack end 33.93936 degrees,snug,2.5,8,2.416,95.0,75.663,78.65,32.1,16h 58m 10s,127.7,1276,0.039,yes,20,classic,,,0
+28,Comparison only,Raise jack end 33.94 degrees,grid,2.5,8,15.551,67.9,75.621,91.74,20.8,18h 00m 38s,127.7,1276,0.48,yes,20,classic,,,0
+29,Comparison only,Raise jack end 33.94 degrees,snug,2.5,8,3.273,93.2,75.621,79.46,31.4,17h 05m 21s,127.7,1276,0.062,yes,30,classic,,,0
+30,Comparison only,Raise jack end 45 degrees,snug,2.5,5,6.531,86.5,77.769,84.47,27.1,17h 12m 56s,157.9,1578,0.063,yes,20,arachne,,,0
+31,Comparison only,Raise jack end 60 degrees,grid,2.5,5,27.654,42.9,74.433,102.25,11.8,17h 11m 36s,189.3,1892,0.706,yes,20,arachne,,,0
+32,Comparison only,Raise jack end 135 degrees,grid,2.5,5,48.458,-0.1,77.677,126.29,-9.0,20h 35m 24s,155.7,1556,1.494,yes,20,arachne,,,0
+33,Comparison only,Raise antenna end 8.6 degrees,grid,2.5,5,46.167,4.6,66.494,112.99,2.5,18h 38m 24s,49.3,492,9.432,yes,20,arachne,,,0
+34,Comparison only,Raise antenna end 9.62071 degrees,grid,2.5,5,48.735,-0.7,67.1,116.29,-0.4,18h 54m 28s,49.6,495,9.772,yes,20,arachne,,,0
+35,Comparison only,Raise antenna end 9.62071 degrees,grid,4,5,44.493,8.1,67.1,112.05,3.3,18h 33m 52s,49.6,495,13.509,yes,20,arachne,,,0
+36,Comparison only,Raise antenna end 25 degrees,snug,2.5,5,4.046,91.6,72.011,76.30,34.2,14h 51m 51s,98.1,980,0.22,yes,20,arachne,,,0
+37,Comparison only,Raise antenna end 35 degrees,grid,2.5,5,35.733,26.2,76.084,112.06,3.3,19h 53m 50s,128.8,1287,0.7,yes,20,arachne,,,0
+38,Comparison only,Raise antenna end 35 degrees,snug,2.5,5,6.114,87.4,76.084,82.44,28.9,17h 09m 51s,128.8,1287,0.161,yes,20,arachne,,,0
+39,Comparison only,Raise antenna end 45 degrees,grid,2.5,5,41.688,13.9,77.694,119.62,-3.2,20h 32m 57s,155.7,1556,0.658,yes,20,arachne,,,0
+40,Comparison only,Raise antenna end 45 degrees,snug,2.5,5,8.153,83.2,77.694,86.08,25.7,17h 12m 03s,155.7,1556,0.277,yes,20,arachne,,,0
+41,Comparison only,Raise antenna end 60 degrees,grid,2.5,5,52.774,-9.0,74.458,127.46,-10.0,19h 38m 23s,187.3,1872,0.889,yes,20,arachne,,,0
+42,Comparison only,Raise antenna end 70 degrees,grid,2.5,5,142.761,-194.9,72.771,215.76,-86.2,26h 54m 26s,201.5,2014,7.297,yes,20,arachne,,,0
+43,Comparison only,Raise antenna end 135 degrees,grid,2.5,5,65.963,-36.3,77.765,143.96,-24.2,22h 22m 04s,157.9,1578,1.057,yes,20,arachne,,,0
+44,Comparison only,Roll -53.98786 degrees,grid,2.5,5,18.894,61.0,77.169,96.37,16.8,17h 50m 01s,98.7,986,1.456,yes,20,arachne,,,0
+45,Comparison only,Roll -45 degrees,grid,2.5,5,17.977,62.9,76.988,95.21,17.8,17h 47m 32s,95.2,951,0.895,yes,20,arachne,,,0
+46,Comparison only,Roll -30 degrees,grid,2.5,5,18.711,61.3,73.485,92.44,20.2,17h 01m 58s,84.3,842,1.201,yes,20,arachne,,,0
+47,Excluded - slicer error,Raise jack end 30 degrees,grid,2.5,5,15.181,68.6,73.747,89.24,23.0,16h 54m 52s,118.2,1181,0.614,yes,20,arachne,,,8
+48,Excluded - slicer error,Raise jack end 33.85 degrees,snug,2.5,8,2.408,95.0,76.039,79.01,31.8,16h 47m 58s,127.5,1274,0.041,yes,20,arachne,,,7
+49,Excluded - slicer error,Raise jack end 33.9 degrees,snug,2.5,8,2.403,95.0,76.046,79.02,31.8,16h 51m 23s,127.6,1275,0.04,yes,20,arachne,,,6
+50,Excluded - slicer error,Raise jack end 33.93 degrees,snug,2.5,8,2.391,95.1,76.068,79.03,31.8,16h 47m 50s,127.7,1276,0.04,yes,20,arachne,,,6
+51,Excluded - slicer error,Raise jack end 33.93936 degrees,grid,2.5,5,15.581,67.8,76.071,92.03,20.6,17h 49m 21s,127.7,1276,0.48,yes,20,arachne,,,6
+52,Excluded - slicer error,Raise jack end 33.93936 degrees,grid,2.5,10,17.067,64.7,76.071,93.87,19.0,18h 01m 51s,127.7,1276,0.622,yes,30,arachne,,,6
+53,Excluded - slicer error,Raise jack end 33.93936 degrees,grid,2.5,10,15.538,67.9,76.071,92.34,20.3,17h 52m 07s,127.7,1276,0.48,yes,20,arachne,,,6
+54,Excluded - slicer error,Raise jack end 33.93936 degrees,snug,2.5,10,2.406,95.0,76.071,79.20,31.7,16h 49m 50s,127.7,1276,0.039,yes,20,arachne,,,6
+55,Excluded - slicer error,Raise jack end 33.95 degrees,snug,2.5,8,4.971,89.7,76.065,81.60,29.6,17h 00m 58s,127.7,1276,0.045,yes,20,arachne,,,6
+56,Excluded - slicer error,Raise jack end 33.96 degrees,snug,2.5,8,2.401,95.0,76.047,79.02,31.8,16h 51m 14s,127.8,1277,0.038,yes,20,arachne,,,6
+57,Excluded - slicer error,Raise jack end 34 degrees,snug,2.5,8,2.645,94.5,76.074,79.29,31.6,16h 56m 16s,127.9,1278,0.045,yes,20,arachne,,,7
+58,Excluded - slicer error,Raise jack end 35 degrees,grid,2.5,5,17.488,63.9,76.31,93.98,18.9,18h 11m 30s,130.8,1307,0.644,yes,20,arachne,,,12
+59,Excluded - slicer error,Roll 30 degrees,grid,2.5,5,18.356,62.1,73.818,92.42,20.2,16h 53m 35s,84.3,842,1.274,yes,20,arachne,,,10
+60,Excluded - slicer error,Roll 45 degrees,grid,2.5,5,17.197,64.5,76.963,94.40,18.5,17h 21m 05s,95.2,951,0.97,yes,20,arachne,,,40
+61,Excluded - slicer error,Roll 53.82645 degrees,grid,2.5,5,19.266,60.2,77.131,96.70,16.6,17h 50m 29s,98.6,985,1.42,yes,20,arachne,,,30
+62,Excluded - slicer error,Roll 135 degrees,grid,2.5,5,36.557,24.5,76.992,113.69,1.9,19h 14m 27s,95.2,951,1.27,yes,20,arachne,,,44
+63,Excluded - too tall,Raise jack end 90 degrees,grid,2.5,5,,,,,,,212.1656,,,yes,20,arachne,,,
+64,Excluded - too tall,Raise antenna end 90 degrees,grid,2.5,5,,,,,,,212.1656,,,yes,20,arachne,,,
