@@ -44,13 +44,13 @@ measurements.
 Stage 2 is complete only when simulation-to-hardware differences are recorded
 for named test conditions; a converged simulator run alone is not validation.
 
-## Rev 0.4.1 RF-to-headphone case
+## Rev 0.4.2 RF-to-headphone case
 
 The recovered design uses the KiCad source files from commit
 `16ff2ecedc4102a43dab44f5bf945d58782689b9`, tagged
 `archive/development2-pre-cleanup-2026-10-19`. The local SPICE fields
-annotate the recovered symbols for simulation. The [0.4.1 board and schematic](../KiCad/SignalSnagger/README.md) include the
-ADC bias network. The Gerber files and HTML parts list predate that change.
+annotate the recovered symbols for simulation. The [0.4.2 board and schematic](../KiCad/SignalSnagger/README.md) retain the
+0.4.1 ADC bias network and all of its connections. The Gerber files and HTML parts list predate that change.
 Regenerate them from the reviewed design before fabrication.
 
 Use KiCad **9.0.4**. On macOS the harness defaults to the KiCad 9 app in

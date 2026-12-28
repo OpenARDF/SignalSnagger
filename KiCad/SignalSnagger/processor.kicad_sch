@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.1")
+		(rev "0.4.2")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x01_Generic"
@@ -6300,8 +6300,8 @@
 		)
 	)
 	(bus_alias "PROC_BUS"
-		(members "PA7" "PA6" "PA5" "PA4" "PA3" "PA2" "PA1" "PA0" "PB5" "PB4" "SCL1"
-			"SDA1" "PB1" "PB0" "PC7" "PC6" "PC5" "PC4" "SCL0" "SDA0" "RXD1" "TXD1"
+		(members "PA7" "PA6" "PA5" "PA4" "PA3" "PA2" "PA1" "PA0" "PB5" "PB4" "PB3"
+			"PB2" "PB1" "PB0" "PC7" "PC6" "PC5" "PC4" "PC3" "PC2" "RXD1" "TXD1"
 			"ADC7" "DAC0" "ADC5" "ADC4" "ADC3" "ADC2" "ADC1" "ADC0" "PE3" "PE2" "RXD4"
 			"TXD4" "PF6" "PF5" "PF4" "PF3" "PF2"
 		)
@@ -10750,7 +10750,7 @@
 		)
 		(uuid "06b0ddf6-eb3e-4525-af89-79562fe2fa51")
 	)
-	(label "SCL1"
+	(label "PB3"
 		(at 99.06 68.58 0)
 		(effects
 			(font
@@ -10760,7 +10760,7 @@
 		)
 		(uuid "0b7603fb-2f37-43f1-abb7-56261600c4db")
 	)
-	(label "SCL1"
+	(label "PB3"
 		(at 91.44 68.58 0)
 		(effects
 			(font
@@ -10920,7 +10920,7 @@
 		)
 		(uuid "4030fdc9-642f-45a9-aa40-0a5232f383be")
 	)
-	(label "SDA1"
+	(label "PB2"
 		(at 91.44 71.12 0)
 		(effects
 			(font
@@ -10950,7 +10950,7 @@
 		)
 		(uuid "4da82247-13ce-4f73-9dcb-768dd0c32f84")
 	)
-	(label "SDA1"
+	(label "PB2"
 		(at 99.06 71.12 0)
 		(effects
 			(font
@@ -10980,7 +10980,7 @@
 		)
 		(uuid "50490a01-a43a-43bb-9237-0afee18f3b07")
 	)
-	(label "SDA0"
+	(label "PC2"
 		(at 91.44 93.98 0)
 		(effects
 			(font
@@ -10990,7 +10990,7 @@
 		)
 		(uuid "57c51dd1-620f-4d0a-bc5a-e0fe3e1684b1")
 	)
-	(label "SCL0"
+	(label "PC3"
 		(at 99.06 91.44 0)
 		(effects
 			(font
@@ -11180,7 +11180,7 @@
 		)
 		(uuid "8564c20c-830b-42aa-a2b7-4a5edf77092d")
 	)
-	(label "SDA0"
+	(label "PC2"
 		(at 99.06 93.98 0)
 		(effects
 			(font
@@ -11190,7 +11190,7 @@
 		)
 		(uuid "858046b5-aeb1-41c3-9f7e-d69a50ef2b1d")
 	)
-	(label "SCL0"
+	(label "PC3"
 		(at 91.44 91.44 0)
 		(effects
 			(font

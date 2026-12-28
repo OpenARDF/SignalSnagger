@@ -44,6 +44,6 @@ RV101 SS_POT_10K
 D301 SS_MSS1P4_M3
 MODELS
 
-echo "Rev 0.4.1 SPICE model assignments verified for 21 references."
+echo "Rev 0.4.2 SPICE model assignments verified for 21 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
 echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."

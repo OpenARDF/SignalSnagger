@@ -1,13 +1,4 @@
 {
-  "same_local_global_label": {
-    "issue": 64,
-    "items": [
-      "097cd767-1777-4918-b2f2-aed6139b2d13+5916fdb3-2dbe-46bf-b0db-051bc588d7f0",
-      "0b7603fb-2f37-43f1-abb7-56261600c4db+cf457ea0-f5d4-47b6-a31c-c9cfa43bdd02",
-      "109f9de4-bc28-4cf1-a7a3-08ccafa45f69+57c51dd1-620f-4d0a-bc5a-e0fe3e1684b1",
-      "4a8169d1-efda-47c6-ac3b-0360d116e4cc+9177d2cb-9819-4b03-8864-2770d085b08f"
-    ]
-  },
   "lib_symbol_issues": {
     "issue": 65,
     "items": [
