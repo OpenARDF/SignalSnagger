@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.6")
+		(rev "0.4.7")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Audio:LM386"
@@ -262,7 +262,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+			(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 				(at 0 -6.35 0)
 				(effects
 					(font
@@ -316,7 +316,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm"
+			(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -578,7 +578,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm"
+			(property "ki_fp_filters" "TSOP-6_1.65x3.05mm_P0.95mm_Line TSOP-6_1.65x3.05mm_P0.95mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5548,7 +5548,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 			(at 83.82 146.05 0)
 			(effects
 				(font
@@ -6305,7 +6305,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.55mm"
 			(at 83.82 68.58 0)
 			(effects
 				(font
@@ -8713,7 +8713,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.75mm"
 			(at 214.63 48.26 0)
 			(effects
 				(font
@@ -11121,7 +11121,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "SignalSnagger_Legacy:C_1210_3225Metric_OffsetSilk"
 			(at 204.47 31.75 0)
 			(effects
 				(font
@@ -11788,7 +11788,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "SignalSnagger_Legacy:SO-8_3.9x4.9mm_P1.27mm_Pad1.75mm"
 			(at 214.63 119.38 0)
 			(effects
 				(font
