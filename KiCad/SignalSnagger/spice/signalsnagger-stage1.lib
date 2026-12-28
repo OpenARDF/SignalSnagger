@@ -145,15 +145,20 @@ COUT OUT VM 1P
 .SUBCKT SS_LM386_1 1 2 3 4 5 6 7 8
 RINP 3 4 50K
 RINM 2 4 50K
-EGAIN NERR 4 VALUE={20*(V(3,4)-V(2,4))}
+* AC divider approximates gain control, not the DC bias on pins 1 and 8.
+* The 150 ohm drop gives 20 V/V open and 200 V/V with the 1.35k bypassed.
+EDIFF NDIFF 4 3 2 1
+RDEGEN NDIFF 1 150
+RGAIN 1 8 1.35K
+RRETURN 8 4 0.001
+EGAIN NERR 4 NDIFF 1 200
+* Nominal 300 kHz bandwidth with the gain pins open (TI LM386).
 RPOLE NERR NDOM 10K
-CPOLE NDOM 4 2.65N
+CPOLE NDOM 4 53.05P
 BCLAMP NDRV 4 V={V(6,4)/2+(V(6,4)-0.4)/2*TANH(V(NDOM,4)/((V(6,4)-0.4)/2))}
 ROUT NDRV 5 5
 CBYP 7 4 15P
 RBYPP 7 4 100K
-RGAIN1 1 4 100K
-RGAIN8 8 4 100K
 .ENDS SS_LM386_1
 
 * Si5351 receiver-LO surrogate.  Outputs CLK0 and CLK1 are equal-frequency,
@@ -178,10 +183,13 @@ RSDA 5 8 1G
 + p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38
 + p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 PARAMS: FS=44.1K VFS=5
 VSH CLK p15 PULSE(0 5 0 1N 1N 100N {1/FS})
-SADC p22 HOLD CLK p15 SS_ADC_SAMPLE
-CHOLD HOLD p15 20P IC=2.5
-RLEAK HOLD p15 1G
-BQUANT QDAC p15 V={FLOOR(V(HOLD,p15)*1023/VFS+0.5)*VFS/1023}
+* Sample the bounded integer code. Re-round the stored code so analog
+* leakage cannot cross an ADC threshold between conversion apertures.
+BADC CODE p15 V={MIN(1023,MAX(0,FLOOR(V(p22,p15)*1023/VFS+0.5)))}
+SADC CODE HOLD CLK p15 SS_ADC_SAMPLE
+CHOLD HOLD p15 20P IC=512
+RLEAK HOLD p15 1T
+BQUANT QDAC p15 V={FLOOR(V(HOLD,p15)+0.5)*VFS/1023}
 ROUT QDAC p26 50
 .MODEL SS_ADC_SAMPLE SW (RON=10 ROFF=1T VT=2.5 VH=0.1)
 .ENDS SS_AVR128DA48_PASS_44K1

@@ -1,0 +1,19 @@
+Folder,STEP file,Quantity in this set,X mm,Y mm,Z mm,Parent for test,SHA-256
+1-Fit-checks,A1-Hook-rear.step,1,32.9,24.545,46.419,01,9f172701388659894042a3f0ac8773b4e3abdee2c08c3c057e12b686b06e8775
+1-Fit-checks,A2-Hook-cover.step,1,20.205,24.545,6.68,02,e1fae369fcb5b68ce5ff0fb17dea56e2cb7a4a97674e5a67baf473845ee6dcaf
+1-Fit-checks,B1-Latch-slot.step,1,46.0,18.0,8.5,01,631f6acb4a26c45887cc6a4c38449af818799cbbd659e9c27dbb885195015c24
+1-Fit-checks,B2-Lid-tongue.step,1,18.0,46.0,5.23,03,64d807e7e2d1d74d5806195569f32fdd7650fd5bb7761a5d1b442078c00cc636
+1-Fit-checks,C1-Boss-rear.step,1,16.04,15.4,9.0932,01,f87ccf3b40c25a4124d00d367f61191b77f20627799ecf0fb7a6a56f848f903b
+1-Fit-checks,C2-Boss-cover.step,1,16.04,15.4,12.5984,02,8b92cea6370a9a7ed06fad3b467465caa14f3b9dc8840b5a1b9fe32d565137ed
+1-Fit-checks,D1-Guide-rear.step,1,30.0,9.0,9.5932,01,fdb2c03d6bf5540f041b6c53b4ef0b7d9ffbe66e4e24b75f562bec31a8408ef3
+1-Fit-checks,D2-Guide-cover.step,1,30.0,9.0,12.5984,02,686699f6d1c3cd5d4236be660b03cdf6661da58fd2412d7c311b19a8a69937fa
+1-Fit-checks,D3-Sense-button.step,1,8.0,8.0,5.45,05,730eba3705cb16e32c442919ec976ca6aadaf9d78074949410913521201eadec
+2-Receiver,01-Rear-chassis.step,1,222.1656,107.0,46.419,,20c3f5e668d63088633550db4461852823a7445203fc5609823f3aab8fbe83e8
+2-Receiver,02-Front-cover.step,1,170.3566,107.0,17.4842,,e4ecfa2a7a3c4579e3b0d8193ecf7c624c8bc2bbbfd6f22d74d948ec220cbf80
+2-Receiver,03-Battery-lid.step,1,76.0,46.0,5.23,,5685e30970be73fa18e4891776f94180101bb3ca13d80887f3baf9e09611642e
+2-Receiver,04-Thumbwheel.step,1,50.8,50.8,12.6,,2c33593b6245e64c8aefcfd324f00ef09b5fbc8da8f9d6871e549e33e070a60a
+2-Receiver,05-Sense-button.step,2,8.0,8.0,5.45,,3494290cc29f400b52abf7f8862f377985e2c5be1828681b9d573f4b22c98754
+2-Receiver,06-Tape-clamp.step,1,37.0,16.0,5.0,,33e87d88769f3932ccebb245c6dac98766e8ba81436fd5c141f3c65c0aecaa12
+3-Optional-compass,07-Compass-platform.step,1,51.2,83.85,19.7558,,ffb93440931887f4b23e3e8b542d7be6322a7ec36b8191f230a786b4a728ef99
+3-Optional-compass,08-Compass-spring.step,1,52.2,53.6,10.15,,bc5ba62c5c01d72f09e40c93148eb84e2b68ada94b3cf7a1936c4a8f7fa815bf
+3-Optional-compass,09-Compass-backplate.step,1,49.6,30.7,27.8058,,ba62aa890b22bec21403ab2f78d1def8b2f184cf9dac7796b79c855a29d48c39

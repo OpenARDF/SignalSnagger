@@ -1,0 +1,43 @@
+SignalSnagger 80m   /   2V   /   Rev 0.4 PCB   /   Prototype
+
+Open SignalSnagger-2V-Populated.FCStd for the complete receiver. This file
+is self-contained. It opens assembled with the 18 mm curved blade, the
+25 mm encoder, wheel, battery, leads and 187 fitted PCB references. P201
+has six programming lands and remains bare.
+
+Revision 2V
+  The printed rear and front each have a left and a right Ø2.00 mm
+  corner drain at the jack end. With the wheel uppermost, the top pair
+  drains the display side and the bottom pair drains the back of the
+  board. These are four outlets in total. J301 stays unsealed. Keep the
+  separate 3.20 mm wheel outlet open. The door, wheel, clamp and buttons
+  carry over from 2U. Do not mix the new halves with the older pair.
+
+FreeCAD
+  Under 08 | Receiver views, choose View Mode in Data. PCB only shows
+  installed components. Wire routing shows the PCB and the three leads.
+  PCB with options includes hardware for inspection that can interfere
+  with the case or wiring. Select Complete receiver to restore the model.
+  Under 00, Explode controls spacing. Return to 0 before measuring gaps.
+  WeepDiameter controls all four drains. DrainWidth controls the existing
+  outlet under the wheel. The standalone parts, assembly and print files
+  are separate. If editing a part, update related files and slice again.
+
+Before printing
+  Start with the four-page slice specifications. Use both 2V shell 3MF
+  projects with the saved support blockers. Each 3MF contains one part.
+  Run the recessed button job twice. If importing an STL, restore both
+  blockers as shown on page 4. Remove all supports and check the bores and
+  slot before inserting electronics. Never drill into an assembled unit.
+
+Design record
+  The five-page design record and the Markdown record at
+  Docs/enclosure-study/rod-receiver-2V.md describe choices,
+  alternatives, findings and prototype tests. Tilt-check.csv compares
+  2U and 2V for both directions of side tilt. The CAD results
+  do not predict the flow rate or account for surface tension.
+  SignalSnagger-2V-Clearances.csv gives distances in mm for 209 PCB
+  references. Filter by Status before interpreting zero clearances.
+  Print/Slice-results.csv records the reloaded projects and per-job totals.
+  Validate actual drainage with an empty prototype. No physical print,
+  coating, electrical or water test was performed for this revision.
