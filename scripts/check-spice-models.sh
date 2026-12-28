@@ -38,40 +38,40 @@ if [[ -s "$kicad_stderr" ]]; then
 	echo "note: waived known KiCad/Homebrew Fontconfig warnings during non-rendering export" >&2
 fi
 
-expected_models=(
-	SS_SMMBT2222ALT1G
-	SS_DG9422E
-	SS_POT_10K
-	SS_POT_100K
-	SS_PWB_4_CLC
-	SS_PI5C3253
-	SS_REF4132B25
-	SS_MSS1P4_M3
-	SS_TS912_DUAL
-	SS_LM386_1
-	SS_SI5351_QSD
-	SS_AVR128DA48_PASS_44K1
-)
-
-for model in "${expected_models[@]}"; do
+# Match the exported instance and model together so a valid model elsewhere
+# in the circuit cannot mask an assignment regression.
+while read -r ref model; do
 	if ! grep -q -E "^[.]SUBCKT[[:space:]]+$model([[:space:]]|$)" "$model_library"; then
 		echo "error: missing .SUBCKT $model in model library" >&2
 		exit 1
 	fi
-	if ! grep -q -E "[[:space:]]$model([[:space:]]|$)" "$netlist"; then
-		echo "error: KiCad netlist does not instantiate $model" >&2
+	if ! grep -q -E "^X${ref}[[:space:]]+.*[[:space:]]$model([[:space:]]|$)" "$netlist"; then
+		echo "error: KiCad netlist does not assign $model to $ref" >&2
 		exit 1
 	fi
-done
+done <<'MODELS'
+Q101 SS_SMMBT2222ALT1G
+Q102 SS_SMMBT2222ALT1G
+Q103 SS_SMMBT2222ALT1G
+Q104 SS_SMMBT2222ALT1G
+Q105 SS_SMMBT2222ALT1G
+T101 SS_PWB_4_CLC
+U102 SS_PI5C3253
+U103 SS_REF4132B25
+U104 SS_DG9422E
+U105 SS_DG9422E
+U201 SS_AVR128DA48_PASS_44K1
+U202 SS_SI5351_QSD
+U302 SS_TS912_DUAL
+U304 SS_LM386_1
+U901 SS_TS912_DUAL
+U902 SS_LM386_1
+RV101 SS_POT_10K
+RV302 SS_POT_100K
+RV901 SS_POT_100K
+D301 SS_MSS1P4_M3
+MODELS
 
-target_refs=(Q101 Q102 Q103 Q104 Q105 T101 U102 U103 U104 U105 U201 U202 U302 U304 U901 U902 RV101 RV302 RV901 D301)
-for ref in "${target_refs[@]}"; do
-	if grep -q -E "^${ref}[[:space:]]+__${ref}([[:space:]]|$)" "$netlist"; then
-		echo "error: unresolved Stage 1 model for $ref" >&2
-		exit 1
-	fi
-done
-
-echo "SPICE model assignments verified for ${#target_refs[@]} receiver-path references."
+echo "SPICE model assignments verified for 20 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
-echo "Full-schematic export contains $placeholder_count non-path connector/mechanical placeholders; see the Stage 2 roadmap."
+echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."

@@ -145,15 +145,20 @@ COUT OUT VM 1P
 .SUBCKT SS_LM386_1 1 2 3 4 5 6 7 8
 RINP 3 4 50K
 RINM 2 4 50K
-EGAIN NERR 4 VALUE={20*(V(3,4)-V(2,4))}
+* AC divider approximates gain control, not the DC bias on pins 1 and 8.
+* The 150 ohm drop gives 20 V/V open and 200 V/V with the 1.35k bypassed.
+EDIFF NDIFF 4 3 2 1
+RDEGEN NDIFF 1 150
+RGAIN 1 8 1.35K
+RRETURN 8 4 0.001
+EGAIN NERR 4 NDIFF 1 200
+* Nominal 300 kHz bandwidth with the gain pins open (TI LM386).
 RPOLE NERR NDOM 10K
-CPOLE NDOM 4 2.65N
+CPOLE NDOM 4 53.05P
 BCLAMP NDRV 4 V={V(6,4)/2+(V(6,4)-0.4)/2*TANH(V(NDOM,4)/((V(6,4)-0.4)/2))}
 ROUT NDRV 5 5
 CBYP 7 4 15P
 RBYPP 7 4 100K
-RGAIN1 1 4 100K
-RGAIN8 8 4 100K
 .ENDS SS_LM386_1
 
 * Si5351 receiver-LO surrogate.  Outputs CLK0 and CLK1 are equal-frequency,
