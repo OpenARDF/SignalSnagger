@@ -80,6 +80,28 @@ The run starts from a settled DC operating point. It uses ideal ADC sampling
 and fixed device control settings. Bench correlation is required for RF gain
 versus U106 code, actual ADC noise and loaded audio output.
 
+## Compare the I-channel bias networks
+
+Run `just adc-bias-check` to repeat the small-signal study without running
+the RF transient. The command exports the current KiCad netlist and saves
+the decks, frequency sweeps and `baseband-summary.json` in a new
+`build/adc-bias-*` directory. It needs KiCad 9.0.4 and standalone ngspice.
+
+The fixture isolates U901B and its feedback network. It compares the
+unloaded amplifier, the current C227/R217/R218 network, half the nominal
+capacitance, the archived 62 kΩ / 43 kΩ divider from `16ff2ec`, and both
+networks in series. The last case checks what would happen if the old
+divider were accidentally retained. The reference is modeled as 2.5 V
+with 0.2 Ω series resistance and 100 nF bypass capacitance.
+
+At 800 Hz the nominal 0.4.1 model gives 7.754 dB more signal than the
+archived divider and a source impedance of 89.81 Ω at the ADC pin. The
+estimated R217/R218 thermal noise contribution at 300 K is 6.54 nV RMS
+from 300 Hz to 3 kHz. This estimate includes the amplifier's loading of
+the divider. It excludes amplifier noise, sampling effects and mixer noise.
+The regression limits check the model only. Confirm receiver sensitivity
+and source impedance on hardware.
+
 ## Refine and validate the model
 
 1. Correlate the first tone against measurements at I/Q, the DAC and the
@@ -106,11 +128,23 @@ versus U106 code, actual ADC noise and loaded audio output.
 
 ## GNU Radio replay on macOS
 
-The case exports DC-removed complex ADC-input I/Q voltages in `iq.cf32` and records
-the sample rate, center frequency, voltage units, and removed offsets in
-`iq.json`. These are interleaved little-endian float32 I and Q samples at
-48 ksample/s. Install GNU Radio separately, then set up a Companion flowgraph
-using a complex File Source with this file and its recorded sample rate.
+Each `just receiver-sim` run saves two synchronized recordings. Run
+`just receiver-capture-check <directory>` with the printed output directory
+to verify both against the raw voltages in `rf.dat`.
+
+| Recording | I channel | Q channel |
+| --- | --- | --- |
+| `iq.cf32` | I_ADC after C227 and the bias divider | Q_amped after R301/R302 and C304 |
+| `iq-amped.cf32` | U901B pin 7 before C227 | U302B pin 7 before the divider |
+
+Compare the two to separate amplifier behavior from the ADC input networks.
+Only the I_ADC samples drive the firmware audio path. Each recording contains
+interleaved little-endian float32 I and Q samples at 48 ksample/s. The
+matching `iq.json` or `iq-amped.json` records the sample rate, center
+frequency, voltage units and DC offsets removed from that pair of nodes.
+
+Install GNU Radio separately, then set up a Companion flowgraph using
+a complex File Source with the chosen file and its recorded sample rate.
 Use the stream for spectrum inspection or a candidate SDR DSP chain, and
 compare its output with the same input vectors from the host firmware model.
 For firmware parity, account for the recorded DC offset, reproduce ADC clipping

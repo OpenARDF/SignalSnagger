@@ -76,6 +76,14 @@ kicad-release-check: spice-check spice-regression
 receiver-sim rf_peak_uv="10":
     python3 ./scripts/receiver-sim.py --rf-peak-uv "{{rf_peak_uv}}"
 
+# Verify the two I/Q recordings in a receiver-sim output directory.
+receiver-capture-check directory:
+    python3 ./scripts/check-receiver-captures.py {{quote(directory)}}
+
+# Compare I-channel coupling, input impedance and divider noise with the 0.4 baseline.
+adc-bias-check:
+    python3 ./scripts/adc-bias.py
+
 # Reproducible firmware build using the pinned released toolchain inputs.
 avr-build:
     ./scripts/avr-build.sh

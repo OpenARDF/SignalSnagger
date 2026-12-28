@@ -7,14 +7,12 @@ import cmath
 import json
 from math import degrees, isfinite, sqrt, tau
 import os
-from pathlib import Path
-import shutil
 from statistics import mean, pstdev
 import subprocess
 import sys
-from tempfile import mkdtemp
 
-from kicad_check import PROJECT, ROOT, export_netlist, version as kicad_version
+from kicad_check import ROOT
+from receiver_spice import circuit_lines, prepare, run_deck
 
 FIRMWARE = ROOT / "Software/AVR128DA48/SignalSnagger"
 SAMPLE_RATE = 48000
@@ -45,53 +43,16 @@ R321 C321 R315 C204
 """.split()
 
 
-def circuit_lines(exported_lines, references):
-    required = set(references)
-    selected = {}
-    for line in exported_lines:
-        parts = line.split()
-        if parts and parts[0].upper() in required:
-            reference = parts[0].upper()
-            if reference in selected:
-                raise ValueError(f"Duplicate SPICE element {reference}")
-            selected[reference] = " ".join(
-                "0" if token.upper() in {"GND", "GNDD"} else token for token in parts
-            )
-    if missing := required - selected.keys():
-        raise ValueError(f"Missing SPICE elements: {', '.join(sorted(missing))}")
-    return list(selected.values())
-
-
 def simulate(output, ngspice, name, circuit, probes, max_step):
     # Linearize at ADC instants while retaining the separate integration
     # step limit, which resolves the LO edges on the switching-level run.
-    deck = output / f"{name}.cir"
-    data = output / f"{name}.dat"
-    deck.write_text(
-        "\n".join([
-            f"SignalSnagger {name}",
-            '.include "signalsnagger-stage1.lib"',
-            *circuit,
-            f".tran {1 / SAMPLE_RATE:.16g} {DURATION} 0 {max_step}",
-            ".control", "set noaskquit", "run", f"linearize {probes}",
-            "set wr_singlescale", "set wr_vecnames", "set numdgt=15",
-            f"wrdata {data.name} {probes}", "quit", ".endc", ".end", "",
-        ]),
-        encoding="utf-8",
-    )
-    log_path = output / f"{name}.log"
-    with log_path.open("wb") as log:
-        subprocess.run([ngspice, "-n", "-b", deck.name], cwd=output,
-                       stdout=log, stderr=subprocess.STDOUT, check=True)
-    # A failed analysis can still exit via the deck's quit command.
-    diagnostic = log_path.read_text(errors="replace").lower()
-    if not data.exists() or any(word in diagnostic for word in ("error:", "aborted", "warning:")):
-        raise RuntimeError(f"ngspice failed or emitted a diagnostic, see {log_path}")
-    rows = [tuple(map(float, line.split())) for line in data.read_text().splitlines()[1:]]
-    if len(rows) < round(DURATION * SAMPLE_RATE) or not all(
-        all(isfinite(value) for value in row) for row in rows
-    ):
-        raise RuntimeError(f"Incomplete or invalid waveform in {data}")
+    analysis = [
+        f".tran {1 / SAMPLE_RATE:.16g} {DURATION} 0 {max_step}",
+        ".control", "set noaskquit", "run", f"linearize {probes}",
+    ]
+    rows = run_deck(output, ngspice, name, circuit, analysis, probes)
+    if len(rows) < round(DURATION * SAMPLE_RATE):
+        raise RuntimeError(f"Incomplete waveform in {name}.dat")
     return rows
 
 
@@ -99,6 +60,23 @@ def settled_window(rows):
     # The final 5 ms spans four complete cycles of the 800 Hz beat. Exclude
     # the endpoint so the first sample of the next cycle is counted once.
     return [row for row in rows if DURATION / 2 - 1e-12 <= row[0] < DURATION - 1e-12]
+
+
+def write_iq(output, stem, iq):
+    settled = settled_window(iq)
+    i_bias = mean(i for _, i, _ in settled)
+    q_bias = mean(q for _, _, q in settled)
+    # GNU Radio's complex File Source expects adjacent float32 I and Q.
+    samples = array("f", (value for _, i, q in iq for value in (i - i_bias, q - q_bias)))
+    if sys.byteorder != "little":
+        samples.byteswap()
+    (output / f"{stem}.cf32").write_bytes(samples.tobytes())
+    (output / f"{stem}.json").write_text(json.dumps({
+        "sample_rate_hz": SAMPLE_RATE, "center_frequency_hz": LO_HZ,
+        "format": "cf32_le", "units": "V", "samples": len(iq),
+        "i_dc_removed_v": i_bias, "q_dc_removed_v": q_bias,
+    }, indent=2) + "\n")
+    return i_bias, q_bias
 
 
 def adc_to_dac(program, rows):
@@ -132,18 +110,8 @@ def main():
     if not isfinite(args.rf_peak_uv) or args.rf_peak_uv <= 0:
         parser.error("--rf-peak-uv must be positive and finite")
     rf_peak = args.rf_peak_uv * 1e-6
-    version = kicad_version()
-    if not (ngspice := shutil.which("ngspice")):
-        raise ValueError("Install standalone ngspice and make it available on PATH.")
-
-    build = ROOT / "build"
-    build.mkdir(exist_ok=True)
-    output = Path(mkdtemp(prefix="receiver-sim-", dir=build))
+    version, ngspice, output, exported_lines = prepare("receiver-sim-")
     print(f"Receiver simulation output: {output}", flush=True)
-    export = output / "reference.cir"
-    export_netlist(export)
-    exported_lines = export.read_text(encoding="utf-8").splitlines()
-    shutil.copyfile(PROJECT / "spice/signalsnagger-stage1.lib", output / "signalsnagger-stage1.lib")
 
     program = output / "audio-dsp"
     subprocess.run(
@@ -161,17 +129,21 @@ def main():
         "Rsource source Net-_J105-Pin_1_ 50",
         *circuit_lines(exported_lines, RF_REFS),
     ]
+    # U302B pin 7 precedes R301/R302 and C304. On 0.4.1 the net named
+    # Q_amped is downstream of that network, at the processor input.
+    q_amp = circuit_lines(exported_lines, ["XU302"])[0].split()[7].lower()
     rf_waveform = simulate(
         output, ngspice, "rf", rf,
-        "v(i_amped) v(q_amped) v(i_adc) v(rf_gain_dac) v(rf_bias)", "20n",
+        f"v(i_amped) v(q_amped) v(i_adc) v(rf_gain_dac) v(rf_bias) v({q_amp})", "20n",
     )
-    # Save complex voltages at the actual I and Q ADC inputs. Only I
-    # feeds the current firmware audio path. Q retains its DC divider.
-    iq = [(time, i_adc, q) for time, _, q, i_adc, _, _ in rf_waveform]
+    # Keep both captures aligned to the same RF run. Only the ADC stream
+    # supplies the firmware input and existing summary measurements.
+    amplified = [(t, i, q) for t, i, _, _, _, _, q in rf_waveform]
+    write_iq(output, "iq-amped", amplified)
+    iq = [(t, i, q) for t, _, q, i, _, _, _ in rf_waveform]
     adc_waveform = [(time, i_adc) for time, i_adc, _ in iq]
+    i_bias, q_bias = write_iq(output, "iq", iq)
     settled = settled_window(iq)
-    i_bias = mean(i for _, i, _ in settled)
-    q_bias = mean(q for _, _, q in settled)
     # The final 5 ms spans exactly four 800 Hz cycles, so this projection
     # extracts the desired beat from the residual switching waveform.
     phases = [cmath.exp(-1j * tau * OFFSET_HZ * time) for time, _, _ in settled]
@@ -179,17 +151,6 @@ def main():
     q_tone = 2 * sum((q - q_bias) * phase for (_, _, q), phase in zip(settled, phases)) / len(settled)
     if min(abs(i_tone), abs(q_tone)) < 1e-6:
         raise RuntimeError("The expected beat is missing from I or Q")
-    # GNU Radio's complex File Source expects adjacent float32 I and Q.
-    samples = array("f", (value for _, i, q in iq for value in (i - i_bias, q - q_bias)))
-    if sys.byteorder != "little":
-        samples.byteswap()
-    (output / "iq.cf32").write_bytes(samples.tobytes())
-    (output / "iq.json").write_text(json.dumps({
-        "sample_rate_hz": SAMPLE_RATE, "center_frequency_hz": LO_HZ,
-        "format": "cf32_le", "units": "V", "samples": len(iq),
-        "i_dc_removed_v": i_bias, "q_dc_removed_v": q_bias,
-    }, indent=2) + "\n")
-
     dac_source, inputs, codes = adc_to_dac(program, adc_waveform)
     (output / "as-wired-codes.tsv").write_text(
         "time_s\tadc_code\tdac_code\n" + "".join(
