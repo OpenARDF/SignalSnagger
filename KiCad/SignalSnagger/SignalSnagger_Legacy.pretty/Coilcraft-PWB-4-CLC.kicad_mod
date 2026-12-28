@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "Through hole pin header")
-	(tags "pin header")
+	(descr "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount")
+	(tags "transformer RF wideband")
 	(property "Reference" "REF**"
 		(at 0.015 2.26 0)
 		(layer "F.SilkS")
@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "~"
+	(property "Datasheet" "https://www.coilcraft.com/en-us/products/transformers/wideband-rf-transformers/smt/pwb/pwb-4-c/"
 		(at 0 0 0)
 		(layer "B.Fab")
 		(hide yes)
@@ -40,7 +40,7 @@
 			(justify mirror)
 		)
 	)
-	(property "Description" ""
+	(property "Description" "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount"
 		(at 0 0 0)
 		(layer "B.Fab")
 		(hide yes)

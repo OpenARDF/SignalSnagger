@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "SignalSnagger")(type "KiCad")(uri "${KIPRJMOD}/SignalSnagger.kicad_sym")(options "")(descr "SignalSnagger project symbols"))
+)

@@ -7,14 +7,14 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.2")
+		(rev "0.4.3")
 	)
 	(lib_symbols
-		(symbol "Amplifier_Operational:LT6231"
+		(symbol "SignalSnagger:TS912IDT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U?"
+			(property "Reference" "U"
 				(at 5.08 5.08 0)
 				(effects
 					(font
@@ -22,7 +22,7 @@
 					)
 				)
 			)
-			(property "Value" "LT6231"
+			(property "Value" "TS912IDT"
 				(at 7.62 2.54 0)
 				(effects
 					(font
@@ -30,7 +30,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+			(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
 				(at 0 -6.35 0)
 				(effects
 					(font
@@ -39,7 +39,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/623012fc.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 				(at -1.27 -8.89 0)
 				(effects
 					(font
@@ -48,7 +48,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "215 MHz, Rail-to-Rail Output, Amplifier, TSOT-23-6"
+			(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 				(at 0 0 0)
 				(effects
 					(font
@@ -57,7 +57,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "opamp operational amplifier single"
+			(property "Manufacturer" "STMicroelectronics"
 				(at 0 0 0)
 				(effects
 					(font
@@ -66,7 +66,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TSOT*23*"
+			(property "Manufacturer PN" "TS912IDT"
 				(at 0 0 0)
 				(effects
 					(font
@@ -75,7 +75,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "LT6231_1_1"
+			(property "ki_keywords" "dual opamp CMOS"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TS912IDT_1_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -179,7 +197,7 @@
 					)
 				)
 			)
-			(symbol "LT6231_2_1"
+			(symbol "TS912IDT_2_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -249,7 +267,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Amplifier_Operational:MIC6211"
+		(symbol "SignalSnagger:MIC6211"
 			(pin_names
 				(offset 0.127)
 			)
@@ -283,7 +301,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm675.pdf"
+			(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MIC6211-Operational-Amplifier-DS20006346A.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -292,7 +310,25 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Power Operational Amplifier, TO-220-5"
+			(property "Description" "Microchip MIC6211 single operational amplifier, SOT-23-5"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer" "Microchip Technology"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer PN" "MIC6211YM5-TR"
 				(at 0 0 0)
 				(effects
 					(font
@@ -310,7 +346,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TO?220?5*StaggerOdd*"
+			(property "ki_fp_filters" "SOT-23-5"
 				(at 0 0 0)
 				(effects
 					(font
@@ -427,11 +463,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Analog_DAC:MCP4726"
+		(symbol "SignalSnagger:MCP4726"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U?"
+			(property "Reference" "U"
 				(at 0.5206 9.1089 0)
 				(effects
 					(font
@@ -468,16 +504,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "12-bit Digital-to-Analog Converter, integrated EEPROM, I2C interface, SOT-23-6"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Digi-Key Part No." "MCP4726A2T-E/CHCT-ND"
+			(property "Description" "Microchip MCP4726 12-bit I2C DAC with EEPROM, SOT-23-6"
 				(at 0 0 0)
 				(effects
 					(font
@@ -504,7 +531,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description_1" "IC DAC 12BIT V-OUT SOT23-6"
+			(property "ki_keywords" "DAC I2C EEPROM"
 				(at 0 0 0)
 				(effects
 					(font
@@ -513,16 +540,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "dac twi"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_fp_filters" "SOT-23-6"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1374,15 +1392,15 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Plug_Male_Pins_02x04_Odd_Even_1"
+		(symbol "SignalSnagger:Plug_02x04_Left"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J101"
+			(on_board no)
+			(property "Reference" "J"
 				(at 1.27 7.5098 0)
 				(effects
 					(font
@@ -1390,7 +1408,7 @@
 					)
 				)
 			)
-			(property "Value" "Plug_Male_Pins_02x04_Odd_Even_1"
+			(property "Value" "Left"
 				(at 1.27 4.9729 0)
 				(effects
 					(font
@@ -1416,7 +1434,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Left 2x4 off-board plug, pins 1A through 8A"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1425,7 +1443,7 @@
 					(hide yes)
 				)
 			)
-			(property "Link" "https://www.amazon.com/Pc-Accessories-Connectors-25-Pack-Connector/dp/B017CMPM1A/ref=sr_1_6?crid=S1Z1ZII1BE7&amp&keywords=8+pin+ribbon+cable+connector&amp&qid=1696200292&amp&sprefix=8+pin+ribbon+cable+connector%2Caps%2C142&amp&sr=8-6"
+			(property "ki_keywords" "connector cable left"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1434,25 +1452,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_2x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Plug_Male_Pins_02x04_Odd_Even_1_0_1"
+			(symbol "Plug_02x04_Left_0_1"
 				(circle
 					(center 0 2.54)
 					(radius 0.0001)
@@ -1630,7 +1630,7 @@
 					)
 				)
 			)
-			(symbol "Plug_Male_Pins_02x04_Odd_Even_1_1_1"
+			(symbol "Plug_02x04_Left_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 3.81 -6.35)
@@ -1789,15 +1789,15 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Plug_Male_Pins_02x04_Odd_Even_2"
+		(symbol "SignalSnagger:Plug_02x04_Right"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J103"
+			(on_board no)
+			(property "Reference" "J"
 				(at 1.27 7.5098 0)
 				(effects
 					(font
@@ -1805,7 +1805,7 @@
 					)
 				)
 			)
-			(property "Value" "Plug_Male_Pins_02x04_Odd_Even_2"
+			(property "Value" "Right"
 				(at 1.27 4.9729 0)
 				(effects
 					(font
@@ -1831,7 +1831,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Right 2x4 off-board plug, pins 1B through 8B"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1840,16 +1840,7 @@
 					(hide yes)
 				)
 			)
-			(property "Link" "https://www.amazon.com/Pc-Accessories-Connectors-25-Pack-Connector/dp/B017CMPM1A/ref=sr_1_6?crid=S1Z1ZII1BE7&amp&keywords=8+pin+ribbon+cable+connector&amp&qid=1696200292&amp&sprefix=8+pin+ribbon+cable+connector%2Caps%2C142&amp&sr=8-6"
-				(at 2.54 -7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "connector"
+			(property "ki_keywords" "connector cable right"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1858,16 +1849,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_2x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Plug_Male_Pins_02x04_Odd_Even_2_0_1"
+			(symbol "Plug_02x04_Right_0_1"
 				(circle
 					(center 0 2.54)
 					(radius 0.0001)
@@ -2045,7 +2027,7 @@
 					)
 				)
 			)
-			(symbol "Plug_Male_Pins_02x04_Odd_Even_2_1_1"
+			(symbol "Plug_02x04_Right_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 3.81 -6.35)
@@ -4340,7 +4322,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Coilcraft_PWB-4-CLC"
+		(symbol "SignalSnagger:Coilcraft_PWB-4-CLC"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -4364,7 +4346,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "SignalSnagger_Legacy:Coilcraft-PWB-4-CLC"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4373,7 +4355,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://www.coilcraft.com/en-us/products/transformers/wideband-rf-transformers/smt/pwb/pwb-4-c/"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4382,7 +4364,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Transformer, split primary, split secondary 4:1"
+			(property "Description" "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4391,7 +4373,16 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "transformer coil magnet"
+			(property "ki_keywords" "transformer RF wideband"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Coilcraft-PWB-4-CLC"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5302,7 +5293,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:Jumper_2_Bridged_THT"
+		(symbol "SignalSnagger:Jumper_2_Bridged_THT"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -5310,7 +5301,7 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "JP?"
+			(property "Reference" "JP"
 				(at 1.27 0 90)
 				(effects
 					(font
@@ -5319,7 +5310,7 @@
 					(justify right)
 				)
 			)
-			(property "Value" "Jumper_2_Bridged_THT"
+			(property "Value" "Jumper_2_Bridged"
 				(at -1.7979 0 0)
 				(effects
 					(font
@@ -5328,7 +5319,7 @@
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Jumper:Jumper_THT_1x02_P1.27mm_Vertical"
+			(property "Footprint" "Jumper:Jumper_THT-1x02_Bridged_Circular"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5346,7 +5337,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Jumper, 2-pole, closed/bridged"
+			(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5355,7 +5346,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "Jumper SPST"
+			(property "ki_keywords" "jumper bridged THT"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5364,7 +5355,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(property "ki_fp_filters" "Jumper_THT-1x02_Bridged_Circular"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5601,7 +5592,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Reference_Voltage:REF4132B33"
+		(symbol "SignalSnagger:REF4132B25"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -5613,7 +5604,7 @@
 					)
 				)
 			)
-			(property "Value" "REF4132B33"
+			(property "Value" "REF4132B25"
 				(at 0.635 6.35 0)
 				(effects
 					(font
@@ -5632,7 +5623,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ref4132-q1.pdf?ts=1651090585321&ref_url=https%253A%252F%252Fwww.ti.com%252Fsitesearch%252Fen-us%252Fdocs%252Funiversalsearch.tsp%253FlangPref%253Den-US%2526searchTerm%253DREF4132B50DBVRQ1%2526nr%253D3"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ref4132.pdf"
 				(at 1.27 -13.97 0)
 				(effects
 					(font
@@ -5642,7 +5633,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Precision Voltage Reference, SOT-23-5"
+			(property "Description" "TI REF4132B25 precision 2.5 V series voltage reference, SOT-23-5"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5651,7 +5642,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "Precision Voltage Reference, Rail Splitter"
+			(property "Manufacturer" "Texas Instruments"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5660,7 +5651,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+			(property "Manufacturer PN" "REF4132B25DBVR"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5669,7 +5660,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "REF4132B33_0_1"
+			(property "ki_keywords" "precision voltage reference"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT-23-5"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "REF4132B25_0_1"
 				(rectangle
 					(start -5.08 5.08)
 					(end 7.62 -5.08)
@@ -5682,7 +5691,7 @@
 					)
 				)
 			)
-			(symbol "REF4132B33_1_1"
+			(symbol "REF4132B25_1_1"
 				(pin input line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -6617,7 +6626,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:Vref"
+		(symbol "SignalSnagger:Vref"
 			(power)
 			(pin_names
 				(offset 0)
@@ -6660,7 +6669,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(property "Description" "Global Vref power net driven by the 2.5 V reference"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6669,7 +6678,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "power voltage reference"
 				(at 0 0 0)
 				(effects
 					(font
@@ -11446,7 +11455,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LT6231")
+		(lib_id "SignalSnagger:TS912IDT")
 		(at 252.73 104.14 0)
 		(mirror x)
 		(unit 1)
@@ -11483,7 +11492,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 251.46 95.25 0)
 			(effects
 				(font
@@ -11492,7 +11501,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 87.63 57.15 0)
 			(effects
 				(font
@@ -12269,7 +12278,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Coilcraft_PWB-4-CLC")
+		(lib_id "SignalSnagger:Coilcraft_PWB-4-CLC")
 		(at 167.64 93.98 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12302,7 +12311,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.coilcraft.com/en-us/products/transformers/wideband-rf-transformers/smt/pwb/pwb-4-c/"
 			(at 167.64 93.98 0)
 			(effects
 				(font
@@ -12311,12 +12320,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Coilcraft PWB-4-CLC wideband RF transformer, two center-tapped windings, surface mount"
 			(at 167.64 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Sim.Library" "${KIPRJMOD}/spice/signalsnagger-stage1.lib"
@@ -12995,7 +13005,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Reference_Voltage:REF4132B33")
+		(lib_id "SignalSnagger:REF4132B25")
 		(at 199.39 93.98 0)
 		(mirror y)
 		(unit 1)
@@ -13041,7 +13051,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC VREF SERIES 0.05% SOT23-5"
+		(property "Description" "TI REF4132B25 precision 2.5 V series voltage reference, SOT-23-5"
 			(at 199.39 93.98 0)
 			(effects
 				(font
@@ -13967,7 +13977,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:MIC6211")
+		(lib_id "SignalSnagger:MIC6211")
 		(at 135.89 132.08 0)
 		(mirror y)
 		(unit 1)
@@ -14004,7 +14014,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm675.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MIC6211-Operational-Amplifier-DS20006346A.pdf"
 			(at 135.89 132.08 0)
 			(effects
 				(font
@@ -14013,7 +14023,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC OPAMP GP 1 CIRCUIT SOT23-5"
+		(property "Description" "Microchip MIC6211 single operational amplifier, SOT-23-5"
 			(at 135.89 132.08 0)
 			(effects
 				(font
@@ -14652,7 +14662,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Bridged_THT")
+		(lib_id "SignalSnagger:Jumper_2_Bridged_THT")
 		(at 62.23 148.59 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14696,12 +14706,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 62.23 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -14729,7 +14740,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Plug_Male_Pins_02x04_Odd_Even_1")
+		(lib_id "SignalSnagger:Plug_02x04_Left")
 		(at 44.45 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14772,12 +14783,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Left 2x4 off-board plug, pins 1A through 8A"
 			(at 44.45 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Link" "https://www.amazon.com/Pc-Accessories-Connectors-25-Pack-Connector/dp/B017CMPM1A/ref=sr_1_6?crid=S1Z1ZII1BE7&amp&keywords=8+pin+ribbon+cable+connector&amp&qid=1696200292&amp&sprefix=8+pin+ribbon+cable+connector%2Caps%2C142&amp&sr=8-6"
@@ -16344,7 +16356,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Vref")
+		(lib_id "SignalSnagger:Vref")
 		(at 186.69 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16388,12 +16400,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Global Vref power net driven by the 2.5 V reference"
 			(at 186.69 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -18726,7 +18739,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Bridged_THT")
+		(lib_id "SignalSnagger:Jumper_2_Bridged_THT")
 		(at 35.56 102.87 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18770,12 +18783,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 35.56 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -19973,7 +19987,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Bridged_THT")
+		(lib_id "SignalSnagger:Jumper_2_Bridged_THT")
 		(at 63.5 102.87 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -20017,12 +20031,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 63.5 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -20050,7 +20065,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Plug_Male_Pins_02x04_Odd_Even_2")
+		(lib_id "SignalSnagger:Plug_02x04_Right")
 		(at 68.58 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -20093,12 +20108,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Right 2x4 off-board plug, pins 1B through 8B"
 			(at 68.58 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Link" "https://www.amazon.com/Pc-Accessories-Connectors-25-Pack-Connector/dp/B017CMPM1A/ref=sr_1_6?crid=S1Z1ZII1BE7&amp&keywords=8+pin+ribbon+cable+connector&amp&qid=1696200292&amp&sprefix=8+pin+ribbon+cable+connector%2Caps%2C142&amp&sr=8-6"
@@ -20422,7 +20438,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LT6231")
+		(lib_id "SignalSnagger:TS912IDT")
 		(at 226.06 101.6 0)
 		(mirror x)
 		(unit 1)
@@ -20459,7 +20475,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 224.79 92.71 0)
 			(effects
 				(font
@@ -20468,7 +20484,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 60.96 54.61 0)
 			(effects
 				(font
@@ -20761,7 +20777,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Vref")
+		(lib_id "SignalSnagger:Vref")
 		(at 213.36 104.14 90)
 		(mirror x)
 		(unit 1)
@@ -20806,12 +20822,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Global Vref power net driven by the 2.5 V reference"
 			(at 213.36 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -21656,7 +21673,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Bridged_THT")
+		(lib_id "SignalSnagger:Jumper_2_Bridged_THT")
 		(at 80.01 102.87 270)
 		(mirror x)
 		(unit 1)
@@ -21701,12 +21718,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 80.01 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -21974,7 +21992,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Bridged_THT")
+		(lib_id "SignalSnagger:Jumper_2_Bridged_THT")
 		(at 52.07 102.87 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -22018,12 +22036,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Two-pad through-hole jumper, bridged by default, circular pads"
 			(at 52.07 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -22366,7 +22385,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Vref")
+		(lib_id "SignalSnagger:Vref")
 		(at 241.3 106.68 90)
 		(mirror x)
 		(unit 1)
@@ -22411,12 +22430,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Global Vref power net driven by the 2.5 V reference"
 			(at 241.3 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -23456,7 +23476,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Analog_DAC:MCP4726")
+		(lib_id "SignalSnagger:MCP4726")
 		(at 180.34 139.7 0)
 		(mirror y)
 		(unit 1)
@@ -23502,7 +23522,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC DAC 12BIT V-OUT SOT23-6"
+		(property "Description" "Microchip MCP4726 12-bit I2C DAC with EEPROM, SOT-23-6"
 			(at 180.34 139.7 0)
 			(effects
 				(font

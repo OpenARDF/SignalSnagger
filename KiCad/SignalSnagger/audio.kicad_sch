@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.2")
+		(rev "0.4.3")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Audio:LM386"
@@ -242,11 +242,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Amplifier_Operational:LT6231"
+		(symbol "SignalSnagger:TS912IDT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U?"
+			(property "Reference" "U"
 				(at 5.08 5.08 0)
 				(effects
 					(font
@@ -254,7 +254,7 @@
 					)
 				)
 			)
-			(property "Value" "LT6231"
+			(property "Value" "TS912IDT"
 				(at 7.62 2.54 0)
 				(effects
 					(font
@@ -262,7 +262,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+			(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
 				(at 0 -6.35 0)
 				(effects
 					(font
@@ -271,7 +271,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/623012fc.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 				(at -1.27 -8.89 0)
 				(effects
 					(font
@@ -280,7 +280,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "215 MHz, Rail-to-Rail Output, Amplifier, TSOT-23-6"
+			(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 				(at 0 0 0)
 				(effects
 					(font
@@ -289,7 +289,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "opamp operational amplifier single"
+			(property "Manufacturer" "STMicroelectronics"
 				(at 0 0 0)
 				(effects
 					(font
@@ -298,7 +298,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TSOT*23*"
+			(property "Manufacturer PN" "TS912IDT"
 				(at 0 0 0)
 				(effects
 					(font
@@ -307,7 +307,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "LT6231_1_1"
+			(property "ki_keywords" "dual opamp CMOS"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SO-8_3.9x4.9mm_P1.27mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TS912IDT_1_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -411,7 +429,7 @@
 					)
 				)
 			)
-			(symbol "LT6231_2_1"
+			(symbol "TS912IDT_2_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -818,7 +836,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:AudioJack2_SwitchCraft_35RASMT2BHSNTRX"
+		(symbol "SignalSnagger:Switchcraft_35RASMT2BHSNTRX"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -830,7 +848,7 @@
 					)
 				)
 			)
-			(property "Value" "AudioJack2_SwitchCraft_35RASMT2BHSNTRX"
+			(property "Value" "35RASMT2BHSNTRX"
 				(at 0 6.35 0)
 				(effects
 					(font
@@ -838,7 +856,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "SignalSnagger_Legacy:SWITCHCRAFT_35RASMT2BHSNTRX"
 				(at 0 0 0)
 				(effects
 					(font
@@ -847,7 +865,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://www.switchcraft.com/assets/1/24/35RASMT2BHSNTRX_CD.pdf?10532"
 				(at 0 0 0)
 				(effects
 					(font
@@ -856,7 +874,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Audio Jack, 2 Poles (Mono / TS), Grounded Sleeve"
+			(property "Description" "Switchcraft 35RASMT2BHSNTRX 3.5 mm stereo jack, three contacts, surface mount"
 				(at 0 0 0)
 				(effects
 					(font
@@ -865,7 +883,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "audio jack receptacle mono phone headphone TS connector"
+			(property "Manufacturer" "Switchcraft Inc."
 				(at 0 0 0)
 				(effects
 					(font
@@ -874,7 +892,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Jack*"
+			(property "Manufacturer PN" "35RASMT2BHSNTRX"
 				(at 0 0 0)
 				(effects
 					(font
@@ -883,7 +901,25 @@
 					(hide yes)
 				)
 			)
-			(symbol "AudioJack2_SwitchCraft_35RASMT2BHSNTRX_0_1"
+			(property "ki_keywords" "stereo TRS audio jack"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SWITCHCRAFT_35RASMT2BHSNTRX"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Switchcraft_35RASMT2BHSNTRX_0_1"
 				(rectangle
 					(start -2.54 -2.54)
 					(end -3.81 0)
@@ -931,7 +967,7 @@
 					)
 				)
 			)
-			(symbol "AudioJack2_SwitchCraft_35RASMT2BHSNTRX_1_1"
+			(symbol "Switchcraft_35RASMT2BHSNTRX_1_1"
 				(pin passive line
 					(at 0 -5.08 90)
 					(length 2.54)
@@ -2614,7 +2650,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:Vref"
+		(symbol "SignalSnagger:Vref"
 			(power)
 			(pin_names
 				(offset 0)
@@ -2657,7 +2693,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(property "Description" "Global Vref power net driven by the 2.5 V reference"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2666,7 +2702,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "power-flag"
+			(property "ki_keywords" "power voltage reference"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5436,7 +5472,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LT6231")
+		(lib_id "SignalSnagger:TS912IDT")
 		(at 83.82 152.4 0)
 		(mirror x)
 		(unit 2)
@@ -5473,7 +5509,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 82.55 143.51 0)
 			(effects
 				(font
@@ -5482,7 +5518,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 83.82 152.4 0)
 			(effects
 				(font
@@ -5740,7 +5776,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:AudioJack2_SwitchCraft_35RASMT2BHSNTRX")
+		(lib_id "SignalSnagger:Switchcraft_35RASMT2BHSNTRX")
 		(at 248.92 83.82 0)
 		(mirror y)
 		(unit 1)
@@ -5787,7 +5823,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "3.5MM SURFACE MOUNT JACK, STEREO"
+		(property "Description" "Switchcraft 35RASMT2BHSNTRX 3.5 mm stereo jack, three contacts, surface mount"
 			(at 248.92 83.82 0)
 			(effects
 				(font
@@ -6193,7 +6229,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LT6231")
+		(lib_id "SignalSnagger:TS912IDT")
 		(at 83.82 74.93 0)
 		(mirror x)
 		(unit 2)
@@ -6230,7 +6266,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/content/ccc/resource/technical/document/datasheet/3b/16/fd/19/b8/21/40/7f/CD00000501.pdf/files/CD00000501.pdf/jcr:content/translations/en.CD00000501.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ts912b.pdf"
 			(at 82.55 66.04 0)
 			(effects
 				(font
@@ -6239,7 +6275,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IC CMOS 2 CIRCUIT 8SOIC"
+		(property "Description" "ST TS912IDT dual rail-to-rail CMOS operational amplifier, SO-8"
 			(at 83.82 74.93 0)
 			(effects
 				(font
@@ -6914,7 +6950,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Vref")
+		(lib_id "SignalSnagger:Vref")
 		(at 76.2 77.47 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6958,12 +6994,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Global Vref power net driven by the 2.5 V reference"
 			(at 76.2 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9630,6 +9667,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Digi-Key Part No." "N/P"
@@ -11610,7 +11648,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Vref")
+		(lib_id "SignalSnagger:Vref")
 		(at 76.2 154.94 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11654,12 +11692,13 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Global Vref power net driven by the 2.5 V reference"
 			(at 76.2 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
