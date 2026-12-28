@@ -2,41 +2,12 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-schematic="$repo_root/KiCad/SignalSnagger/SignalSnagger.kicad_sch"
 model_library="$repo_root/KiCad/SignalSnagger/spice/signalsnagger-stage1.lib"
-
-if [[ -n "${KICAD_CLI:-}" ]]; then
-	kicad_cli=$KICAD_CLI
-elif command -v kicad-cli >/dev/null 2>&1; then
-	kicad_cli=$(command -v kicad-cli)
-elif [[ -x /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli ]]; then
-	kicad_cli=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
-else
-	echo "error: kicad-cli is required (or set KICAD_CLI)" >&2
-	exit 1
-fi
 
 tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/signalsnagger-spice.XXXXXX")
 trap 'rm -rf "$tmp_dir"' EXIT
 netlist="$tmp_dir/signalsnagger.cir"
-kicad_stderr="$tmp_dir/kicad-stderr.log"
-mkdir -p "$tmp_dir/cache"
-
-if ! XDG_CACHE_HOME="$tmp_dir/cache" "$kicad_cli" sch export netlist --format spice -o "$netlist" "$schematic" 2>"$kicad_stderr"; then
-	cat "$kicad_stderr" >&2
-	exit 1
-fi
-
-# KiCad's bundled Fontconfig currently warns while reading newer Homebrew
-# configuration keys during a non-rendering netlist export.  Waive only that
-# known host diagnostic; any other stderr remains a check failure.
-if [[ -s "$kicad_stderr" ]]; then
-	if grep -v -E '^Fontconfig warning:' "$kicad_stderr" | grep -q .; then
-		cat "$kicad_stderr" >&2
-		exit 1
-	fi
-	echo "note: waived known KiCad/Homebrew Fontconfig warnings during non-rendering export" >&2
-fi
+python3 "$repo_root/scripts/kicad_check.py" --export "$netlist"
 
 # Match the exported instance and model together so a valid model elsewhere
 # in the circuit cannot mask an assignment regression.

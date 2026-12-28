@@ -2,41 +2,55 @@
 
 ## Branch discipline
 
-- Announce the current branch before editing.
-- `main` is the deployed, release-ready branch. Development work reaches it
-  only through a reviewed collector promotion pull request.
-- `Development1` is the firmware and software integration branch. Create
-  focused firmware, test, documentation, and general workflow topic branches
-  from a clean, synchronized `Development1`, and return them there after their
-  applicable gates pass.
-- `Development1-KiCad` is the separate KiCad and receiver-simulation
-  integration branch. Create schematic, PCB, footprint, symbol, and SPICE-model
-  topics from that branch and never merge pending KiCad work into
-  `Development1` merely to simplify promotion.
-- Start implementation on a focused `codex/<topic>` branch from a clean,
-  synchronized collector branch unless the user explicitly requests otherwise.
-- Use `just branch-route-check Development1` or `just branch-route-check
-  Development1-KiCad` before topic work. Before promotion, use `just
-  collector-preflight <collector>` on the collector itself; the KiCad collector
-  preflight also runs the repository's `spice-check` gate.
-- Leave changes uncommitted and unpushed unless the user explicitly authorizes
-  those actions. Use reviewed pull requests for normal topic integration.
-- Collect all approved firmware/software topics in `Development1`, then use one
-  cumulative `Development1` pull request to promote that set to `main`. Collect
-  KiCad/simulation topics in `Development1-KiCad` and promote them through a
-  separate pull request. Do not combine the two pending change sets.
-- `main` accepts squash or rebase pull requests and keeps a linear release
-  history. Collectors accept merge commits only: their integration history must
-  preserve topic ancestry and the exact `main` baseline instead of reproducing
-  equivalent file content under unrelated commits.
-- After either collector is promoted, fetch `origin`, create a focused sync
-  topic from each exact remote collector tip, and merge exact `origin/main`
-  into it with `--no-ff`. Run `just collector-sync-check <collector>`, then
-  merge the sync pull request with a merge commit. Do not rebase, squash, reset,
-  or force-push collectors. Finish both synchronizations before starting
-  another topic so their common baseline stays current.
-- Keep unrelated KiCad changes outside firmware commits. Use `just
-  stage-preview` before `just stage-non-kicad` or `just commit-push`.
+- Announce the current branch before editing. `Development1` is the only integration branch
+  for firmware, software, FreeCAD, KiCad, simulations, tests and documentation.
+  `main` is the fully passing release branch. The old `Development1-KiCad` branch
+  is retired. Do not base new work on it.
+- Start each focused `codex/<topic>` from a clean, synchronized `Development1`.
+  Run `just branch-route-check` before work and again before merge. If the
+  base advanced, merge the latest `origin/Development1` and repeat the checks.
+- Leave commits, pushes and merges to the maintainer unless authorized.
+  Use `just stage-preview` before `just stage-non-kicad` or `just commit-push`.
+  Stage intended KiCad paths explicitly and check the full staged diff and secrets.
+- `Development1` accepts merge commits through reviewed PRs to preserve topic
+  ancestry. Never reset, rebase or force-push the integration branch.
+  Follow [release and synchronization checks](RELEASE_WORKFLOW.md) for `main`.
+
+## End of each session and weekday review
+
+1. Run `just integration-status` at handoff and review the queue each workday.
+   It needs GitHub CLI access. Check linked worktrees, stashes, branches outside
+   the integration history, all open PR bases and high priority issues.
+   Use `just integration-status --full` for ignored design file paths.
+   Compare actual contents when a squash merge or archived experiment appears.
+2. Before cleaning a workspace, put intended sources and handoff files in
+   tracked project folders. Check ignored build outputs, temporary CAD studies
+   and local snapshots for unique work. Review private details before staging.
+   Verify the rod set with `(cd FreeCAD/rod-antenna && shasum -a 256 -c SHA256SUMS)`.
+3. Open a focused PR to `Development1` the same session when authorized.
+   Report local-only work explicitly. For unfinished work use a draft with
+   a named blocker, next action and owner. Revisit stalled PRs the next workday.
+4. Require `just check`, `just secrets`, a clean diff check, relevant design
+   checks and review of the exact head. Run `just kicad-check` for hardware
+   or simulation changes, plus `just receiver-sim` for receiver-path changes.
+   Resolve review findings and merge approved work promptly. Never infer
+   approval from age, an empty checks list or an open PR.
+5. Fetch again and run `git merge-base --is-ancestor <reviewed-sha> origin/Development1`.
+   Check the actual deliverables on GitHub before marking the work integrated
+   or cleaning up its topic. Report any outstanding files or PRs at handoff.
+
+## Warning policy
+
+- Every known warning needs an open GitHub issue labeled **priority: high**.
+  Include how to reproduce it, affected files, impact, count and a clean
+  rerun as the acceptance criterion. Link it in the PR and prioritize cleanup.
+  A ticket alone never authorizes a waiver.
+- Errors, disconnected items, schematic differences and new warnings block
+  integration. Only the [listed KiCad findings](KiCad/SignalSnagger/README.md)
+  may remain on `Development1` temporarily. Remove resolved item IDs from
+  [the exception list](scripts/kicad-warnings.json) in the fix PR. Never
+  increase the list to pass checks. Close the issue after a clean rerun
+  for that category. No warning exception applies to `main`.
 
 ## Hardware versioning
 
@@ -60,7 +74,7 @@
 - Run `just avr-repeatability` for deterministic-build evidence, and
   `just release-preflight` for a release candidate.
 - Treat all compiler, linter, documentation, policy, and build warnings as
-  failures unless a narrow waiver is documented.
+  failures. Apply only the KiCad exception above.
 
 ## Enclosure print verification checklist
 

@@ -10,22 +10,26 @@ default:
 status:
     git status --short --branch
 
-# Verify that a topic or collector is based on the named integration branch.
-branch-route-check collector:
+# Review all worktrees, outstanding branches, PRs and high priority issues.
+integration-status options="":
+    ./scripts/integration-status.sh {{quote(options)}}
+
+# Check that a topic contains the current Development1 tip.
+branch-route-check collector="Development1":
     git fetch --prune origin main "{{collector}}"
     ./scripts/check-branch-workflow.sh "{{collector}}"
 
 # Verify that a synchronization topic joins the exact remote collector and main tips.
-collector-sync-check collector:
+collector-sync-check collector="Development1":
     git fetch --prune origin main "{{collector}}"
     ./scripts/check-branch-workflow.sh "{{collector}}" --sync
 
 # Verify collector routing, repository gates, and secrets before promotion.
-collector-preflight collector:
+collector-preflight collector="Development1":
     git fetch --prune origin main "{{collector}}"
     ./scripts/check-branch-workflow.sh "{{collector}}" --promotion
     just check
-    if [[ "{{collector}}" == "Development1-KiCad" ]]; then just spice-check; fi
+    just kicad-release-check
     just secrets
 
 # Prove branch routing rejects stale collectors and malformed synchronization topics.
@@ -51,6 +55,22 @@ test:
 # Verify receiver-path SPICE model definitions and KiCad assignments.
 spice-check:
     ./scripts/check-spice-models.sh
+
+# Exercise the warning policy without a KiCad installation.
+kicad-regression:
+    python3 ./scripts/test-kicad.py
+
+# Verify the nominal amplifier and sample-and-hold behavior.
+spice-regression:
+    python3 ./scripts/test-spice.py
+
+# Check the schematic, board and simulations for Development1.
+kicad-check: spice-check spice-regression
+    python3 ./scripts/kicad_check.py
+
+# Require zero warnings for promotion and publication.
+kicad-release-check: spice-check spice-regression
+    python3 ./scripts/kicad_check.py --release
 
 # Run the recovered rev 0.4.1 RF-to-headphone case with standalone ngspice.
 receiver-sim rf_peak_uv="10":
@@ -97,10 +117,10 @@ secrets:
     gitleaks detect --source "{{repo_root}}" --no-banner --redact
 
 # Blocking local gate for repository and firmware changes.
-check: doctor docs-check policy-check branch-workflow-regression release-evidence-check release-evidence-regression test avr-build
+check: doctor docs-check policy-check branch-workflow-regression kicad-regression release-evidence-check release-evidence-regression test avr-build
 
 # Complete deterministic release-candidate gate; hardware validation remains separate.
-release-preflight: check secrets avr-repeatability release-package-repeatability release-package-regression
+release-preflight: check kicad-release-check secrets avr-repeatability release-package-repeatability release-package-regression
 
 # Preview every non-KiCad path that the staging helper would add.
 stage-preview:

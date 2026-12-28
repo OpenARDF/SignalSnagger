@@ -43,9 +43,22 @@ The build gate reserves capacity for stack and future recovery work by limiting
 linked flash use to 120,000 bytes and initialized plus zero-initialized static
 RAM to 12,288 bytes. The linker still enforces the device's absolute limits.
 
+## Design and integration checks
+
+`just integration-status` requires an authenticated GitHub CLI. Run it from
+any linked checkout containing the recipe. The default groups ignored design
+files by folder. Pass `--full` to see the paths. The report fetches remote
+refs and leaves local changes, branches and stashes in place.
+
+`just kicad-check` requires KiCad 9.0.4 and standalone ngspice on PATH.
+Set `KICAD_CLI` for a nonstandard KiCad install. On macOS the CLI defaults
+to the KiCad 9 app and uses native font directories for these checks when
+`FONTCONFIG_FILE` is unset. No system settings change. See the
+[design checks and issues](KiCad/SignalSnagger/README.md).
+
 ## Release qualification
 
-`just release-preflight` combines repository checks, a secret scan, and two
+`just release-preflight` combines repository and zero-warning KiCad checks, a secret scan and two
 byte-for-byte identical builds. It does not replace live receiver testing. A
 release still requires tuning, quadrature, gain, display, LED, headphone-power,
 and control verification on representative hardware as described in

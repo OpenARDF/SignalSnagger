@@ -14,10 +14,9 @@ import subprocess
 import sys
 from tempfile import mkdtemp
 
-ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT / "KiCad/SignalSnagger"
+from kicad_check import PROJECT, ROOT, export_netlist, version as kicad_version
+
 FIRMWARE = ROOT / "Software/AVR128DA48/SignalSnagger"
-KI_CAD = "9.0.4"
 SAMPLE_RATE = 48000
 DURATION = 0.010
 ADC_REFERENCE = 2.048
@@ -133,13 +132,7 @@ def main():
     if not isfinite(args.rf_peak_uv) or args.rf_peak_uv <= 0:
         parser.error("--rf-peak-uv must be positive and finite")
     rf_peak = args.rf_peak_uv * 1e-6
-    cli = os.environ.get("KICAD_CLI") or (
-        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-        if sys.platform == "darwin" else "kicad-cli"
-    )
-    version = subprocess.check_output([cli, "version"], text=True).strip()
-    if version != KI_CAD:
-        raise ValueError(f"Expected KiCad {KI_CAD}, got {version}. Set KICAD_CLI explicitly.")
+    version = kicad_version()
     if not (ngspice := shutil.which("ngspice")):
         raise ValueError("Install standalone ngspice and make it available on PATH.")
 
@@ -147,18 +140,8 @@ def main():
     build.mkdir(exist_ok=True)
     output = Path(mkdtemp(prefix="receiver-sim-", dir=build))
     print(f"Receiver simulation output: {output}", flush=True)
-    # Keep native exporter diagnostics visible as evidence while applying the
-    # same narrow Fontconfig waiver as the repository's spice-check.
     export = output / "reference.cir"
-    result = subprocess.run(
-        [cli, "sch", "export", "netlist", "--format", "spice", "-o", export,
-         PROJECT / "SignalSnagger.kicad_sch"],
-        capture_output=True, text=True, check=True,
-    )
-    (output / "export.log").write_text(result.stderr, encoding="utf-8")
-    if any(line and not line.startswith("Fontconfig warning:")
-           for line in result.stderr.splitlines()):
-        raise RuntimeError(f"KiCad export emitted a diagnostic, see {output / 'export.log'}")
+    export_netlist(export)
     exported_lines = export.read_text(encoding="utf-8").splitlines()
     shutil.copyfile(PROJECT / "spice/signalsnagger-stage1.lib", output / "signalsnagger-stage1.lib")
 

@@ -1,7 +1,7 @@
 # Stage 1 receiver SPICE review guide
 
 This guide is for an independent engineering review of the nominal receiver
-models on branch `codex/spice-model-stage1`.  Stage 1 should establish correct
+models on `Development1`.  Stage 1 should establish correct
 model assignment, pin mapping, and plausible nominal behavior from the RF path
 through the audio path.  It must not be treated as a hardware-correlated
 receiver-performance prediction.
@@ -12,13 +12,13 @@ From a fresh clone, or from an existing clean checkout:
 
 ```sh
 git fetch origin
-git switch --create codex/spice-model-stage1 --track origin/codex/spice-model-stage1
+git switch Development1
+git merge --ff-only origin/Development1
 git status --short --branch
 git rev-parse HEAD
 ```
 
-If the local branch already exists, use `git switch codex/spice-model-stage1`
-and `git pull --ff-only`.  Record the reviewed commit from `git rev-parse HEAD`
+Record the reviewed commit from `git rev-parse HEAD`
 with the findings so the review can be tied to an exact revision.
 
 KiCad 9 with `kicad-cli` is required for the focused check.  ngspice is useful
@@ -32,21 +32,21 @@ Run these commands from the repository root:
 
 ```sh
 just --list
-just spice-check
+just kicad-check
 just check
 ```
 
 `just spice-check` exports the hierarchical schematic as a SPICE netlist and
-verifies the repository-local model assignments for 20 receiver-path
-references.  The expected result currently also reports 63 unrelated
+verifies the repository-local model assignments for 21 receiver-path
+references.  The expected result currently also reports 66 unrelated
 connector, mechanical, and other non-path placeholders.  Those placeholders
 are expected in Stage 1 and mean that the exported full schematic is not yet a
 standalone end-to-end simulation deck.
 
-On macOS, the focused check narrowly waives KiCad/Homebrew Fontconfig warnings
-during non-rendering export.  Report any other warning or error.  If the AVR
-toolchain is unavailable, report `just check` as not performed rather than as a
-SPICE failure; `just spice-check` is the blocking focused check for this review.
+Run `just spice-regression` for the nominal LM386 and AVR hold tests.
+The [KiCad warning policy](../KiCad/SignalSnagger/README.md) applies only
+to known design findings. Export diagnostics fail verification.
+Record skipped checks and their blockers.
 
 ## Review the implementation
 
