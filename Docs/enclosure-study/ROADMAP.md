@@ -15,9 +15,9 @@ Robert's December 2026 print trials showed that removing long supports scarred b
 
 **Design review only.** All six 2V projects sliced on the MK3 preset with a 0.4 mm nozzle. Jerry's [2S screenshots](rod-receiver-2V.md#lessons-from-the-2s-handoff) show that preset, while earlier G-code specified MK3S and 0.4 mm. Confirm the installed hardware before selecting either set for a print.
 
-[Preliminary results and preview](../../output/rod-receiver/studies/2V-MK3-review/README.md) · [Review package](../../output/rod-receiver/studies/2V-MK3-review/SignalSnagger-2V-MK3-0.4-REVIEW.zip) · [Per-job measurements](../../output/rod-receiver/studies/2V-MK3-review/MK3-slice-results.csv)
+[Preliminary results and preview](../../FreeCAD/rod-antenna/studies/2V-MK3-review/README.md) · [Review package](../../FreeCAD/rod-antenna/studies/2V-MK3-review/SignalSnagger-2V-MK3-0.4-REVIEW.zip) · [Per-job measurements](../../FreeCAD/rod-antenna/studies/2V-MK3-review/MK3-slice-results.csv)
 
-- [x] Prepare separate MK3 projects for the rear, front, door, wheel, button (two copies) and clamp. Retain the [MK3S reference](../../output/rod-receiver/2V/Print/) and keep the support experiments separate.
+- [x] Prepare separate MK3 projects for the rear, front, door, wheel, button (two copies) and clamp. Retain the [MK3S reference](../../FreeCAD/rod-antenna/2V/Print/) and keep the support experiments separate.
 - [x] Reopen all six projects from the ZIP in PrusaSlicer 2.9.8. The rear fits with its battery rim down and long axis along X. All four PCB seat gaps match the 1.640 mm reference. Two blockers per shell kept support out of all four drains.
 - [x] Verify the review ZIP contents and checksums. Include the assembly, drawings, reference PDFs, MK3 settings, preview, results and checklist with outstanding items flagged.
 - [ ] Confirm Jerry's printer model, nozzle, usable travel, build sheet, PETG and slicer version. Compare his saved rear project if available. Check the board layout, sense switches, encoder bushing and shaft against the [2V design](rod-receiver-2V.md#lessons-from-the-2s-handoff).
@@ -26,17 +26,17 @@ Robert's December 2026 print trials showed that removing long supports scarred b
 
 ## 80m rod receiver · Reduce rear chassis support material
 
-**Status — Slicer comparison complete. Physical trials pending.** Keep the [matched 2V print set](../../output/rod-receiver/README.md) as the reference. The goal is to reduce PETG and cleanup time per usable rear while preserving fit, surface quality and reliable printing.
+**Status — Slicer comparison complete. Physical trials pending.** Keep the [matched 2V print set](../../FreeCAD/rod-antenna/README.md) as the reference. The goal is to reduce PETG and cleanup time per usable rear while preserving fit, surface quality and reliable printing.
 
-[Findings and toolpath illustration](../../output/rod-receiver/studies/2V-rear-support/README.md) · [All 64 setups](../../output/rod-receiver/studies/2V-rear-support/Rear-2V-Slice-Comparison.csv) · [Industrial design record](rod-receiver-2V.md)
+[Findings and toolpath illustration](../../FreeCAD/rod-antenna/studies/2V-rear-support/README.md) · [All 64 setups](../../FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Slice-Comparison.csv) · [Industrial design record](rod-receiver-2V.md)
 
 ### Trial order
 
 - [x] Compare orientations and support settings in PrusaSlicer. Save the three alternative projects, check the two rear drain blockers and compare chassis toolpaths.
-- [ ] **Establish a reference with run 1.** Use the [specified flat rear](../../output/rod-receiver/2V/Print/01-Integrated-rear.3mf) and [2V front](../../output/rod-receiver/2V/Print/02-Combined-front.3mf). Record actual material, time, cleanup, underside finish and fit. Use a documented reference print if one is available.
-- [ ] **Try [run 2, flat Snug at 5 mm](../../output/rod-receiver/studies/2V-rear-support/Rear-2V-Flat-Snug-5mm.3mf) first.** Check whether the estimated 13.41 g and 47 minutes saved per rear survive cleanup and inspection. If the underside sags, try 4 mm Snug spacing (run 11) with the sheath and interface unchanged.
-- [ ] **Evaluate [run 4, jack raised 25° with three towers](../../output/rod-receiver/studies/2V-rear-support/Rear-2V-Tilt25-Three-Supports-Preview.3mf).** Confirm the 10 mm brim, all three towers and clear drains in Preview. Watch for lifting, tower movement and rocking during a monitored trial. Inspect the boss faces, seam and visible surfaces for layer steps. Estimated saving is 24.14 g of total PETG per rear, with about 17 minutes added.
-- [ ] **Review the lighter tilted options if run 4 is stable.** Compare [run 3, original Grid supports](../../output/rod-receiver/studies/2V-rear-support/Rear-2V-Tilt25-Grid-Preview.3mf) and the smaller support layouts in runs 22–23. Check the long unsupported span before printing. Skip the automatic Snug layouts that leave the raised grip unsupported. Record any reason to stop here.
+- [ ] **Establish a reference with run 1.** Use the [specified flat rear](../../FreeCAD/rod-antenna/2V/Print/01-Integrated-rear.3mf) and [2V front](../../FreeCAD/rod-antenna/2V/Print/02-Combined-front.3mf). Record actual material, time, cleanup, underside finish and fit. Use a documented reference print if one is available.
+- [ ] **Try [run 2, flat Snug at 5 mm](../../FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Flat-Snug-5mm.3mf) first.** Check whether the estimated 13.41 g and 47 minutes saved per rear survive cleanup and inspection. If the underside sags, try 4 mm Snug spacing (run 11) with the sheath and interface unchanged.
+- [ ] **Evaluate [run 4, jack raised 25° with three towers](../../FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Tilt25-Three-Supports-Preview.3mf).** Confirm the 10 mm brim, all three towers and clear drains in Preview. Watch for lifting, tower movement and rocking during a monitored trial. Inspect the boss faces, seam and visible surfaces for layer steps. Estimated saving is 24.14 g of total PETG per rear, with about 17 minutes added.
+- [ ] **Review the lighter tilted options if run 4 is stable.** Compare [run 3, original Grid supports](../../FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Tilt25-Grid-Preview.3mf) and the smaller support layouts in runs 22–23. Check the long unsupported span before printing. Skip the automatic Snug layouts that leave the raised grip unsupported. Record any reason to stop here.
 - [ ] **Select or retain a profile.** Repeat the preferred setup to check consistency. Compare material and labor per acceptable part, including failed prints. Record the decision below. If a trial replaces the reference, update the rear 3MF, slice specifications, job totals, print sequence, design record and checksums together. Otherwise retain the current 2V files and record why.
 
 ### Checks for each physical trial
@@ -55,4 +55,4 @@ Add one row per attempt. Link measurement notes or photographs for the four seat
 | --- | --- | --- | --- | --- |
 | Pending | — | — | — | No physical results recorded |
 
-**Decision pending.** The flat 5 mm Snug project is the first alternative to test. The [2V slice specifications](../../output/rod-receiver/2V/SignalSnagger-2V-Slice-Specifications.pdf) remain in effect.
+**Decision pending.** The flat 5 mm Snug project is the first alternative to test. The [2V slice specifications](../../FreeCAD/rod-antenna/2V/SignalSnagger-2V-Slice-Specifications.pdf) remain in effect.

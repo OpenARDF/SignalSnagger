@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · 2V rod and shield clearances</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+</style>
+</head>
+<body>
+<div id="rod-section-2v">
+  <style>
+    #rod-section-2v { --foil:color-mix(in srgb,var(--viz-series-2) 86%,var(--foreground)); --coil:var(--viz-series-1); --line:color-mix(in srgb,var(--foreground) 65%,var(--background)); font-variant-numeric:tabular-nums }
+    #rod-section-2v .pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:14px 0 6px}
+    #rod-section-2v .pair>div {min-width:0;text-align:center}
+    #rod-section-2v svg {display:block;width:100%}
+    #rod-section-2v .caption {font-weight:500}
+    #rod-section-2v .swatch {display:inline-block;width:18px;height:4px;margin:0 5px 3px 0}
+    #rod-section-2v .adjust {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,242px),1fr));gap:12px;align-items:center}
+  </style>
+  <h3>SignalSnagger · Across the winding</h3>
+  <div class="viz-row text-small" style="margin-top:6px">
+    <span><i class="swatch" style="background:var(--foil)"></i>Copper shield</span>
+    <span><i class="swatch" style="background:var(--coil)"></i>Winding envelope</span>
+    <span>Dimensions in mm</span>
+  </div>
+  <div class="pair">
+    <div>
+      <div class="caption">2V model</div>
+      <svg role="img" aria-label="Section 12 mm from the winding center. The shield covers the bottom and far wall. The top and grip side are open."></svg>
+    </div>
+    <div>
+      <div class="caption">Trial wrap with a top slit</div>
+      <svg role="img" aria-label="A possible wrap on the same rectangular outline. Diagonal distances from the winding to the corners range from 4.41 to 4.70 mm."></svg>
+    </div>
+  </div>
+  <div class="adjust">
+    <label class="form-label">Trial slit width · <output id="trial-width">3.0 mm</output>
+      <input class="form-range" type="range" min="0.5" max="10" step="0.5" value="3" aria-label="Trial slit width in millimeters">
+    </label>
+    <div aria-live="polite">
+      <div class="text-small">Ideal flat screen · 1.6 mm behind slit center</div>
+      <span id="field-fraction">13.5%</span> of external electric field
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById("rod-section-2v");
+  const svgs=root.querySelectorAll("svg"), slider=root.querySelector("input");
+  const ink="var(--foreground)", line="var(--line)", coil="var(--coil)", foil="var(--foil)";
+  function section(svg,trial,gap) {
+    const width=svg.clientWidth;
+    if(width<1) return;
+    const k=Math.min(11.7,(width-107)/15.299),cx=width/2+.148*k,cy=48+8.6*k;
+    const x0=cx-7.7975*k,x1=cx+7.5015*k,y0=48,y1=cy+8.7165*k;
+    const height=Math.ceil(y1+32);
+    svg.setAttribute("viewBox",[0,0,width,height].join(" "));
+    svg.setAttribute("height",height);
+    svg.replaceChildren();
+    function put(tag,attrs,s) {
+      const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const key in attrs) el.setAttribute(key,attrs[key]);
+      if(s!==undefined) el.textContent=s;
+      svg.appendChild(el);
+    }
+    function path(d,stroke=line,w=1,dash="none") {
+      put("path",{d,stroke,fill:"none","stroke-width":w,"stroke-dasharray":dash,"stroke-linejoin":"round"});
+    }
+    function label(x,y,s,a="middle",size=13) {
+      put("text",{x,y,fill:ink,"font-size":size,"text-anchor":a},s);
+    }
+    function bracket(l,r,s) {
+      path("M"+l+" 42V23 M"+r+" 42V23 M"+l+" 28H"+r);
+      label((l+r)/2,18,s);
+    }
+    put("circle",{cx,cy,r:7*k,fill:coil});
+    put("circle",{cx,cy,r:6.4*k,fill:"color-mix(in srgb,var(--foreground) 10%,var(--background))",stroke:line,"stroke-width":0.8});
+    label(cx,cy-2,"Ferrite");
+    label(cx,cy+16,"Ø12.8", "middle",12);
+    if(trial){
+      const l=cx-k*gap/2,r=cx+k*gap/2;
+      path("M"+l+" "+y0+"H"+x0+"V"+y1+"H"+x1+"V"+y0+"H"+r,foil,3.8);
+      bracket(l,r,gap.toFixed(1)+" slit");
+      for(const [x,y] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){
+        const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy),sx=Math.sign(dx),sy=Math.sign(dy);
+        const px=cx+dx*(7*k+1)/d,py=cy+dy*(7*k+1)/d;
+        path("M"+px+" "+py+"L"+(x-3*sx)+" "+(y-3*sy)+" M"+(x+3*sx)+" "+(y+3*sy)+"l"+(5*sx)+" "+(5*sy));
+        label(x+10*sx,y+10*sy+4,(d/k-7).toFixed(2),sx<0?"end":"start");
+      }
+      path("M"+cx+" "+(y0-1)+"V"+(cy-7*k),line,1.2,"2 2");
+      label(cx+5,y0+0.8*k+4,"1.6","start",12);
+    } else {
+      path("M"+x0+" "+y1+"H"+x1+"V"+y0,foil,3.8);
+      path("M"+x0+" "+(y1-3)+"V"+y0+"H"+(x1-3),line,1,"4 5");
+      bracket(x0,x1,"15.3 open top");
+      label(x0-8,cy-3,"Open","end",12);
+      label(x0-8,cy+12,"to grip","end",12);
+      label((x0+x1)/2,y1+21,"46 mm side cutout along rod","middle",12);
+    }
+  }
+  function draw(){
+    const g=Number(slider.value),f=50*(1-1.6/Math.hypot(1.6,g/2));
+    root.querySelector("#trial-width").textContent=g.toFixed(1)+" mm";
+    root.querySelector("#field-fraction").textContent=f.toFixed(1)+"%";
+    section(svgs[0],false,g);
+    section(svgs[1],true,g);
+  }
+  function restore(state){
+    const val=state?.modelContent?.trialSlitMm;
+    slider.value=Number.isFinite(val)&&val>=0.5&&val<=10?val:3;
+    draw();
+  }
+  restore(window.openai?.widgetState);
+  new ResizeObserver(draw).observe(root.querySelector(".pair"));
+  slider.addEventListener("input",draw);
+  slider.addEventListener("change",()=>window.openai?.setWidgetState?.({modelContent:{trialSlitMm:Number(slider.value)},privateContent:null}).catch(()=>{}));
+  window.addEventListener("openai:set_globals",e=>{
+    if(e.detail?.globals&&"widgetState" in e.detail.globals) restore(e.detail.globals.widgetState);
+  });
+})();
+</script>
+</body>
+</html>

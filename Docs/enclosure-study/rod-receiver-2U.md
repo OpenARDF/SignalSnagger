@@ -1,6 +1,6 @@
 # SignalSnagger 80m rod receiver | Industrial design record 2U
 
-> **Historical design.** The [2V prototype](../../output/rod-receiver/README.md) supersedes this two-drain layout. Use both 2V case halves together.
+> **Historical design.** The [2V prototype](../../FreeCAD/rod-antenna/README.md) supersedes this two-drain layout. Use both 2V case halves together.
 
 ## Rain protection and drainage
 
