@@ -1,6 +1,6 @@
 # SignalSnagger Rev 0.4 enclosure study
 
-For the **80m rod receiver**, start with the [2V files and prototype checks](../../output/rod-receiver/README.md) or read the [industrial design record](rod-receiver-2V.md). The rod and loop receivers use different shells, wheels and print profiles.
+For the **80m rod receiver**, start with the [2W and 2V designs, shield study and prototype checks](../../FreeCAD/rod-antenna/README.md) or read the [industrial design record](rod-receiver-2V.md). The rod and loop receivers use different shells, wheels and print profiles.
 
 ## Square-loop options
 

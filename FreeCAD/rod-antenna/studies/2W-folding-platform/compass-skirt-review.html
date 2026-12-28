@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · Compass skirt clearances</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+</style>
+</head>
+<body>
+<div id="ss-skirt-comparison">
+<style>
+#ss-skirt-comparison{--ink:var(--foreground);--bg:var(--background);--line:color-mix(in srgb,var(--ink) 62%,var(--bg));--body:color-mix(in srgb,var(--ink) 6%,var(--bg));--edge:color-mix(in srgb,var(--ink) 16%,var(--bg));--arm:var(--viz-series-1);--trim:var(--viz-series-2);--glass:var(--viz-series-3);--deck:color-mix(in srgb,var(--arm) 14%,var(--bg));--lug:color-mix(in srgb,var(--arm) 35%,var(--bg));--lip:color-mix(in srgb,var(--trim) 32%,var(--bg));color:var(--ink)}
+#ss-skirt-comparison .profile{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+#ss-skirt-comparison figure{flex:1 1 265px;min-width:0;margin:0}
+#ss-skirt-comparison svg{width:100%;display:block;margin:6px 0}
+#ss-skirt-comparison svg *{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#ss-skirt-comparison .sw{width:13px;height:8px;display:inline-block;margin-right:5px}
+#ss-skirt-comparison .key{display:flex;flex-wrap:wrap;gap:6px 16px}
+#ss-skirt-comparison .modes{margin-top:12px}
+#ss-skirt-comparison figcaption{min-height:1.5em}
+</style>
+<h3>Compass mounting and splash protection</h3>
+<div class="text-small text-muted">Profile and plan studies · dimensions in mm</div>
+<div class="modes">
+<div class="viz-controls" role="group" aria-label="Compare receiver positions">
+<button type="button" class="btn" data-mode="use" aria-pressed="true">Side view</button>
+<button type="button" class="btn" data-mode="top" aria-pressed="false">Mounting face</button>
+<button type="button" class="btn" data-mode="long" aria-pressed="false">Folded at 64</button>
+<button type="button" class="btn" data-mode="end" aria-pressed="false">Jack end</button>
+</div>
+</div>
+<div class="profile">
+<figure><h3>2W draft</h3><div class="text-small text-muted">Current hinge and carriage</div><svg role="img" aria-label="Current receiver"></svg><figcaption class="text-small tabular-nums"></figcaption></figure>
+<figure><h3>Flat platform concept</h3><div class="text-small text-muted">10 mm skirt · hinge 10 mm lower</div><svg role="img" aria-label="Proposed receiver"></svg><figcaption class="text-small tabular-nums"></figcaption></figure>
+</div>
+<div class="key text-small" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ss-skirt-comparison'),buttons=[...root.querySelectorAll('button')],figs=[...root.querySelectorAll('figure')];
+const bg='var(--bg)',ink='var(--ink)',stroke='var(--line)',body='var(--body)',edge='var(--edge)',arm='var(--arm)',lug='var(--lug)',deck='var(--deck)',newEdge='var(--trim)',lip='var(--lip)',glass='var(--glass)',warn='var(--red)';
+let mode='use';
+function render(fig,idx){
+ const svg=fig.querySelector('svg'),w=Math.max(230,Math.floor(fig.getBoundingClientRect().width)),top=mode==='top',side=mode!=='end'&&!top,open=mode==='use';
+ const scale=side?Math.min(3.35,(w-12)/(open?130:93)):top?Math.min(3.6,(w-12)/76):Math.min(5.3,(w-12)/60);
+ const h=side?Math.ceil(116*scale+10):top?Math.ceil(105*scale+8):Math.ceil(49*scale+10);
+ const tx=w/2-(side?(open?36:12):0)*scale,ty=side?27*scale:top?17*scale:34*scale+4;
+ let draw='',labels='',caption='';
+ function path(points,fill=bg,color=stroke,weight=1,closed=true,dash=''){
+  draw+='<path d="M'+points.map(q=>q.join(' ')).join('L')+(closed?'Z':'')+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'"/>';
+ }
+ const line=(pts,color=stroke,lw=1,d='')=>path(pts,'none',color,lw,false,d);
+ const box=(x,y,a,b,f,c=stroke,sw=1)=>path([[x,y],[a,y],[a,b],[x,b]],f,c,sw);
+ function disk(x,y,r,f,c=stroke,sw=1){draw+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'"/>'}
+ function word(x,y,s,anchor='start',sz=12){labels+='<text text-anchor="'+anchor+'" x="'+(tx+x*scale)+'" y="'+(ty+y*scale+4)+'" font-size="'+sz+'" fill="'+ink+'">'+s+'</text>'}
+ const p=64+10*idx;
+ if(top){
+  box(-25.4,-14,25.4,-6.8,body);
+  box(-20.25,-3.85,20.25,3.85,edge);
+  for(const k of [-1,1]){
+   box(k*20.8,-6.8,k*24.8,11.52,lug,arm);
+   box(k*24.8,-2.7,k*27.3,2.7,edge);
+  }
+  word(0,-10.4,'Receiver','middle');
+  if(idx){
+   box(-6,3.85,6,13,lug,arm);
+   path([[-19.7,12.5],[19.7,12.5],[19.7,16.35],[25.6,16.35],[25.6,78],[23.6,80],[-23.6,80],[-25.6,78],[-25.6,16.35],[-19.7,16.35]],deck,arm);
+   box(-12,18,12,70,edge,stroke);
+   for(let t=19;t<70;t+=1.4)line([[-11,t],[11,t]],stroke,.55);
+   for(let u of [31.2,42.2,57.2])for(let sign of [-1,1])line([[sign*25.6,u],[sign*27.2,u]],ink,1.45);
+   draw+='<circle cx="0" cy="42.2" r="30" fill="none" stroke="'+stroke+'" stroke-width="1.4" stroke-dasharray="4 4"/>';
+   word(0,76,'Ø60 outline','middle');
+   caption='Flat 51.2 × 67.5 mounting face · hook-and-loop strip.';
+  }else{
+   path([[-20.25,3.85],[20.25,3.85],[20.25,17.5],[25.6,17.5],[25.6,60],[23.6,62],[-23.6,62],[-25.6,60],[-25.6,17.5],[-20.25,17.5]],deck,arm);
+   disk(11.25,7.5,1.43,bg);
+   path([[-15,19.7],[15,19.7],[21.95,35.2],[21.95,69],[18,73],[-18,73],[-21.95,69],[-21.95,35.2]],deck,arm);
+   for(const sign of [-1,1])box(sign*22.25,17.5,sign*25.6,60,lug,arm);
+   disk(0,42.2,20.32,edge,arm);word(0,42.2,'Ø40.64','middle');
+   caption='Round pocket and raised guide rails.';
+  }
+ }else if(side){
+  path([[-9,-21],[-9,66],[-6.5,69.9],[8.5,69.9],[11.63,66],[11.63,55.68],[9.64,53.69],[9.64,18.89],[11.63,16.9],[11.63,-21]],body);
+  line([[-1,-21],[-1,69.8]],stroke,.65);
+  box(11.63,-21,13.83,-15,edge);
+  box(13.83,-21,26.43,-11.54,edge);
+  for(let n=15;n<26;n+=2)line([[n,-13.5],[n,-11.54]],stroke,.8);
+  line([[26.5,-16],[32,-16]]);
+  word(34,-16,'Wheel');
+  box(8.56,14.19,9.51,58.39,deck,glass);
+  box(6.3,21.47,7.75,51.25,glass,glass);
+  line([[6.3,30],[-12,30]],glass);word(-14,30,'LCD','end');
+  box(9.7,46.2,11.85,49.2,lip,stroke);
+  box(-.87,55.1,4.75,69.09,edge);box(.55,62.8,3.85,69.9,bg);
+  if(idx){
+   path([[-9,64],[-9,79.9],[-7,79.9],[-7,69.9],[-6.5,69.9],[-9,66]],lip,newEdge,1.2);
+   path([[11.63,65],[11.63,79.9],[9.63,79.9],[9.63,69.9],[8.5,69.9],[11.63,66]],lip,newEdge,1.2);
+   line([[-7,79.9],[9.63,79.9]],newEdge,1,'3 3');
+  }
+  for(const x of [-4,6.2])box(x-1,66.7,x+1,69.9,bg,stroke,.8);
+  line([[-7,69.9],[-14,69.9]],stroke,.7);
+  if(idx){
+   line([[-9,79.9],[-14,79.9]],newEdge);
+   line([[-13,69.9],[-13,79.9]],newEdge);
+   word(-15,74.9,'10','end');
+  }
+  const u=(a,b)=>open?[18.439+a,p+b]:[18.439+b,p-a];
+  const block=(a,b,c,d,f,col=arm)=>path([u(a,b),u(c,b),u(c,d),u(a,d)],f,col);
+  const travel=open?15:30, center=27.2+travel;
+  if(idx){
+   path([u(0,1),u(4,0),u(15,8.25),u(15,11.25),u(8,11.25),u(0,5.4)],lug,arm);
+   block(12.5,8.25,80,11.25,deck);
+   block(18,7.35,70,8.25,edge,stroke);
+   block(center-12,6.25,center+12,8.25,edge,stroke);
+   block(center-20,-3.75,center+20,6.25,bg,stroke);
+  }else{
+   block(0,2.9,62,5.4,lug);
+   block(4.7+travel,-4.2,58+travel,2.55,deck);
+   block(7.2+travel,-3.95,47.2+travel,1.25,bg);
+   block(17.5,2.55,60,3.6,lug);
+   block(5,5.8,58.6,9.8,deck);
+   block(16.3,5.8,23.8,9.8,lug);
+  }
+  if(open){
+   line([[18.44+travel+27.2,p-4.22],[18.44+travel+27.2,p-17]],arm);
+   word(18.44+travel+27.2,p-21,'Compass','middle');
+  }
+  path([[10.6,p-11.5],[28.4,p-11.5],[29.96,p-9.94],[29.96,p+9.94],[28.4,p+11.5],[15.2,p+11.5],[11.63,p+8.5]],lug,arm);
+  disk(18.439,p,2.8,edge,stroke);
+  for(let k of [-1,1]){
+   disk(26.239,p+7.8*k,1.96,bg,arm);
+   if(k===(open?1:-1))disk(26.239,p+7.8*k,1.38,arm,arm);
+  }
+  if(open){
+   line([[11.63,55.68],[38,55.68]],glass,1.4,'4 3');
+   line([[29.96,p-11.5],[38,p-11.5]],arm,1.25);
+   line([[36,55.68],[36,p-11.5]],ink,1);
+   word(39,(p-11.5+55.68)/2,idx?'6.8':'3.2');
+   caption=idx?'Hinge clears the window edge by 6.8 mm.':'Hinge overlaps the window edge by 3.2 mm in profile.';
+  }else{
+   if(!idx){
+    box(14.24,-21,20.99,-11.54,'color-mix(in srgb,var(--red) 42%,var(--background))',warn);
+    line([[19,-12],[34,-3]],warn,1.5);word(35,-3,'Clash');
+   }else{
+    line([[24.69,-3.2],[34,-3.2],[34,-11.54],[26.43,-11.54]],arm);
+    word(36,-7,'8.34');
+   }
+   caption=idx?'Ø40 × 10 compass on 2 mm fastener · 8.34 mm axial gap from dial to wheel.':'Wheel collision · overlaid for comparison only.';
+  }
+ }else{
+  function rim(wide,a,b,r,f,c,sw){
+   draw+='<rect x="'+(-wide)+'" y="'+a+'" width="'+2*wide+'" height="'+(b-a)+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'"/>';
+  }
+  rim(25.4,-11.63,9.09,4.2,idx?lip:edge,idx?newEdge:stroke,1.2);
+  rim(23.4,-9.63,7.09,2.4,body,idx?newEdge:stroke,1);
+  if(idx)box(-7,7.1,7,9.1,bg,'none');
+  line([[-23.3,.95],[23.3,.95]],stroke,.7);
+  for(const sign of [-1,1]){
+   for(const z of [-6.2,4])disk(21.1*sign,z,1,bg,glass,1.8);
+   box(sign*20.8,-29.96,sign*24.8,-11.3,lug,arm);
+   box(sign*4.6,-26.4,sign*8.1,-11.63,deck,arm);
+  }
+  disk(0,-2.2,3.45,bg);disk(0,-2.2,2.5,edge);disk(0,-2.2,1.8,bg);
+  word(0,-20,'Front','middle');word(0,12,'Rear','middle');
+  caption=idx?'Open underside · rear relief for plug access.':'Four exposed outlets around the jack.';
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);
+ svg.innerHTML='<g transform="translate('+tx+' '+ty+') scale('+scale+')">'+draw+'</g>'+labels;
+ svg.setAttribute('aria-label',(idx?'Skirt study. ':'Current model. ')+caption);
+ fig.querySelector('figcaption').textContent=caption;
+}
+function show(key,save){
+ mode=buttons.some(b=>b.dataset.mode===key)?key:'use';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ figs.forEach(render);
+ const end=mode==='end';
+ const keys=mode==='top'?[[arm,'Platform'],[stroke,'Hook-and-loop or recess']]:[[arm,end?'Hinge supports':'Tray and hinge'],[newEdge,'Proposed skirt'],[glass,end?'Drains · platform removed':'LCD and window']];
+ root.querySelector('.key').innerHTML=keys.map(([col,t])=>'<span><i class="sw" style="background:'+col+'"></i>'+t+'</span>').join('');
+ if(save)window.openai?.setWidgetState?.({modelContent:{view:mode},privateContent:null})?.catch(()=>{});
+}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.mode,true)));
+function restore(state){show(state?.modelContent?.view,false)}
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)});
+restore(window.openai?.widgetState);
+const observer=new ResizeObserver(()=>figs.forEach(render));figs.forEach(f=>observer.observe(f));
+})();
+</script>
+</body>
+</html>

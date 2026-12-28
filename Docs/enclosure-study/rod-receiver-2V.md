@@ -1,6 +1,6 @@
 # SignalSnagger 80m rod receiver | Industrial design record 2V
 
-[FreeCAD assembly](../../output/rod-receiver/2V/SignalSnagger-2V-Populated.FCStd) · [Slice specifications](../../output/rod-receiver/2V/SignalSnagger-2V-Slice-Specifications.pdf) · [Print sequence and study files](../../output/rod-receiver/README.md)
+[FreeCAD assembly](../../FreeCAD/rod-antenna/2V/SignalSnagger-2V-Populated.FCStd) · [Slice specifications](../../FreeCAD/rod-antenna/2V/SignalSnagger-2V-Slice-Specifications.pdf) · [Print sequence and study files](../../FreeCAD/rod-antenna/README.md)
 
 ## Rain protection and drainage
 
@@ -107,14 +107,14 @@ The December 20, 2026 review package included the 2S FreeCAD assembly and two PD
 | An earlier printed cover section left a gap of about 2 mm with the threaded encoder installed. A contact mark located the interference at the bore lip. Relieving it let the cover seat and the wheel turn and click. | Check the installed bushing height and diameter as well as the encoder body. The [2V cover and wheel](#wheel-and-splash-guards) still need a fit test with the chosen shaft and bushing. |
 | Photos of the older test board placed its sense switches roughly 15 mm closer to the jack than the openings in the earlier print. | Identify the board before judging the case. Keep the [Rev 0.4 switch locations](#captive-sense-buttons) for 2V and compare them with the physical board before printing a full set. |
 
-The [2V rear project](../../output/rod-receiver/2V/Print/01-Integrated-rear.3mf) already places the 212.17 mm length along X. Its [MK3S slice](../../output/rod-receiver/2V/Print/Slice-results.csv) spans 229.23 × 128.48 mm including skirt, brim and supports. It uses a 0.20 mm first layer, 0.10 mm subsequent layers, 20% infill, a 5 mm brim and automatic supports everywhere at a 20° threshold. Preserve the two drain blockers on each shell and recheck all four [PCB seat gaps](#board-and-copper) after changing profiles. Follow the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before delivery.
+The [2V rear project](../../FreeCAD/rod-antenna/2V/Print/01-Integrated-rear.3mf) already places the 212.17 mm length along X. Its [MK3S slice](../../FreeCAD/rod-antenna/2V/Print/Slice-results.csv) spans 229.23 × 128.48 mm including skirt, brim and supports. It uses a 0.20 mm first layer, 0.10 mm subsequent layers, 20% infill, a 5 mm brim and automatic supports everywhere at a 20° threshold. Preserve the two drain blockers on each shell and recheck all four [PCB seat gaps](#board-and-copper) after changing profiles. Follow the [enclosure print verification checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist) before delivery.
 
 ### Preliminary MK3 comparison
 
-The [2V MK3 study](../../output/rod-receiver/studies/2V-MK3-review/README.md) repeated the six MK3S jobs using the Original Prusa i3 MK3 preset and a 0.4 mm nozzle. PrusaSlicer 2.9.8 produced identical motion and extrusion commands with a different printer-model check. All four PCB seat gaps measured 1.640 mm in the slices. Support stayed out of the four drain bores. The [roadmap](ROADMAP.md) tracks printer identification, board and encoder fit, and physical trials. The MK3 package remains **design review only**.
+The [2V MK3 study](../../FreeCAD/rod-antenna/studies/2V-MK3-review/README.md) repeated the six MK3S jobs using the Original Prusa i3 MK3 preset and a 0.4 mm nozzle. PrusaSlicer 2.9.8 produced identical motion and extrusion commands with a different printer-model check. All four PCB seat gaps measured 1.640 mm in the slices. Support stayed out of the four drain bores. The [roadmap](ROADMAP.md) tracks printer identification, board and encoder fit, and physical trials. The MK3 package remains **design review only**.
 
 ### Rear chassis print orientation
-The [rear support study](../../output/rod-receiver/studies/2V-rear-support/README.md) compares the specified print with flat Snug supports and two 25° alternatives. The flat 5 mm trial preserves the shell toolpaths and saves an estimated 13.41 g per rear. The [enclosure roadmap](ROADMAP.md) tracks the physical checks needed before changing the slice specifications.
+The [rear support study](../../FreeCAD/rod-antenna/studies/2V-rear-support/README.md) compares the specified print with flat Snug supports and two 25° alternatives. The flat 5 mm trial preserves the shell toolpaths and saves an estimated 13.41 g per rear. The [enclosure roadmap](ROADMAP.md) tracks the physical checks needed before changing the slice specifications.
 
 ### Sideways tilt comparison
 Tilt-check.csv compares the 2U and 2V openings on each side of the PCB. At each bore-center Z, sample the inner wall across X at 0.01 mm spacing. At 15° of tilt, the uphill 2U opening sat about 10.42 mm above that section’s low point. At 30° it was about 20.3 mm high. At 10°, 15°, 20°, 30° and 45° either way, the downhill opening in each 2V pair spans the local low point.

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · 2V shield lead exits</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+</style>
+</head>
+<body>
+<div id="lap-2v-study">
+  <style>
+    #lap-2v-study {--cu:color-mix(in srgb,var(--orange) 78%,var(--foreground));--pet:color-mix(in srgb,var(--blue) 70%,var(--foreground));--pale:color-mix(in srgb,var(--pet) 24%,var(--background));--soft:color-mix(in srgb,var(--cu) 22%,var(--background));--lap:color-mix(in srgb,var(--cu) 61%,var(--background));--tick:color-mix(in srgb,var(--foreground) 70%,var(--background))}
+    #lap-2v-study svg{display:block;width:100%}
+    #lap-2v-study .key{display:inline-block;width:16px;height:9px;margin:0 5px 0 0}
+  </style>
+  <h3>2V shield · Lead exits facing the PCB</h3>
+  <div class="viz-controls" role="group" aria-label="Shield view" style="margin-block:12px 4px">
+    <button type="button" class="btn" aria-pressed="true">Lay in leads</button>
+    <button type="button" class="btn" aria-pressed="false">Closed</button>
+    <button type="button" class="btn" aria-pressed="false">Seam section</button>
+  </div>
+  <svg role="img"></svg>
+  <div class="viz-row text-small">
+    <span><i class="key" style="background:var(--soft);border:1px solid var(--cu)"></i>Copper</span>
+    <span><i class="key" style="background:var(--pale);border:1px solid var(--pet)"></i>PET</span>
+    <span id="lap-2v-detail" aria-live="polite"></span>
+  </div>
+</div>
+<script>
+(() => {
+ const root=document.getElementById("lap-2v-study"),svg=root.querySelector("svg"),buttons=root.querySelectorAll("button");
+ const ink="var(--foreground)",dim="var(--tick)",bg="var(--background)",copper="var(--cu)",pet="var(--pet)",soft="var(--soft)",pale="var(--pale)";
+ let view=0;
+ const add=(tag,attr,text)=>{
+   const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+   for(const [k,v] of Object.entries(attr)) e.setAttribute(k,v);
+   if(text!==undefined) e.textContent=text;
+   svg.appendChild(e);
+ };
+ const path=(d,stroke=dim,fill="none",sw=1,dash="none")=>add("path",{d,stroke,fill,"stroke-width":sw,"stroke-dasharray":dash,"stroke-linejoin":"round"});
+ const line=(a,b,c,d,col=dim,sw=1,dash="none")=>path("M"+a+" "+b+"L"+c+" "+d,col,"none",sw,dash);
+ const text=(x,y,t,sz=13,anchor="middle",weight=400)=>add("text",{x,y,"text-anchor":anchor,"font-size":sz,"font-weight":weight,fill:ink},t);
+ const rect=(x,y,w,h,col,border="none")=>add("rect",{x,y,width:w,height:h,fill:col,stroke:border});
+ const circle=(x,y,r,col)=>add("circle",{cx:x,cy:y,r,fill:col,stroke:bg,"stroke-width":1});
+ function render(){
+   const W=svg.clientWidth;if(!W)return;
+   const mid=W/2,small=W<460,fs=small?12:13;
+   const k=Math.min((W-16)/29.4,19);
+   const gap=view===0?5.9*k:0;
+   const T=55,B=T+8.5*k+gap,H=view===2?244:B+49;
+   svg.setAttribute("viewBox",[0,0,W,H].join(" "));
+   svg.setAttribute("height",H);
+   svg.replaceChildren();
+   const alt=["Matching U-notches in two spread edges, with the leads resting in the lower lip.","The three opposed notches enclose the lead bundles. Copper overlaps between openings.","Two copper layers face the winding. The inner flap carries PET between the copper layers."][view];
+   svg.setAttribute("aria-label",alt);
+   root.querySelector("#lap-2v-detail").textContent=["Edges spread for assembly · Middle of shield","2 mm copper overlap between openings","Section between exits · Layer thickness exaggerated"][view];
+   buttons.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===view)));
+   if(view===2){
+     const u=mid-23;
+     rect(u,76,16,146,pale,pet);rect(u+16,94,7,128,soft,copper);
+     rect(u+23,26,16,158,pale,pet);rect(u+39,26,7,140,soft,copper);
+     line(mid-7,94,mid+48,94,dim,1,"3 3");line(mid+23,166,mid+48,166,dim,1,"3 3");
+     line(mid+42,94,mid+42,166,copper,1.7);
+     text(mid+50,127,"2.0 mm",fs,"start",500);text(mid+50,144,"copper lap",fs,"start");
+     text(u-18,62,"Lower lip",fs,"end",500);text(u-18,79,"PCB side",fs,"end");
+     line(u-12,79,u+7,88,pet);
+     text(mid+39,43,"Top return",fs,"start",500);text(mid+39,59,"Rod side",fs,"start");
+     line(mid+33,48,mid+15,55,pet);
+     text(mid-40,177,"PET barrier",fs,"end",500);text(mid-40,194,"0.1905 mm",fs,"end");
+     line(mid-35,174,mid+9,151,pet,1.2);
+     return;
+   }
+   const L=mid-k*14.7,R=mid+k*14.7,top=T+4.25*k,bot=top+gap,X=x=>mid+k*x;
+   const ports=[[-9.2,0],[0,1],[9.2,0]];
+   function edge(isUpper,isCopper){
+     const off=isCopper?.5:0,s=isUpper?1:-1,base=isUpper?T:B,y=isUpper?top:bot,r=(1.5+off)*k,v=y+s*(1.5-off)*k;
+     let d="M"+L+" "+base+"V"+v;
+     for (const [x,h] of ports){
+       d+="H"+(X(x-h)-r)+"V"+y+"a"+r+" "+r+" 0 0 "+(isUpper?1:0)+" "+r+" "+(-s*r);
+       if(h)d+="h"+(2*h*k);
+       d+="a"+r+" "+r+" 0 0 "+(isUpper?1:0)+" "+r+" "+(s*r)+"V"+v;
+     }
+     d+="H"+R+"V"+base;
+     path(d,isCopper?copper:pet,isCopper?soft:pale,1.1);
+   }
+   edge(true,false);edge(true,true);edge(false,false);edge(false,true);
+   if(view===1){
+     for (const [a,b] of [[-14.7,-11.2],[-7.2,-3],[3,7.2],[11.2,14.7]])rect(X(a),bot-k,(b-a)*k,k*2,"var(--lap)");
+     for(const [x,h] of ports){
+       add("rect",{x:X(x-h-1.5),y:bot-1.5*k,width:(3+2*h)*k,height:3*k,rx:1.5*k,fill:bg,stroke:pet});
+     }
+   }else{
+     for (const x of [-5.1,5.1]){
+       let p=X(x),a=top+1.8*k,b=bot-1.8*k;
+       line(p,a,p,b,dim,1.4);path("M"+(p-5)+" "+(b-6)+"L"+p+" "+b+"l5 -6",dim,"none",1.4);
+     }
+   }
+   for(const [x,h] of ports){
+     text(X(x),18,x===0?"Input + ground":(x<0?"Left header":"Right header"),fs,"middle",500);
+     text(X(x),36,x===0?"5 × 3 mm":"Ø3 mm",fs);
+     line(X(x),41,X(x),T+4,dim);
+     if(!h) circle(X(x),bot,k,"var(--green)");
+     else{
+       circle(X(-.9),bot,.75*k,"var(--blue)");
+       circle(X(1.1),bot,.4*k,"var(--purple)");
+     }
+   }
+   text(mid,T+1.36*k+3,"Upper return",fs);
+   text(mid,B-1.36*k+4,"Lower lip",fs);
+   if(view===0){
+     text(mid,B+26,"9.2 mm from center to each outer exit",fs);
+   }else{
+     text(mid,B+26,"0.5 mm PET margin around each opening",fs);
+   }
+ }
+ function restore(q){const i=q?.privateContent?.panel;view=[0,1,2].includes(i)?i:0;render()}
+ buttons.forEach((e,i)=>e.addEventListener("click",()=>{
+   view=i;render();
+   window.openai?.setWidgetState?.({privateContent:{panel:i},modelContent:null}).catch(()=>{});
+ }));
+ restore(window.openai?.widgetState);
+ window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals&&"widgetState" in e.detail.globals)restore(e.detail.globals.widgetState)});
+ new ResizeObserver(render).observe(root);
+})();
+</script>
+</body>
+</html>
