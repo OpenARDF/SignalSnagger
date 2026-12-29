@@ -60,7 +60,7 @@ spice-check:
 kicad-regression:
     python3 ./scripts/test-kicad.py
 
-# Verify the nominal amplifier and sample-and-hold behavior.
+# Verify audio gain, ADC sample hold and the Q104 transfer curve.
 spice-regression:
     python3 ./scripts/test-spice.py
 
@@ -72,13 +72,17 @@ kicad-check: spice-check spice-regression
 kicad-release-check: spice-check spice-regression
     python3 ./scripts/kicad_check.py --release
 
-# Run the 0.4.7 RF-to-headphone case with standalone ngspice.
+# Run the 0.4.8 RF-to-headphone case with standalone ngspice.
 receiver-sim rf_peak_uv="10":
     python3 ./scripts/receiver-sim.py --rf-peak-uv "{{rf_peak_uv}}"
 
 # Verify the two I/Q recordings in a receiver-sim output directory.
 receiver-capture-check directory:
     python3 ./scripts/check-receiver-captures.py {{quote(directory)}}
+
+# Compare Q101 and Q104 bias and RF winding currents for the two sense builds.
+sense-sim:
+    python3 ./scripts/sense-sim.py
 
 # Compare I-channel coupling, input impedance and divider noise with the 0.4 baseline.
 adc-bias-check:

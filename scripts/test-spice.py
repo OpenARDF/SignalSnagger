@@ -1,4 +1,4 @@
-"""Small-signal LM386 gain and AVR sample-and-hold checks with ngspice."""
+"""LM386 gain, AVR sample hold and sense JFET transfer checks with ngspice."""
 
 from math import isclose, sqrt
 from pathlib import Path
@@ -73,3 +73,31 @@ for begin, end, code in [(1, 22, 512), (23, 45, 512), (46, 66, 818)]:
         raise SystemExit(f"FAIL expected code {code} throughout {begin}–{end} us, "
                          f"observed {min(codes, default=None)} to {max(codes, default=None)}")
 print("PASS AVR DAC code held between samples")
+
+# Exercise the JFET at onsemi's IDSS and forward transfer admittance
+# test points. A swapped gate and source can still yield a converged deck.
+circuit = f"""Q104 DC transfer at VDS = 10 V
+.include "{LIBRARY}"
+Vds d 0 10
+Vgs g 0 0
+Xfet d g 0 SS_SMMBFJ310LT3G
+.control
+dc Vgs -4 0 0.01
+let idrain = -i(Vds)
+wrdata samples.txt idrain
+.endc
+.end
+"""
+transfer = simulate(circuit)
+gate, idss = transfer[-1]
+if not isclose(gate, 0, abs_tol=1e-9) or not 0.024 <= idss <= 0.060:
+    raise SystemExit(f"FAIL Q104 IDSS {idss}")
+for (v1, i1), (v2, i2) in zip(transfer, transfer[1:]):
+    if i1 <= 0.010 < i2:
+        gm = (i2 - i1) / (v2 - v1)
+        if not 0.008 <= gm <= 0.018:
+            raise SystemExit(f"FAIL Q104 transconductance {gm}")
+        print(f"PASS Q104 IDSS {idss * 1000:.2f} mA, slope at 10 mA {gm * 1000:.2f} mS")
+        break
+else:
+    raise SystemExit("FAIL Q104 sweep missed 10 mA")

@@ -1,4 +1,4 @@
-# SignalSnagger hardware 0.4.7
+# SignalSnagger hardware 0.4.8
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -120,11 +120,29 @@ mask openings. Dimensions below are in mm.
 | U202 | Rectangular 1.40 × 0.30 MSOP pads on 4.40 row centers with 0.07 mask expansion and clearance. |
 | U302, U901, U304, U902 | The TS912 uses 1.55 × 0.60 pads on 5.40 row centers. The LM386 uses 1.75 × 0.60 pads on 5.15 row centers. |
 
-**[Confirm Q104 before ordering](https://github.com/OpenARDF/SignalSnagger/issues/82).**
-The schematic shows MBFJ310 on a BF545B JFET symbol with source, drain
-and gate on pads 1, 2 and 3. The old PCB-only SMMBT2222ALT1G purchasing
-fields belonged to the NPN parts and have been removed from Q104.
-The sense path bypassed by the conducted simulation still needs a bench test.
+## Sense amplifier options in 0.4.8
+
+**Fit exactly one transistor.** Fit Q101 (SMMBT2222ALT1G) for the BJT
+build or Q104 (SMMBFJ310LT3G) for the JFET build. Keep both footprints.
+The unfiltered BOM and placement exports include both positions. Select
+the same build in both files before assembly. No default has been set.
+
+Q104 uses the onsemi **SMMBFJ310LT3G** in SOT-23, case 318 style 10.
+See the [ordering table and pin diagram](https://www.onsemi.com/download/data-sheet/pdf/mmbfj309lt1-d.pdf)
+and [DigiKey cut tape SMMBFJ310LT3GOSCT-ND](https://www.digikey.com/en/products/detail/onsemi/SMMBFJ310LT3G/3062748).
+The old BF545B symbol reversed the drain and source names. The standard
+KiCad 9 symbol `Device:Q_NJFET_DSG` matches the existing routing.
+
+| Q104 pad | Terminal | Connection |
+| --- | --- | --- |
+| 1 | Drain | JP105 pad 2 and U104/U105 common terminals |
+| 2 | Source | R114 and C109 to ground |
+| 3 | Gate | Sense input through C101 and bias through R101 |
+
+Run [the two sense simulations](../../Docs/receiver-simulation-roadmap.md#compare-the-sense-amplifiers)
+before selecting a default. [Verify the assembly and bias on hardware](https://github.com/OpenARDF/SignalSnagger/issues/82),
+including winding polarity, jumper settings and the actual fitted parts.
+Never bridge a winding return to both +VSW and ground.
 
 ## I²C labels in 0.4.2
 
@@ -160,17 +178,22 @@ The 0.4.7 board has SHA-256 `b09aafb83b9cefaba5b5baac480a2087b68a478bc8098fa99cc
 Its surface-mount footprint references and metadata changed. The fabrication
 geometry and component positions still match 0.4.5.
 
+The 0.4.8 board has SHA-256 `930d2152dc0333ca2bc9f585c6585006228066998ae16fa6796f60ef8edda71f`.
+Q104 metadata, pin functions and the generated source net name changed.
+All 179 nets retain the same 663 pin connections. The copper, drills,
+footprint locations and component orientations match 0.4.7.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.7 has zero ERC warnings and 55 DRC warnings, with zero errors,
+0.4.8 has zero ERC warnings and 55 DRC warnings, with zero errors,
 disconnected items or parity findings.
 Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
 are temporarily accepted for development. A new ID, duplicate or error fails
 the check. Remove fixed IDs and link the matching issue in each fix PR.
 
-| Check | Remaining in 0.4.7 | High priority work |
+| Check | Remaining in 0.4.8 | High priority work |
 | --- | ---: | --- |
 | DRC | 12 | [#68 Clear silkscreen overlaps](https://github.com/OpenARDF/SignalSnagger/issues/68) |
 | DRC | 43 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
@@ -180,4 +203,4 @@ the check. Remove fixed IDs and link the matching issue in each fix PR.
 ## Review before fabrication
 
 - The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Resolve the remaining findings, review the markings and regenerate all manufacturing files from the approved design.
-- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-047-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.
+- Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-048-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.

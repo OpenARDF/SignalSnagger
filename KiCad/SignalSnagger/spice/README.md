@@ -10,6 +10,7 @@ the project remains portable.
 | Schematic parts | Model | Basis | Stage 1 limitation |
 | --- | --- | --- | --- |
 | Q101–Q103 | `SS_SMMBT2222ALT1G` | 2N2222A-class Gummel-Poon model and onsemi device limits | Not yet correlated to a measured SMMBT2222ALT1G lot at 3.5-3.7 MHz |
+| Q104 | `SS_SMMBFJ310LT3G` | Square-law N-channel JFET constrained by the onsemi DC ratings | Estimated capacitances and channel modulation. Check against actual parts and windings. |
 | U104, U105, U301 | `SS_DG9422E` | Vishay published on-resistance and nominal capacitance | Charge injection and control feedthrough omitted |
 | RV101 | `SS_POT_10K` | Schematic resistance | Linear, nominal midscale |
 | U101 | `SS_MIC6211_BIAS` | MIC6211 nominal open-loop gain and 2.5 MHz GBP | DC bias servo with approximate output headroom |
@@ -28,7 +29,15 @@ These are analysis aids, not substitutes for hardware measurements.  The
 behavioral models are deliberately prefixed `SS_` to prevent them from being
 mistaken for vendor-supplied macro-models.
 
-The recovered rev 0.4 conducted fixture bypasses the Q104 JFET sense path.
+Use `just sense-sim` for the [separate Q101 and Q104 builds](../../../Docs/receiver-simulation-roadmap.md#compare-the-sense-amplifiers).
+Q104 maps package pins 1, 2 and 3 to D, S and G. The subcircuit expects
+D, G and S in SPICE order. The nominal assumptions are 36 mA IDSS at
+10 V, −3.5 V cutoff, 0.003/V channel modulation, 4 pF CGS and 2 pF CGD
+at zero bias. The regression checks IDSS and the DC slope near 10 mA
+against the datasheet ranges. That slope approximates low-frequency
+transconductance. The model has no measured RF fit.
+
+The conducted `just receiver-sim` fixture bypasses both sense paths.
 It uses the host firmware helper for 48 ksample/s ADC and DAC processing.
 U103 uses `REF4132B25DBVR` in the schematic and PCB. The manufacturer
 part number selects the 2.5 V SPICE model.
@@ -43,8 +52,8 @@ correlation of loaded audio levels remains open in [#70](https://github.com/Open
 
 - onsemi, *MMBT2222LT1, SMMBT2222ALT1 General Purpose Transistors*:
   <https://www.onsemi.com/pdf/datasheet/mmbt2222lt1-d.pdf>
-- Vishay, *DG9421/DG9422 Precision Low-Voltage CMOS Analog Switches*:
-  <https://www.vishay.com/docs/70679/dg9421.pdf>
+- [onsemi MMBFJ309LT1/D, SMMBFJ310L ordering and electrical characteristics](https://www.onsemi.com/download/data-sheet/pdf/mmbfj309lt1-d.pdf)
+- [Vishay DG9421E and DG9422E SPST switches](https://www.vishay.com/docs/75411/dg9421e.pdf)
 - Coilcraft, *PWB-4-CLC Wideband RF Transformer*:
   <https://www.coilcraft.com/en-us/products/transformers/wideband-rf-transformers/smt/pwb/pwb-4-c/>
 - Diodes Incorporated, *PI5C3253 Dual 4:1 Mux/Demux Bus Switch*:
