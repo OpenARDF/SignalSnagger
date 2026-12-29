@@ -6,7 +6,8 @@ from math import degrees, isclose, tau
 import subprocess
 import sys
 
-from receiver_spice import circuit_lines, prepare, run_deck
+from receiver_spice import prepare, run_deck
+from sense_spice import amplifier, static_switches
 
 # The sense winding is off-board. Vary one input at a time except
 # for the paired JFET trials. These are assumptions pending measurements.
@@ -52,39 +53,12 @@ def transient_check(output, ngspice, device, circuit, ac):
 
 def sweep(output, ngspice, netlist, device, case, step, rail=7.4, pf=15, uh=1,
           idss=36, vp=3.5, bf=255.9):
-    # Q101 drives a grounded winding through R118 and closed JP105.
-    # Q104 sinks current from the +VSW winding with JP105 open.
     jfet = device == "Q104"
-    winding_return = "+VSW" if jfet else "0"
-    refs = ["C101", "R101", "XRV101", "XU104", "XU105"]
-    refs += ["XQ104", "R114", "C109"] if jfet else ["XQ101", "R102", "C102", "R118"]
-    parts = circuit_lines(netlist, refs)
-    for i, line in enumerate(parts):
-        if line.startswith("XRV101 "):
-            parts[i] += f" W={step / 20}"
-        if line.startswith("XQ101 "):
-            parts[i] += f" BFORWARD={bf}"
-        if line.startswith("XQ104 "):
-            parts[i] += f" IDSS={idss}m VP={vp}"
-    if not jfet:
-        parts.append("Rjp105 Net-_JP105-A_ Net-_JP105-B_ 1m")
-
-    # U104 selected. Keep U105 and its winding for off-state loading.
-    # The 1 Tohm path gives the capacitively coupled antenna a DC reference.
-    circuit = [
-        *parts, ".temp 25", f"Vrail +VSW 0 {rail}",
-        "Vfront Cardioid_Front 0 3.3", "Vback Cardioid_Back 0 0",
-        "Vfield field 0 DC 0 AC 1", f"Ca field Net-_J108-Pin_1_ {pf}p",
-        "Rleak Net-_J108-Pin_1_ 0 1T",
+    circuit, winding_return = amplifier(netlist, device, step / 20, rail, pf, idss, vp, bf)
+    circuit += [
         f"Lfront Net-_JP104-A_ winding_f {uh}u", f"Rfront winding_f {winding_return} 1",
         f"Lback Net-_JP106-A_ winding_b {uh}u", f"Rback winding_b {winding_return} 1",
     ]
-    # Positive current goes from U104 toward the winding in both decks.
-    # Active-region boundary is Vcb = 0 for Q101 and Vdg = |Vp| for Q104.
-    output_pin = "Net-_JP105-B_" if jfet else "Net-_Q101-C_"
-    # Buffer hyphenated KiCad node names for the ngspice expression parser.
-    circuit += [f"Ediff diff 0 {output_pin} Net-_Q101-B_ 1",
-                "Einput port 0 Net-_J108-Pin_1_ 0 1"]
     analysis = [
         ".control", "set noaskquit", "op",
         f"let margin = v(diff) - {vp if jfet else 0}",
@@ -94,9 +68,7 @@ def sweep(output, ngspice, netlist, device, case, step, rail=7.4, pf=15, uh=1,
         "let zin = mag(v(port) / i(Vfield))",
     ]
     name = f"{device}-{case}-{step:02d}"
-    ac_circuit = [line + " STATIC=1" if line.endswith(" SS_DG9422E") else line
-                  for line in circuit]
-    data = run_deck(output, ngspice, name, ac_circuit, analysis,
+    data = run_deck(output, ngspice, name, static_switches(circuit), analysis,
                     "dc_ma headroom zin mag(i(Lfront)) ph(i(Lfront))")
     if len(data) != 3 or any(len(row) != 6 for row in data):
         raise ValueError(f"Incomplete frequency sweep in {name}")

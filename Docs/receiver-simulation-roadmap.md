@@ -82,6 +82,11 @@ versus U106 code, actual ADC noise and loaded audio output.
 
 ## Compare the sense amplifiers
 
+Run `just sense-null` for the [coupled antenna study](sense-null-study.md).
+It compares fixed adjustments across 3.50–3.70 MHz with the tuned loop,
+both sense windings, the loaded pickup and the whip present. The
+isolated winding test below remains useful for checking device behavior.
+
 Start the bench comparison with **Q101**. It gave similar winding drive
 at lower bias current and a wider adjustment range in the nominal model.
 Keep **Q104** in the comparison for short sense antennas. Its higher input

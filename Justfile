@@ -60,9 +60,10 @@ spice-check:
 kicad-regression:
     python3 ./scripts/test-kicad.py
 
-# Verify audio gain, ADC sample hold and the Q104 transfer curve.
+# Verify audio gain, ADC sample hold, Q104 transfer and sense null calculations.
 spice-regression:
     python3 ./scripts/test-spice.py
+    python3 ./scripts/test-sense-null.py
 
 # Check the schematic, board and simulations for Development1.
 kicad-check: spice-check spice-regression
@@ -83,6 +84,10 @@ receiver-capture-check directory:
 # Compare Q101 and Q104 bias and RF winding currents for the two sense builds.
 sense-sim:
     python3 ./scripts/sense-sim.py
+
+# Optimize front-to-back discrimination with coupled windings and a loaded pickup.
+sense-null:
+    python3 ./scripts/sense_null.py
 
 # Compare I-channel coupling, input impedance and divider noise with the 0.4 baseline.
 adc-bias-check:

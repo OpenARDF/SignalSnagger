@@ -37,6 +37,10 @@ at zero bias. The regression checks IDSS and the DC slope near 10 mA
 against the datasheet ranges. That slope approximates low-frequency
 transconductance. The model has no measured RF fit.
 
+Use `just sense-null` for the [coupled 80m antenna study](../../../Docs/sense-null-study.md).
+It searches part values, RV101 and relative sense polarity for each build.
+The antenna inputs are adjustable estimates pending measurements.
+
 The conducted `just receiver-sim` fixture bypasses both sense paths.
 It uses the host firmware helper for 48 ksample/s ADC and DAC processing.
 U103 uses `REF4132B25DBVR` in the schematic and PCB. The manufacturer
