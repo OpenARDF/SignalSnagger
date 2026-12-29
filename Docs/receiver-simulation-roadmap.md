@@ -44,12 +44,12 @@ measurements.
 Stage 2 is complete only when simulation-to-hardware differences are recorded
 for named test conditions; a converged simulator run alone is not validation.
 
-## Rev 0.4.7 RF-to-headphone case
+## Rev 0.4.8 RF-to-headphone case
 
 The recovered design uses the KiCad source files from commit
 `16ff2ecedc4102a43dab44f5bf945d58782689b9`, tagged
 `archive/development2-pre-cleanup-2026-10-19`. The local SPICE fields
-annotate the recovered symbols for simulation. The [0.4.7 board and schematic](../KiCad/SignalSnagger/README.md) retain the
+annotate the recovered symbols for simulation. The [0.4.8 board and schematic](../KiCad/SignalSnagger/README.md) retain the
 0.4.1 ADC bias network and all of its connections. The Gerber files and HTML parts list predate that change.
 Regenerate them from the reviewed design before fabrication.
 
@@ -79,6 +79,76 @@ netlist, decks, logs, ADC/DAC codes, I/Q samples, headphone waveform and
 The run starts from a settled DC operating point. It uses ideal ADC sampling
 and fixed device control settings. Bench correlation is required for RF gain
 versus U106 code, actual ADC noise and loaded audio output.
+
+## Compare the sense amplifiers
+
+Start the bench comparison with **Q101**. It gave similar winding drive
+at lower bias current and a wider adjustment range in the nominal model.
+Keep **Q104** in the comparison for short sense antennas. Its higher input
+impedance reduced sensitivity to antenna capacitance. The production
+choice depends on front/back discrimination with the real antenna.
+
+Run `just sense-sim` with KiCad 9.0.4 and standalone ngspice. Each
+`build/sense-sim-*` directory contains the exported netlist, model library,
+decks, logs, waveforms and `sense.csv`. Each deck uses exactly one
+[transistor option](../KiCad/SignalSnagger/README.md#sense-amplifier-options-in-048).
+The fixture selects U104 and leaves U105 off. It assumes closed JP104
+and JP106 and the following return paths from the root sheet.
+
+| Fixture | Transistor path | Winding returns |
+| --- | --- | --- |
+| Q101 | Emitter through R118 and JP105 | Ground via JP103 and JP107, isolated from +VSW |
+| Q104 | Drain to switches, R114 and C109 at source, unused JP105 branch omitted | +VSW via JP101 and JP102, isolated from ground |
+
+These are simulation assumptions. Check continuity and polarity on the
+specific build before applying power. JP101 and JP102 have copper bridges
+on the PCB. Closing a ground return while the corresponding supply bridge
+is intact shorts +VSW to ground.
+
+### 0.4.8 results
+
+At 3.6 MHz, 7.4 V, 25 °C and 20% RV101 travel from ground, the 15 pF
+antenna source drives C101 at J108. Each uncoupled winding is 1 µH in
+series with 1 Ω. Positive current flows from U104 into the winding.
+The transfer is RF winding current per volt of open-circuit signal.
+Phase refers to that signal. The input impedance includes C101.
+
+| Device | DC winding current | Input magnitude | RF transfer | Phase |
+| --- | ---: | ---: | ---: | ---: |
+| Q101 | +1.20 mA | 2.76 kΩ | 5.41 mA/V | −1.5° |
+| Q104 | −3.83 mA | 16.53 kΩ | 5.29 mA/V | −165.1° |
+
+The phase difference is about 164°. Check sense polarity on both switch
+positions before interpreting a reversed indication. This model omits
+mutual coupling, the tuned loop and pickup, and the operator's body.
+It cannot predict null depth or select the correct sense direction.
+
+The sweep samples RV101 every 5% at 3.5, 3.6 and 3.7 MHz. The CSV marks
+points active when the absolute DC winding current exceeds 50 µA and
+the bias margin is positive. The margin is collector minus base voltage
+for Q101 and drain minus gate voltage minus the cutoff magnitude for Q104.
+This is a screening criterion. It does not establish large-signal linearity.
+
+- At 3.6 MHz the nominal active samples span 10–65% for Q101
+  (1.47–7.82 mA/V) and 0–50% for Q104 (4.42–6.28 mA/V).
+- At 20% RV101, changing antenna capacitance from 5 to 30 pF changed
+  transfer from 2.65 to 7.28 mA/V for Q101 and 4.06 to 5.72 mA/V for Q104.
+- The model varies the supply (6 and 8.4 V), antenna (5 and 30 pF),
+  winding (0.5 and 2 µH) and BJT forward beta parameter (120 and 350).
+  The JFET trials use 24 and 60 mA IDSS at nominal cutoff and paired
+  trials of 24 mA at −2 V and 60 mA at −6 V. At 6 V supply the −6 V
+  trial has no positive bias margin. These cases illustrate sensitivity
+  and do not represent a measured population.
+- In ngspice 47 the switch could bias on at DC and appear open in AC.
+  The AC decks use fixed states with the same on/off resistances.
+  The 3.6 MHz check compares complex transfer against a 100 µV peak
+  transient using the original switch at 20% RV101, within 1%.
+
+For [bench validation](https://github.com/OpenARDF/SignalSnagger/issues/82),
+measure winding impedance, coupling and sense antenna capacitance. Record
+bias, current, adjustment range and phase for both builds across the band
+and battery range. Compare front/back ratio, null depth, direction and
+overload behavior with the same loop and signal source before setting a default.
 
 ## Compare the I-channel bias networks
 

@@ -6,18 +6,33 @@
 
 * Generic Gummel-Poon 2N2222A-class model used for SMMBT2222ALT1G.
 * Pins: collector base emitter
-.SUBCKT SS_SMMBT2222ALT1G C B E
+.SUBCKT SS_SMMBT2222ALT1G C B E PARAMS: BFORWARD=255.9
 Q1 C B E SS_2N2222A
-.MODEL SS_2N2222A NPN (IS=14.34F XTI=3 EG=1.11 VAF=74.03 BF=255.9
+.MODEL SS_2N2222A NPN (IS=14.34F XTI=3 EG=1.11 VAF=74.03 BF={BFORWARD}
 + NE=1.307 ISE=14.34F IKF=0.2847 XTB=1.5 BR=6.092 NC=2 RC=1
 + CJC=7.306P MJC=0.3416 VJC=0.75 FC=0.5 CJE=22.01P MJE=0.377
 + VJE=0.75 TR=46.91N TF=411.1P ITF=0.6 VTF=1.7 XTF=3 RB=10)
 .ENDS SS_SMMBT2222ALT1G
 
+* Q104 nominal square-law approximation, not a vendor or measured model.
+* Package 1=D, 2=S, 3=G. SPICE uses drain, gate, source order.
+* IDSS is specified at 10 V. Compensate BETA for channel modulation there.
+.SUBCKT SS_SMMBFJ310LT3G D G S PARAMS: IDSS=36M VP=3.5
+J1 D G S SS_J310
+.MODEL SS_J310 NJF (VTO={-VP} BETA={IDSS/(VP*VP*1.03)} LAMBDA=0.003
++ CGS=4P CGD=2P PB=1)
+.ENDS SS_SMMBFJ310LT3G
+
 * Vishay DG9422E nominal SPST analog-switch surrogate.
 * Pins: V+ COM V- GND NO IN
-.SUBCKT SS_DG9422E 1 2 3 4 5 6
+* For static AC sweeps ngspice 47 can linearize the selected SMAIN as
+* open. Use the DC control level there. Retain hysteresis for transients.
+.SUBCKT SS_DG9422E 1 2 3 4 5 6 PARAMS: STATIC=0
+.if (STATIC)
+RMAIN 2 5 R={V(6,4)>1.5 ? 3.2 : 1G}
+.else
 SMAIN 2 5 6 4 SS_DG9422_SW
+.endif
 C2G 2 4 12P
 C5G 5 4 12P
 R2L 2 4 1G

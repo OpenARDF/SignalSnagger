@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.7")
+		(rev "0.4.8")
 		(date "2026-02-13")
 	)
 	(layers
@@ -164,7 +164,7 @@
 	(net 12 "Net-(C110-Pad1)")
 	(net 13 "Vref")
 	(net 14 "Net-(Q102-B)")
-	(net 15 "Net-(Q104-D)")
+	(net 15 "Net-(Q104-S)")
 	(net 16 "Net-(U102-2A)")
 	(net 17 "Net-(U302A-OUT)")
 	(net 18 "Net-(U302A--)")
@@ -921,7 +921,7 @@
 				)
 			)
 		)
-		(property "Value" "MBFJ310"
+		(property "Value" "SMMBFJ310LT3G"
 			(at 0 2.4 90)
 			(layer "F.Fab")
 			(uuid "46a31a9f-33a5-4dfc-a5cb-b07f012b5952")
@@ -932,7 +932,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/BF545A_BF545B_BF545C.pdf"
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mmbfj309lt1-d.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -944,7 +944,7 @@
 				)
 			)
 		)
-		(property "Description" "15mA Idss, 30V Vgs, N-Channel JFET, SOT-23"
+		(property "Description" "N-channel JFET, 25 V, IDSS 24-60 mA, SOT-23 (D-S-G)"
 			(at 183.03 -15.47 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -956,7 +956,54 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOT?23*")
+		(property "Digi-Key Part No." "SMMBFJ310LT3GOSCT-ND"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7aa73fed-3346-4d2c-a019-5c4ed4c6f0f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Link" "https://www.digikey.com/en/products/detail/onsemi/SMMBFJ310LT3G/3062748"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e7fe9b0-2b2c-452f-bec8-92d7baf690aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a962f98b-0e53-48af-9c82-dba7631ac962")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer PN" "SMMBFJ310LT3G"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d762defe-ef34-49ba-90d3-b9f973f37229")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c6ba3bdc-cbd5-49cf-a4e9-a221e5a263fa")
 		(sheetname "/")
 		(sheetfile "SignalSnagger.kicad_sch")
@@ -1108,7 +1155,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 90 "Net-(JP105-B)")
-			(pinfunction "S")
+			(pinfunction "D")
 			(pintype "passive")
 			(uuid "54b93190-03e0-4d90-a37d-5682c76dddb7")
 		)
@@ -1117,8 +1164,8 @@
 			(size 1.475 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 15 "Net-(Q104-D)")
-			(pinfunction "D")
+			(net 15 "Net-(Q104-S)")
+			(pinfunction "S")
 			(pintype "passive")
 			(uuid "b770bb32-c249-4c59-9140-c2d2203816bd")
 		)
@@ -16104,7 +16151,7 @@
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 15 "Net-(Q104-D)")
+			(net 15 "Net-(Q104-S)")
 			(pintype "passive")
 			(uuid "79cc1ccc-e04c-4363-b0a8-542d9f7c67ac")
 		)
@@ -17134,7 +17181,7 @@
 			(size 0.8 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 15 "Net-(Q104-D)")
+			(net 15 "Net-(Q104-S)")
 			(pintype "passive")
 			(uuid "3bfbf1be-14f0-455e-8423-976f94d077c6")
 		)

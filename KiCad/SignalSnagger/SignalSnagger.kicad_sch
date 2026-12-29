@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.7")
+		(rev "0.4.8")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:TS912IDT"
@@ -6015,15 +6015,16 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:BF545B"
+		(symbol "Device:Q_NJFET_DSG"
 			(pin_names
+				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "Q"
-				(at 5.08 1.905 0)
+				(at 5.08 1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -6031,8 +6032,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "BF545B"
-				(at 5.08 0 0)
+			(property "Value" "Q_NJFET_DSG"
+				(at 5.08 -1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -6040,28 +6041,16 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-				(at 5.08 -1.905 0)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
-						(italic yes)
 					)
-					(justify left)
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/BF545A_BF545B_BF545C.pdf"
-				(at 5.08 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-					(hide yes)
-				)
-			)
-			(property "Description" "15mA Idss, 30V Vgs, N-Channel JFET, SOT-23"
+			(property "Datasheet" "~"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6070,7 +6059,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "N-Channel FET Transistor Low Voltage"
+			(property "Description" "N-JFET transistor, drain/source/gate"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6079,7 +6068,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_keywords" "transistor NJFET N-JFET"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6088,7 +6077,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "BF545B_0_1"
+			(symbol "Q_NJFET_DSG_0_1"
 				(polyline
 					(pts
 						(xy 0 0) (xy -1.016 0.381) (xy -1.016 -0.381) (xy 0 0)
@@ -6103,22 +6092,10 @@
 				)
 				(polyline
 					(pts
-						(xy 0.254 1.905) (xy 0.254 -1.905)
+						(xy 0.254 1.905) (xy 0.254 -1.905) (xy 0.254 -1.905)
 					)
 					(stroke
 						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 0) (xy -2.54 0)
-					)
-					(stroke
-						(width 0)
 						(type default)
 					)
 					(fill
@@ -6150,7 +6127,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.54 -2.54) (xy 2.54 -1.397) (xy 0.254 -1.397)
+						(xy 2.54 -2.54) (xy 2.54 -1.27) (xy 0.254 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -6161,10 +6138,10 @@
 					)
 				)
 			)
-			(symbol "BF545B_1_1"
+			(symbol "Q_NJFET_DSG_1_1"
 				(pin input line
 					(at -5.08 0 0)
-					(length 2.54)
+					(length 5.334)
 					(name "G"
 						(effects
 							(font
@@ -6190,7 +6167,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6208,7 +6185,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6832,6 +6809,17 @@
 			(justify left bottom)
 		)
 		(uuid "4c109fea-fe35-43cd-98ce-2eb76137fa36")
+	)
+	(text "Fit exactly one\nQ101 (BJT) or Q104 (JFET)"
+		(exclude_from_sim no)
+		(at 26.67 164.465 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed45a2e4-3520-452c-83f5-fab243778f77")
 	)
 	(text "Sense Amplifier"
 		(exclude_from_sim no)
@@ -14716,7 +14704,7 @@
 		(dnp no)
 		(uuid "5170ca02-dda1-4bb5-8bb3-5970dd0c5024")
 		(property "Reference" "JP105"
-			(at 63.5 148.59 90)
+			(at 63.5 147.32 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20746,9 +20734,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:BF545B")
+		(lib_id "Device:Q_NJFET_DSG")
 		(at 72.39 151.13 0)
-		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20764,7 +20751,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MBFJ310"
+		(property "Value" "SMMBFJ310LT3G"
 			(at 75.692 147.828 0)
 			(effects
 				(font
@@ -20784,7 +20771,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/BF545A_BF545B_BF545C.pdf"
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mmbfj309lt1-d.pdf"
 			(at 77.47 147.32 0)
 			(effects
 				(font
@@ -20794,7 +20781,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "15mA Idss, 30V Vgs, N-Channel JFET, SOT-23"
+		(property "Description" "N-channel JFET, 25 V, IDSS 24-60 mA, SOT-23 (D-S-G)"
 			(at 72.39 151.13 0)
 			(effects
 				(font
@@ -20802,6 +20789,58 @@
 				)
 				(hide yes)
 			)
+		)
+		(property "Digi-Key Part No." "SMMBFJ310LT3GOSCT-ND"
+			(at 72.39 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Link" "https://www.digikey.com/en/products/detail/onsemi/SMMBFJ310LT3G/3062748"
+			(at 72.39 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 72.39 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "SMMBFJ310LT3G"
+			(at 72.39 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/spice/signalsnagger-stage1.lib"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Sim.Name" "SS_SMMBFJ310LT3G"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Sim.Pins" "1=D 2=S 3=G"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(pin "1"
 			(uuid "2a207ddf-1ac7-4ff5-baad-5f6c464485f4")

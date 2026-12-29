@@ -24,6 +24,7 @@ done <<'MODELS'
 Q101 SS_SMMBT2222ALT1G
 Q102 SS_SMMBT2222ALT1G
 Q103 SS_SMMBT2222ALT1G
+Q104 SS_SMMBFJ310LT3G
 T101 SS_PWB_4_CLC
 U101 SS_MIC6211_BIAS
 U102 SS_PI5C3253
@@ -44,6 +45,13 @@ RV101 SS_POT_10K
 D301 SS_MSS1P4_M3
 MODELS
 
-echo "Rev 0.4.7 SPICE model assignments verified for 21 references."
+# The legacy symbol interchanged drain and source. Check the exported
+# subcircuit order against the switch, antenna and source-bias networks.
+if ! grep -Fxq 'XQ104 Net-_JP105-B_ Net-_Q101-B_ Net-_Q104-S_ SS_SMMBFJ310LT3G' "$netlist"; then
+	echo "error: review Q104 drain, gate and source connections" >&2
+	exit 1
+fi
+
+echo "Rev 0.4.8 SPICE model assignments verified for 22 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
 echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."
