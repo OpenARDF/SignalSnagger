@@ -12,6 +12,12 @@
 *.xml text eol=lf
 *.html text eol=lf
 *.csv -text
+# Preserve the CRLF records produced by the B7 and R1 spreadsheet exports.
+/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B7-Slice-Results.csv whitespace=cr-at-eol
+/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/*.csv whitespace=cr-at-eol
+# The archived notes end in a blank line covered by the attachment checksums.
+/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/AI-Handoff.md whitespace=-blank-at-eof
+/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/Verification.md whitespace=-blank-at-eof
 *.pos text eol=lf
 *.rpt text eol=lf
 *.dox text eol=lf

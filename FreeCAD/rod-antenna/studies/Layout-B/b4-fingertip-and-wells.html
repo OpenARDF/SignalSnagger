@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalSnagger · B4 fingertip and wells</title>
+<style>
+/* Each downloaded study carries its own palette so it works offline. */
+:root { --foreground:#18333b; --background:#fff; --blue:#165f9c; --green:#177352;
+  --orange:#bb571b; --red:#b63330; --purple:#71479f;
+  --viz-series-1:#126777; --viz-series-2:#b34c18; --viz-series-3:#3667a8; --viz-series-5:#71479f; --viz-series-6:#177352 }
+body { max-width:1040px; margin:auto; padding:1rem; color:var(--foreground); background:var(--background); font:16px/1.45 system-ui,sans-serif }
+button { font:inherit; cursor:pointer; border:1px solid #abc1c7; padding:.35em .7em; color:inherit; background:#f3f8fa; border-radius:.35em }
+button[aria-pressed=true], .btn-primary { background:#126777; color:white }
+.text-small { font-size:.9rem }
+.viz-controls, .viz-row { display:flex; gap:.5em; align-items:center; flex-wrap:wrap }
+svg, canvas, input { max-width:100% }
+main { container-type:inline-size }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+</style>
+</head>
+<body>
+<main>
+<p><strong>Earlier study · B4 fingertip and wells</strong> · See <a href="../../X1C-R1/SignalSnagger-X1C-R1/START-HERE.html">R1</a> for the current latch.</p>
+<div id="b4-reach">
+<style>
+#b4-reach {--case:color-mix(in srgb,var(--viz-series-1) 22%,var(--background));--plastic:color-mix(in srgb,var(--viz-series-2) 53%,var(--background));--thin:color-mix(in srgb,var(--foreground) 48%,var(--background));--pad:color-mix(in srgb,var(--foreground) 9%,var(--background));--s:color-mix(in srgb,var(--red) 83%,var(--foreground));container-type:inline-size}
+#b4-reach .pair {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#b4-reach section {min-width:0;display:grid;gap:10px;align-content:start}
+#b4-reach svg {display:block;width:100%;height:268px;fill:var(--foreground);font:13px system-ui}
+#b4-reach svg path,#b4-reach svg line {stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#b4-reach .meta {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#b4-reach .meta i {display:inline-block;width:12px;height:10px;margin-right:5px}
+@container(max-width:620px){#b4-reach .pair {grid-template-columns:1fr}}
+</style>
+<div class="pair">
+<section>
+<h3>Fingertip reach</h3>
+<div class="viz-row" role="group" aria-label="Button position">
+<button type="button" class="btn" data-press="0">Latched</button>
+<button type="button" class="btn" data-press="1.45" aria-pressed="true">Flush</button>
+<button type="button" class="btn" data-press="1.9">Stop</button>
+</div>
+<svg role="img" aria-label="Section through the opening. The rigid fingertip profile meets the rim before reaching the button at release." id="b4-nose"></svg>
+<div class="tabular-nums" id="b4-level" aria-live="polite"></div>
+<div class="text-small">13.2 mm radius · Rigid reference profile</div>
+</section>
+<section>
+<h3>Snap-arm wells</h3>
+<div class="viz-row" role="group" aria-label="Support placement">
+<button type="button" class="btn" data-block="no" aria-pressed="true">Everywhere</button>
+<button type="button" class="btn" data-block="yes">Local blocker</button>
+</div>
+<svg role="img" aria-label="Side projection of support toolpaths beneath the two retaining ledges, one on each side of the spring bore." id="b4-slice"></svg>
+<div class="tabular-nums" id="b4-count" aria-live="polite"></div>
+<div class="text-small meta"><span><i style="background:var(--s)"></i>Support</span><span><i style="background:var(--viz-series-1)"></i>Permanent bridges</span></div>
+</section>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("b4-reach");
+ const find=id=>root.querySelector("#b4-"+id);
+ let press=1.45,block=false;
+ function draw(){
+  const reach=find("nose"),slice=find("slice"),a=reach.clientWidth,b=slice.clientWidth;
+  if(!a||!b)return;
+  const mx=a/2,my=106,s=Math.min((a-12)/13,20.5);
+  const edge="var(--thin)",foreground="var(--foreground)";
+  const line=(x,y,X,Y,col=edge,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
+  const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+  const depth=.75+press,r=13.2,contact=Math.min(.847,depth),f=contact-r;
+  const side=6.5,fy=f+Math.sqrt(r*r-side*side);
+  let left='<g transform="translate('+mx+' '+my+') scale('+s+')" stroke="'+edge+'">';
+  left+='<path d="M-6.5 0H-4.942L-2.22 .71V2.2H-6.5Z M6.5 0H4.942L2.22 .71V2.2H6.5Z" fill="var(--case)"/>';
+  left+='<path d="M-6.5 '+fy+' A13.2 13.2 0 0 0 6.5 '+fy+' V-3.65H-6.5Z" fill="var(--pad)"/>';
+  left+='<path transform="translate(0 '+depth+')" d="M-5 3.95V2.45Q-5 1.95-4.5 1.95H-1.92V.2Q-1.92 0-1.72 0H1.72Q1.92 0 1.92 .2V1.95H4.5Q5 1.95 5 2.45V3.95H3.9H-3.9Z" fill="var(--plastic)"/></g>';
+  left+=label(mx,my-2.30*s,"Fingertip")+label(mx-4.45*s,my+1.55*s,"Lid")+label(mx+4.45*s,my+1.55*s,"Lid");
+  left+=label(mx,my+(depth+3.15)*s,"Button");
+  const c=my+contact*s,u=my+depth*s;
+  if(press>0){
+   left+=line(mx,c+1,mx,u-1,"var(--s)")+line(mx-5,c,mx+5,c,"var(--s)")+line(mx-5,u,mx+5,u,"var(--s)");
+   left+=line(mx+6,(u+c)/2,mx+21,(u+c)/2,"var(--s)");
+  }
+  left+=line(mx-2.22*s,20,mx+2.22*s,20)+line(mx-2.22*s,16,mx-2.22*s,24)+line(mx+2.22*s,16,mx+2.22*s,24);
+  left+=label(mx,13,"Ø4.44 mm throat");
+  if(press>0) left+=label(mx,260,"Gap to rigid profile  "+(depth-contact).toFixed(2)+" mm");
+  else left+=label(mx,260,"First contact with button");
+  reach.innerHTML=left;
+  find("level").textContent=depth.toFixed(2)+" mm below lid · "+press.toFixed(2)+" mm press";
+  const X=b/2,S=Math.min((b-18)/21,11),Y=242;
+  let right='<g transform="translate('+X+' '+Y+') scale('+S+' '+(-S)+')">';
+  right+='<path d="M-7.45 2V20.75H-6.25L-5.25 19.75V8.25H-6.25V3.65H-2.8V16.55H-1.9V8.95H1.9V16.55H2.8V3.65H6.25V8.25H5.25V19.75L6.25 20.75H7.45V2Z" fill="var(--case)" stroke="'+edge+'"/>';
+  if(!block){
+   const layers=[4.2,4.45,4.7,4.95,5.2,5.45,5.7,5.95,6.2,6.45,6.7,6.95,7.2,7.45,7.7,7.85,8];
+   for(const z of layers){
+    const fill=z>4.7&&z<7.2;
+    const ends=fill?[[-5.825,-3.225],[3.225,5.825]]:[[z>7.7?-5.289:-5.836,-3.044],[3.214,z>7.7?5.46:6.006]];
+    for(const [lo,hi] of ends)right+=line(lo,z-.10,hi,z-.10,"var(--s)");
+   }
+  }
+  for(const side of [-1,1])for(const x of [5.904,5.475])right+='<circle cx="'+(x*side)+'" cy="8.1" r=".2" fill="var(--viz-series-1)"/>';
+  if(block)right+='<path d="M-6.8 3.25H6.8V9.45H-6.8Z" fill="none" stroke="var(--foreground)" stroke-dasharray="4 3"/>';
+  right+='</g>';
+  right+=label(X,30,"Spring bore")+line(X,39,X,95)+label(X,115,"Ø3.80");
+  for(const side of [-1,1]){
+   const end=X+side*5.48*S,outer=X+side*9*S;
+   right+=line(end,Y-8.1*S,outer,Y-10*S,foreground)+label(outer,Y-10*S-7,"Lip");
+  }
+  right+=label(X,260,block?"Blocker outline · both wells":"Support projection · both wells");
+  slice.innerHTML=right;
+  find("count").textContent=block?"No support inside either well":"17 support layers in each well";
+  root.querySelectorAll("[data-press]").forEach(el=>el.setAttribute("aria-pressed",String(Number(el.dataset.press)===press)));
+  root.querySelectorAll("[data-block]").forEach(el=>el.setAttribute("aria-pressed",String((el.dataset.block==="yes")===block)));
+ }
+ root.addEventListener("click",e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  if(btn.dataset.press!==undefined)press=Number(btn.dataset.press);
+  if(btn.dataset.block!==undefined)block=btn.dataset.block==="yes";
+  draw();
+ });
+ new ResizeObserver(draw).observe(root);
+ draw();
+})();
+</script>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+  <title id="title">How much space is under the thumbwheel?</title>
+  <desc id="desc">Three sections on the same 2W front cover. From the shaft to the solid rim, the original wheel has a deep recess, V2 has a flat underside, and a trial cut restores a triangular recess beneath the stepped grip. Orange arrows measure the gap at radius 21 mm.</desc>
+  <style>
+    text {font:18px Arial,sans-serif;fill:#18384a}
+    .headline {font-size:30px;font-weight:bold}
+    .head {font-size:22px;font-weight:bold}
+    .tag {font-size:15px;font-weight:bold;letter-spacing:1px;fill:#116e68}
+    .dim {font-size:22px;font-weight:bold;fill:#a44816}
+    .note {font-size:16px}
+  </style>
+  <rect width="1200" height="530" fill="#fff"/>
+  <text x="28" y="43" class="headline">How much space is under the thumbwheel?</text>
+  <text x="28" y="75">At rest on the same 25 mm shaft and 2W cover. Each section runs from the shaft at left to the rim at right.</text>
+  <path d="M400 103V450M800 103V450" stroke="#c4d5d9"/>
+  <!-- Radial sections in mm. The shaft axis is r = 0 and the flat cover is at z = 11.6332. -->
+  <g transform="translate(28 0)">
+    <text y="121" class="head">Original 2W</text>
+    <text y="149" class="tag">SLOPED RECESS</text>
+    <g transform="translate(0 514) scale(13 -13)">
+      <path d="M0 9.0424H4.25V10.6813H3V24.5813H0Z" fill="#909fa8"/>
+      <path d="M5.15,9.0424 26,9.0424 26,11.6332 15.8,11.6332 15.2,12.2332 15.2,16.519 13.7,16.519 13.7,11.6332 7.25,11.6332 6.65,12.2332 6.65,15.5 5.15,15.5 5.15,9.0424Z" fill="#12837b"/>
+      <path d="M-0.001,26.4303 -0.001,24.5813 3.04,24.5813 3.04,16.8803 5.05,16.8803 5.05,21.8803 7.5,21.8803 7.5,13.8303 8.65,13.8303 8.65,21.6303 16.6,18.3904 16.6,13.8303 18.1,13.8303 18.1,17.7791 23.25,15.6803 23.9,14.1803 24.95,14.1803 25.4,14.6303 25.4,16.7803 24.8,17.4303 9,24.1803 5.35,26.2303 4.7,26.4303 -0.001,26.4303Z" fill="#203e54"/>
+      <path d="M18.1 13.8303V17.7791L23.25 15.6803 23.9 14.1803V13.8303Z" fill="#a3def5"/>
+    </g>
+    <g transform="translate(273 362.77) scale(1 -1)" stroke="#bb5014" stroke-width="2" fill="none">
+      <path d="M0 1V63.53 M-4 8L0 1 4 8 M-4 56.53L0 63.53 4 56.53"/>
+    </g>
+    <text y="424" class="dim">4.96 mm <tspan class="note">at 21 mm from the shaft axis</tspan></text>
+    <text y="450" class="note">2.55 mm at the rim, 24.5 mm from the axis</text>
+  </g>
+  <g transform="translate(428 0)">
+    <text y="121" class="head">Robert’s stepped V2</text>
+    <text y="149" class="tag">FLAT UNDERSIDE</text>
+    <g transform="translate(0 514) scale(13 -13)">
+      <path d="M0 9.0424H4.25V10.6813H3V24.5813H0Z" fill="#909fa8"/>
+      <path d="M5.15,9.0424 26,9.0424 26,11.6332 15.8,11.6332 15.2,12.2332 15.2,16.519 13.7,16.519 13.7,11.6332 7.25,11.6332 6.65,12.2332 6.65,15.5 5.15,15.5 5.15,9.0424Z" fill="#12837b"/>
+      <path d="M-0.001,26.4313 -0.001,24.5813 2.27975,24.5813 3.04,24.5813 3.04,14.2313 3.44,13.8313 4.8,13.8313 4.8,18.8313 6.15,20.1813 7.5,18.8313 7.5,13.8313 8.65,13.8313 8.65,18.8313 12.625,22.8063 16.6,18.8313 16.6,13.8313 24.95,13.8313 25.4,14.2813 25.4,18.4313 24.8,19.0313 18.5,19.0313 18.5,25.8313 17.9,26.4313 -0.001,26.4313Z" fill="#203e54"/>
+    </g>
+    <g transform="translate(273 362.77) scale(1 -1)" stroke="#bb5014" stroke-width="2" fill="none">
+      <path d="M0 1V27.58 M-4 8L0 1 4 8 M-4 20.58L0 27.58 4 20.58"/>
+    </g>
+    <text y="424" class="dim">2.20 mm <tspan class="note">at 21 mm from the shaft axis</tspan></text>
+    <text y="450" class="note">2.20 mm at the rim, 24.5 mm from the axis</text>
+  </g>
+  <g transform="translate(828 0)">
+    <text y="121" class="head">Stepped with trial recess</text>
+    <text y="149" class="tag">45° RECESS</text>
+    <g transform="translate(0 514) scale(13 -13)">
+      <path d="M0 9.0424H4.25V10.6813H3V24.5813H0Z" fill="#909fa8"/>
+      <path d="M5.15,9.0424 26,9.0424 26,11.6332 15.8,11.6332 15.2,12.2332 15.2,16.519 13.7,16.519 13.7,11.6332 7.25,11.6332 6.65,12.2332 6.65,15.5 5.15,15.5 5.15,9.0424Z" fill="#12837b"/>
+      <path d="M-0.001,26.4313 -0.001,24.5813 2.27975,24.5813 3.04,24.5813 3.04,14.2313 3.44,13.8313 4.8,13.8313 4.8,18.8313 6.15,20.1813 7.5,18.8313 7.5,13.8313 8.65,13.8313 8.65,18.8313 12.625,22.8063 16.6,18.8313 16.6,13.8313 18.1,13.8313 20.7,16.4313 23.3,13.8313 24.95,13.8313 25.4,14.2813 25.4,18.4313 24.8,19.0313 18.5,19.0313 18.5,25.8313 17.9,26.4313 -0.001,26.4313Z" fill="#203e54"/>
+      <path d="M18.1 13.8313L20.7 16.4313 23.3 13.8313Z" fill="#a3def5"/>
+    </g>
+    <g transform="translate(273 362.77) scale(1 -1)" stroke="#bb5014" stroke-width="2" fill="none">
+      <path d="M0 1V57.48 M-4 8L0 1 4 8 M-4 50.48L0 57.48 4 50.48"/>
+    </g>
+    <text y="424" class="dim">4.50 mm <tspan class="note">at 21 mm from the shaft axis</tspan></text>
+    <text y="450" class="note">2.20 mm at the rim, 24.5 mm from the axis</text>
+  </g>
+  <path d="M28 470H1170" stroke="#c4d5d9"/>
+  <rect x="28" y="492" height="16" width="24" fill="#203e54"/><text x="61" y="506" class="note">Wheel</text>
+  <rect x="157" y="492" height="16" width="24" fill="#12837b"/><text x="190" y="506" class="note">Integral cover and guards</text>
+  <rect x="415" y="492" height="16" width="24" fill="#a3def5"/><text x="448" y="506" class="note">Extra space under the rim</text>
+  <text x="1170" text-anchor="end" y="506" class="note">CAD sections only · Water flow remains untested</text>
+</svg>

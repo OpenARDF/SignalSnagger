@@ -19,7 +19,7 @@ SignalSnagger is an 80m band radio orienteering (ARDF) direction-finding receive
 
 <b>Mechanical Design</b>
 
-The [80m rod-antenna designs](FreeCAD/rod-antenna/) include the [2W receiver and folding compass](FreeCAD/rod-antenna/2W/), the [modular housing comparison](FreeCAD/rod-antenna/2W/modular-antenna/), and the [matched 2V prototype and print set](FreeCAD/rod-antenna/2V/). Use the [0.4.8 PCB](KiCad/SignalSnagger/) to check the enclosure geometry. Physical fit, drainage and RF checks remain open.
+Start the **80m rod receiver** review with [Layout B and Robert’s X1 Carbon fit trials](FreeCAD/rod-antenna/X1C-R1/README.md). [Download the R1 ZIP](FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1.zip) for the 7½-inch design. Print the paired battery track sample first. The [rod design archive](FreeCAD/rod-antenna/) includes the other lengths, 2W compass and 2V prototypes. The populated fit model uses the Rev 0.4 board. Check the [0.4.8 PCB](KiCad/SignalSnagger/) and actual hardware before relying on the clearances. Physical fit, drainage and RF checks remain open.
 
 The [square-loop designs](Docs/enclosure-study/README.md) use a symmetrical grip for either hand, recessed controls and a separately accessible battery. The bottom-facing jack and recessed switches reduce direct splash exposure. Water resistance still needs testing. The schematic and BOM support troubleshooting and repair.
 
