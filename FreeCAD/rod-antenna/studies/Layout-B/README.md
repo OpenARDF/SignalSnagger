@@ -14,6 +14,10 @@ The [interactive section](Cup-and-skirt/SignalSnagger-Cup-Review.html) shows bot
 
 Internal width is design rod length plus 9.50 mm, including the extra 0.50 mm at each end. Match the rear, antenna lid, shield and liner to the length. Changing **Rod Length** in the inspection control only changes the insert in the selected shell. Set **Explode** to zero for measurements. The two 7½-inch models and cup sample match the R1 files byte for byte. Only that size is in Robert’s package.
 
+## Backup only · Front encoder funnel
+
+The [backup drawings and slice comparison](Funnel-backup/README.md) cover all three rod lengths with both encoders. The front carries the taper. A [separate ring under the washer](Funnel-backup/SignalSnagger-Funnel-Threaded-Section.FCStd) restores the flat seat for T. S omits the ring. Both use a [shortened alignment tool](Funnel-backup/SignalSnagger-Funnel-Locator.FCStd). This option is on hold outside the R1 print plan.
+
 ## Why the joints changed
 
 These studies supplement the [B1–B8 assembly, fit and slice records](../../2W/modular-antenna/README.md).

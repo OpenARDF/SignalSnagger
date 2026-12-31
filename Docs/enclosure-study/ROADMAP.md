@@ -12,7 +12,13 @@
 - [ ] **Test B01–B03 as a module after the track passes.** Confirm 0.25 mm nominal free movement, the 1.20 mm press and 1.80 mm slide. Check both pockets, spring dimensions, rate and cost (target ≤ $1), retention with the lid removed, warm storage, accidental opening, grease imprint, pack and leads. Use the R1 battery box.
 - [ ] **Review before committing material to C01–C03.** Resolve any slicer substitutions or repair requests. Measure lift, joint noise, all four seats, chamber depth and shield clearance on a dry assembly. Exercise the controls. Compare time, support and finish to 2W on the same printer. Check the [physical trial criteria](#checks-for-each-physical-trial).
 - [ ] **Validate splash and field performance.** Use an empty enclosure to check all four drains under tilt with the plug fitted. Check the LCD, jack, shaft and guard separately. Verify antenna tuning, nulls and sensitivity with the spring, tape and wiring fitted. Keep the compass on hold for a separate evaluation of support removal, locks, wheel clearance, magnetic error and breakaway force.
-- [ ] **Before production**, resolve the documented STEP surface diagnostics, recheck on the target hardware and repeat the [enclosure handoff checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist). Preserve this R1 snapshot when creating a successor.
+- [ ] **Before production**, resolve the [STEP surface diagnostics on 18 parts](https://github.com/OpenARDF/SignalSnagger/issues/87), recheck on the target hardware and repeat the [enclosure handoff checklist](../../CODEX_WORKFLOW.md#enclosure-print-verification-checklist). Preserve this R1 snapshot when creating a successor.
+
+## On hold · Encoder funnel and tapered ring
+
+Keep the integral cup in R1. **No funnel test is requested from Robert.** The [backup study and six populated FreeCAD assemblies](../../FreeCAD/rod-antenna/studies/Layout-B/Funnel-backup/README.md) are separate from his ZIP. A continuous taper eliminated automatic supports in the full front slice. It adds a separate washer seat for T and requires a shorter guard locator for both encoders.
+
+Revisit only if the R1 cup has persistent problems with support removal, surface damage or washer seating. Check the actual encoder shoulder first. Both designs use the same shoulder height. If the backup is selected later, qualify the small sample, ring and matching locator before considering a full front or a new print package.
 
 ## Earlier work · B1 through B8 and Robert’s V2
 
