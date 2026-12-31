@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="642" viewBox="0 0 1120 642" role="img" aria-labelledby="title desc">
+<title id="title">Layout B | Threaded funnel section</title><desc id="desc">The orange tapered ring fits the green funnel, with its wide flat face toward the metal washer. The separate blue splash guard carries no nut load.</desc>
+<rect width="1120" height="642" fill="#fff"/>
+<text x="32" y="39" fill="#15344b" font-family="Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start">SignalSnagger   /   Layout B    •    Threaded encoder</text>
+<text x="1088" y="38" fill="#8c4227" font-family="Arial, sans-serif" font-weight="700" font-size="15" text-anchor="end">BACKUP STUDY    /    SECTION T</text>
+<path d="M32 61H1088" stroke="#b4c6d5"/>
+<defs><g id="assembly" stroke="#1d3449" stroke-width=".062" stroke-linejoin="round" fill-rule="evenodd">
+<path id="bushing" fill="#a5b4c6" d="M4.5000,-13.3313 L4.5000,-6.3313 L6.2000,-6.3313 L6.2000,0.4187 L-6.2000,0.4187 L-6.2000,-6.3313 L-4.5000,-6.3313 L-4.5000,-13.3313 L4.5000,-13.3313Z"/>
+<path id="shaft" fill="#bccbda" d="M1.5000,-22.0813 L-3.0000,-22.0813 L-3.0000,-13.3313 L3.0000,-13.3313 L3.0000,-15.0813 L1.5000,-15.0813 L1.5000,-22.0813Z"/>
+<path id="cone" fill="#57baae" d="M-16.7300,-11.1432 L-17.2500,-11.6332 L-18.0000,-11.6332 L-21.0000,-11.6332 L-21.0000,-9.0424 L-10.4500,-9.0424 L-10.4500,-6.3313 L-9.2000,-6.3313 L-4.9500,-6.3313 L-4.9500,-7.5932 L-8.9000,-9.6732 L-8.9000,-11.6332 L-9.2000,-11.6332 L-10.9000,-11.6332 L-11.4200,-11.1432 L-11.5800,-11.1432 L-12.1000,-11.6332 L-13.7000,-11.6332 L-15.8000,-11.6332 L-16.0500,-11.6332 L-16.5700,-11.1432 L-16.7300,-11.1432Z M16.5700,-11.1432 L16.0500,-11.6332 L15.8000,-11.6332 L13.7000,-11.6332 L12.1000,-11.6332 L11.5800,-11.1432 L11.4200,-11.1432 L10.9000,-11.6332 L9.2000,-11.6332 L8.9000,-11.6332 L8.9000,-9.6732 L4.9500,-7.5932 L4.9500,-6.3313 L9.2000,-6.3313 L10.4500,-6.3313 L10.4500,-9.0424 L21.0000,-9.0424 L21.0000,-11.6332 L18.0000,-11.6332 L17.2500,-11.6332 L16.7300,-11.1432 L16.5700,-11.1432Z"/>
+<path id="guard" fill="#6f99d1" d="M13.7000,-12.5332 L10.1000,-12.5332 L10.1000,-15.5000 L8.9000,-15.5000 L8.9000,-11.7332 L15.8000,-11.7332 L15.8000,-12.5332 L15.2000,-12.5332 L15.2000,-16.5190 L13.7000,-16.5190 L13.7000,-12.5332Z M-13.7000,-12.5332 L-10.1000,-12.5332 L-10.1000,-15.5000 L-8.9000,-15.5000 L-8.9000,-11.7332 L-15.8000,-11.7332 L-15.8000,-12.5332 L-15.2000,-12.5332 L-15.2000,-16.5190 L-13.7000,-16.5190 L-13.7000,-12.5332Z"/>
+<path id="bond" fill="#f3ce43" d="M11.4200,-11.1432 L11.5800,-11.1432 L12.1000,-11.6332 L15.5000,-11.6332 L15.5000,-11.7332 L9.2000,-11.7332 L9.2000,-11.6332 L10.9000,-11.6332 L11.4200,-11.1432Z M-11.4200,-11.1432 L-11.5800,-11.1432 L-12.1000,-11.6332 L-15.5000,-11.6332 L-15.5000,-11.7332 L-9.2000,-11.7332 L-9.2000,-11.6332 L-10.9000,-11.6332 L-11.4200,-11.1432Z"/>
+<path id="ring" fill="#f47d37" d="M-6.0135,-8.1532 L-8.1404,-9.2732 L-4.9500,-9.2732 L-4.9500,-8.1532 L-6.0135,-8.1532Z M4.9500,-8.1532 L4.9500,-9.2732 L8.1404,-9.2732 L6.0135,-8.1532 L4.9500,-8.1532Z"/>
+<path id="washer" fill="#eff4fa" d="M4.6500,-9.2732 L7.0000,-9.2732 L7.0000,-9.7732 L4.6500,-9.7732 L4.6500,-9.2732Z M-4.6500,-9.2732 L-7.0000,-9.2732 L-7.0000,-9.7732 L-4.6500,-9.7732 L-4.6500,-9.2732Z"/>
+<path id="nut" fill="#d4ac60" d="M4.5000,-12.2732 L6.9253,-12.2732 L6.9253,-9.7732 L4.5000,-9.7732 L4.5000,-12.2732Z M-4.5000,-12.2732 L-4.5000,-9.7732 L-6.9253,-9.7732 L-6.9253,-12.2732 L-4.5000,-12.2732Z"/>
+<path id="wheel" fill="#50657b" d="M1.5400,-17.0113 L5.1475,-14.2122 L5.6200,-13.8313 L8.1500,-13.8313 L8.1500,-18.8313 L9.6500,-20.3313 L11.1500,-18.8313 L11.1500,-13.8313 L12.3500,-13.8313 L12.3500,-18.8313 L14.4750,-20.9563 L16.6000,-18.8313 L16.6000,-13.8313 L18.1000,-13.8313 L19.7500,-16.4313 L21.4000,-13.8313 L22.9500,-13.8313 L23.4000,-14.2813 L23.4000,-18.4313 L22.8000,-19.0313 L18.5000,-19.0313 L18.5000,-25.8313 L17.9000,-26.4313 L-17.9000,-26.4313 L-18.5000,-25.8313 L-18.5000,-19.0313 L-22.8000,-19.0313 L-23.4000,-18.4313 L-23.4000,-14.2813 L-22.9500,-13.8313 L-21.4000,-13.8313 L-19.7500,-16.4313 L-18.1000,-13.8313 L-16.6000,-13.8313 L-16.6000,-18.8313 L-14.4750,-20.9563 L-12.3500,-18.8313 L-12.3500,-13.8313 L-11.1500,-13.8313 L-11.1500,-18.8313 L-9.6500,-20.3313 L-8.1500,-18.8313 L-8.1500,-13.8313 L-5.6200,-13.8313 L-3.0400,-15.9113 L-3.0400,-22.0813 L1.5400,-22.0813 L1.5400,-17.0113Z"/>
+</g><clipPath id="zoom"><rect x="666" y="119" width="420" height="354" rx="4"/></clipPath></defs>
+<text x="32" y="97" fill="#334d61" font-family="Arial, sans-serif" font-weight="700" font-size="18" text-anchor="start">01    Wheel at rest</text>
+<text x="666" y="97" fill="#334d61" font-family="Arial, sans-serif" font-weight="700" font-size="18" text-anchor="start">02    Washer seat, enlarged</text>
+<use href="#assembly" transform="translate(326 460) scale(12.1)"/>
+<rect x="666" y="119" width="420" height="354" fill="#f6f9fb"/>
+<g clip-path="url(#zoom)"><use href="#assembly" transform="translate(464 778) scale(51)"/></g>
+<rect width="420" height="354" x="666" y="119" fill="none" stroke="#a6bdcc" rx="4"/>
+<rect x="374" y="304" width="99" height="84" fill="none" stroke="#102d41" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="175" y="567" fill="#24455c" font-family="Arial, sans-serif" font-weight="600" font-size="17" text-anchor="middle">42 mm panel sample</text>
+<text x="421" y="567" fill="#24455c" font-family="Arial, sans-serif" font-weight="600" font-size="17" text-anchor="middle">Encoder body</text>
+<path d="M144 552V416L171 337 M421 552V489L378 431" fill="none" stroke="#263e52" stroke-width="1.35"/>
+<circle cx="171" cy="337" r="3" fill="#263e52"/><circle cx="378" cy="431" r="3" fill="#263e52"/>
+<rect x="667" y="489" width="17" height="17" rx="2" stroke="#526a7e" fill="#f47d37"/>
+<text x="692" y="503" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">PETG ring</text>
+<rect x="809" y="489" width="17" height="17" rx="2" stroke="#526a7e" fill="#eff4fa"/>
+<text x="834" y="503" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Washer</text>
+<rect x="951" y="489" width="17" height="17" rx="2" stroke="#526a7e" fill="#d4ac60"/>
+<text x="976" y="503" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">M9 nut</text>
+<rect x="667" y="523" width="17" height="17" rx="2" stroke="#526a7e" fill="#6f99d1"/>
+<text x="692" y="537" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Guard</text>
+<rect x="809" y="523" width="17" height="17" rx="2" stroke="#526a7e" fill="#57baae"/>
+<text x="834" y="537" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Front</text>
+<rect x="951" y="523" width="17" height="17" rx="2" stroke="#526a7e" fill="#a5b4c6"/>
+<text x="976" y="537" fill="#152e43" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Bushing</text>
+<text x="666" y="570" fill="#943e14" font-family="Arial, sans-serif" font-weight="700" font-size="16" text-anchor="start">Wide face against the washer   •   1.12 mm high</text>
+<path d="M32 593H1088" stroke="#b4c6d5"/>
+<text x="32" y="622" fill="#405970" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Ø17.80 mm entrance    /    Ø9.90 mm bore    /    1.26 mm minimum straight land</text>
+<text x="1088" y="622" fill="#405970" font-family="Arial, sans-serif" font-weight="400" font-size="16" text-anchor="end">CAD geometry only</text>
+</svg>

@@ -7,6 +7,7 @@
 | Design question | Files | Status |
 | --- | --- | --- |
 | Which rod and encoder fit? | [Six populated drawings and interactive sections](studies/Layout-B/README.md) · [R1 design rationale](X1C-R1/SignalSnagger-X1C-R1/AI-Handoff.md) | Choose matching rear and lid widths and the correct wheel. The R1 package uses 7½ inches. |
+| What if the encoder cup proves hard to print? | [Funnel and tapered ring](studies/Layout-B/Funnel-backup/README.md) · [Threaded section](studies/Layout-B/Funnel-backup/Threaded-section.svg) | Backup only. The R1 cup and Robert’s test sequence remain current. |
 | What led to the flat rear? | [B1–B8 joints and slices](2W/modular-antenna/README.md) · [B8 rear](2W/modular-antenna/SignalSnagger-B8-Rear-Chassis.FCStd) · [B7 latch](2W/modular-antenna/SignalSnagger-B7-Latch-Exploded.FCStd) | Earlier studies used a 202 mm common shell. The new grip, antenna chamber and mast share a bed face. |
 | How does the compass fold? | [2W reference](2W/README.md) · [Folding motion](2W/Compass-swing.mp4) | Recheck travel and magnetic effects with the current receiver before field use. |
 | How do the shield and leads fit around the ferrite rod? | [2V shield study](studies/2V-shield/) · [FreeCAD fit model](studies/2V-shield/SignalSnagger-2V-shield-fit.FCStd) | Separate trial with an insulated copper overlap. |
