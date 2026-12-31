@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="564" viewBox="0 0 1200 564" role="img" aria-labelledby="title desc">
+  <title id="title">A screwless battery door trial</title>
+  <desc id="desc">An inside view of the lid shows the existing tongue at left, with two proposed hooks and an indicative release position at right. Two sections show the lid sliding left to engage the hooks. The release mechanism is still to be designed.</desc>
+  <style>
+    text {font:18px Arial,sans-serif;fill:#18384a}
+    .headline {font-size:30px;font-weight:bold}
+    .head {font-size:22px;font-weight:bold}
+    .tag {font-size:15px;font-weight:bold;letter-spacing:1px;fill:#116e68}
+    .note {font-size:16px}
+    .em {font-weight:bold}
+  </style>
+  <rect width="1200" height="564" fill="#fff"/>
+  <text x="28" y="43" class="headline">A screwless battery door that holds at both ends</text>
+  <text x="28" y="75">One short slide engages all three hooks. A recessed catch would keep the door from sliding back.</text>
+  <path d="M545 101V448" stroke="#c4d5d9"/>
+  <text x="28" y="121" class="head">Inside of the door</text>
+  <g transform="translate(274 833.5) scale(6.3 -6.3)">
+    <rect x="-38" y="66.1" width="76" height="46" rx="2.5" fill="#e6eef2" stroke="#536b78" stroke-width=".2"/>
+    <path d="M-35.4,66.9 35.4,66.9 36.121,67.051 36.721,67.477 37.1,68.108 37.2,68.7 37.2,85.591 37.05,86.29 36.625,86.866 36.001,87.215 35.288,87.278 34.38,86.869 33.61,86.396 32.727,86.203 31.829,86.312 31.019,86.712 30.385,87.356 29.999,88.174 29.906,89.073 30.114,89.952 30.6,90.714 31.311,91.272 32.166,91.565 33.07,91.559 33.921,91.255 34.38,90.931 35.005,90.583 35.717,90.523 36.392,90.762 36.908,91.256 37.2,92.209 37.2,108.9 37.049,109.738 36.615,110.471 35.952,111.006 35.144,111.275 34.8,111.3 -34.8,111.3 -35.638,111.149 -36.371,110.715 -36.906,110.052 -37.175,109.244 -37.2,108.9 -37.2,68.7 -37.049,67.979 -36.623,67.379 -35.992,67 -35.4,66.9Z M36.3,68.7 36.152,68.205 35.755,67.873 35.417,67.8 35.4,67.8 -35.4,67.8 -35.895,67.948 -36.227,68.345 -36.3,68.683 -36.3,68.7 -36.3,108.9 -36.15,109.554 -35.729,110.077 -35.123,110.365 -34.8,110.4 34.8,110.4 35.454,110.25 35.977,109.829 36.265,109.223 36.3,108.9 36.3,92.209 36.152,91.746 35.763,91.454 35.277,91.441 34.973,91.607 34.095,92.175 33.092,92.466 32.047,92.457 31.049,92.149 30.181,91.566 29.517,90.759 29.113,89.796 29.003,88.756 29.196,87.729 29.675,86.801 30.401,86.05 31.312,85.538 32.332,85.31 33.374,85.384 34.352,85.755 34.973,86.193 35.419,86.387 35.895,86.287 36.225,85.929 36.3,85.591 36.3,68.7Z" fill="#15948b" fill-rule="evenodd"/>
+    <rect x="-35.9" y="75.1" width="3.4" height="29" fill="#203e54"/>
+    <path d="M28.3 74h3.4v7h-3.4Z M28.3 97.5h3.4v7h-3.4Z" fill="#203e54"/>
+    <circle cx="32.6" cy="88.9" r="2.1" fill="#fff6e7" stroke="#ac4914" stroke-width=".4" stroke-dasharray=".85 .45"/>
+  </g>
+  <text x="82" y="218" class="em">29 mm tongue</text>
+  <text x="82" y="240" class="note">Existing end</text>
+  <text x="438" y="204" text-anchor="end" class="em">Two 7 mm hooks</text>
+  <text x="438" y="226" text-anchor="end" class="note">Former screw end</text>
+  <text x="437" y="279" text-anchor="end" class="em" style="fill:#a44816">Proposed release</text>
+  <path d="M443 274H465" stroke="#a44816" stroke-width="2"/>
+  <path d="M354 349H161L177 338M161 349L177 360" stroke="#203e54" stroke-width="3" fill="none"/>
+  <text x="258" y="333" text-anchor="middle" class="em">Slide 1.80 mm to close</text>
+  <text x="274" y="396" text-anchor="middle" class="tag">CONTINUOUS GREASE TRACK</text>
+  <text x="570" y="121" class="head">Section through one new hook</text>
+  <g transform="translate(570 0)">
+    <text y="161" class="tag">1   LOWER LID</text>
+    <svg y="184" width="288" height="222" viewBox="0 0 288 222" overflow="hidden">
+      <g transform="translate(-576 -600) scale(24 -24)">
+        <path d="M28.7,-25 26.2,-25 26.2,-31.5 29.6,-31.5 29.6,-30.02 28,-29.7738 28,-28.1 29.6,-28.1 29.6,-27.35 29.564,-27.1366 29.4599,-26.9469 29.2993,-26.8018 29.1,-26.7175 28.95,-26.7 28.7,-26.7 28.7,-25Z M35.5,-31.5 36,-31.5 36,-25 35.5,-25 35.5,-31.5Z" fill="#12837b"/>
+        <g transform="translate(1.8 -0.2)" fill="#203e54">
+          <path d="M28.3,-29.82 30.2,-30.1123 30.2,-31.5 31.7,-31.5 31.7,-29.37 30.8,-28.47 28.3,-28.47 28.3,-29.82Z"/>
+          <rect x="22" y="-33.7" width="15" height="2.2"/>
+        </g>
+      </g>
+    </svg>
+    <text x="144" y="435" text-anchor="middle">Hook clears the ledge.</text>
+  </g>
+  <g transform="translate(882 0)">
+    <text y="161" class="tag">2   SLIDE LEFT</text>
+    <svg y="184" width="288" height="222" viewBox="0 0 288 222" overflow="hidden">
+      <g transform="translate(-576 -600) scale(24 -24)">
+        <path d="M28.7,-25 26.2,-25 26.2,-31.5 29.6,-31.5 29.6,-30.02 28,-29.7738 28,-28.1 29.6,-28.1 29.6,-27.35 29.564,-27.1366 29.4599,-26.9469 29.2993,-26.8018 29.1,-26.7175 28.95,-26.7 28.7,-26.7 28.7,-25Z M35.5,-31.5 36,-31.5 36,-25 35.5,-25 35.5,-31.5Z" fill="#12837b"/>
+        <g transform="translate(0 0)" fill="#203e54">
+          <path d="M28.3,-29.82 30.2,-30.1123 30.2,-31.5 31.7,-31.5 31.7,-29.37 30.8,-28.47 28.3,-28.47 28.3,-29.82Z"/>
+          <rect x="22" y="-33.7" width="15" height="2.2"/>
+        </g>
+      </g>
+    </svg>
+    <text x="144" y="435" text-anchor="middle">Ramp draws lid in 0.20 mm.</text>
+  </g>
+  <path d="M28 464H1170" stroke="#c4d5d9"/>
+  <rect x="28" y="486" height="16" width="24" fill="#203e54"/><text x="61" y="500" class="note">Moving lid and hooks</text>
+  <rect x="276" y="486" height="16" width="24" fill="#12837b"/><text x="309" y="500" class="note">Fixed ledge and wall in section</text>
+  <text x="1170" text-anchor="end" y="500" class="note">Trial geometry · Release position only</text>
+  <text x="28" y="539" class="em">To open, press the catch, slide the lid toward the former screw end and lift it off.</text>
+</svg>

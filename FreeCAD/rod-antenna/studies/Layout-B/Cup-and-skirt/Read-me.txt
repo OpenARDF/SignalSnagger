@@ -1,0 +1,6 @@
+SignalSnagger    /    Closed skirt and encoder cup
+Open SignalSnagger-Cup-Review.html first. Use the slider to check wheel travel.
+
+The six populated assemblies use three antenna lengths. Choose Threaded for the M9 trial with wheel T, or Smooth for the PCB-specified encoder with wheel S. Use the matching wheel and the new common guard. The inspection control opens the exploded view.
+
+SignalSnagger-Cup-Fit-Sample.FCStd shows the test panel, guard and removable locator. Do not print the modeled bond layer. All STEP files are individual parts in assembly coordinates. Orient them on the bed as shown in the review. 01 and 02 are alternative samples. 07 and 08 are alternative front panels. The web is temporary and must be removed. These are fit-study files. No machine code is included.

@@ -2,6 +2,7 @@
 # Format documentation: https://kicad.org/help/file-formats/
 
 # Temporary files
+.DS_Store
 *.000
 *.bak
 *.bck
@@ -65,6 +66,14 @@ __pycache__/
 !/FreeCAD/rod-antenna/studies/2V-rear-support/Rear-2V-Slice-Comparison.csv
 !/FreeCAD/rod-antenna/2W/STEP/Parts.csv
 !/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-2W-Slice-Estimates.csv
+!/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B6-Slice-Results.csv
+!/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B7-Slice-Results.csv
+!/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B8-Slice-Results.csv
+!/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/Print-register.csv
+!/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/Bench-results.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Blockers.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Slice-results.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/SignalSnagger-2W-Clearances.csv
+
+# The full B8 exchange model is tracked in the adjacent lossless ZIP.
+/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B8-202mm-Populated.step

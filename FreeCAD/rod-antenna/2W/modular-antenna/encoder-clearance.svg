@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="654" viewBox="0 0 1120 654" role="img" aria-labelledby="title desc">
+  <title id="title">SignalSnagger 2W encoder clearance at full push</title>
+  <desc id="desc">Matched radial CAD sections with the V2 wheel pressed down 0.80 mm. The V2 pin slot leaves a path through the front panel. The original 2W cover has continuous plastic under the two splash rings. The central shaft opening remains in both.</desc>
+  <defs>
+    <!-- Coordinates in the two sections are radius and height in millimetres.
+         The wheel is seated on the 25 mm shaft and displaced by 0.80 mm. -->
+    <path id="wheel" d="M3.04 26.4313V14.2313L3.44 13.8313H4.8V18.8313L6.15 20.1813 7.5 18.8313V13.8313H8.65V18.8313L12.625 22.8063 16.6 18.8313V13.8313H24.95V26.4313Z" fill="#203e54" stroke="#153344" stroke-width=".035"/>
+    <path id="shaft" d="M0 23.7813H3V9.8813H0Z M0 10.6813H4.25V5.6813H0Z" fill="#80919a"/>
+    <clipPath id="window"><rect width="502" height="346"/></clipPath>
+    <g id="gap" fill="none" stroke="#172f3e" stroke-width="1.6">
+      <path d="M0 0V44 M-4 7L0 0 4 7 M-4 37L0 44 4 37"/>
+    </g>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#18384a;font-size:18px}
+      .small {font-size:16px}
+      .label {font-weight:bold;font-size:15px;letter-spacing:1.4px;fill:#116e68}
+      .head {font-size:23px;font-weight:bold}
+      .measure {font-size:17px;font-weight:bold}
+      .white {fill:#fff;font-weight:bold;font-size:14px}
+    </style>
+  </defs>
+  <rect width="1120" height="654" fill="#fff"/>
+  <text class="label" x="42" y="35">SIGNALSNAGGER   /   80m   /   ENCODER PUSH SWITCH</text>
+  <text x="41" y="75" style="font-size:32px;font-weight:bold">Same stepped wheel, two ways to mount the splash rings</text>
+  <text x="42" y="105">CAD sections at 0.80 mm push with the wheel seated on the modeled 25 mm shaft. The shaft is on the left.</text>
+  <text class="head" x="42" y="152">V2 collar with split pins</text>
+  <text class="head" x="576" y="152">Original 2W cover with integral rings</text>
+  <g transform="translate(42 170)">
+    <g clip-path="url(#window)">
+      <rect width="502" height="346" fill="#f0f5f6"/>
+      <g transform="translate(-62 560) scale(32 -32)" stroke-linejoin="round" stroke-width=".04">
+        <use xlink:href="#shaft"/>
+        <use xlink:href="#wheel" transform="translate(0 -.8)"/>
+        <path fill="#b8c9d3" stroke="#556f82" d="M5.15 9.0424H8.6V10.419H5.15Z M13.8 9.0424H26V11.619H15.4V10.419H13.8Z"/>
+        <path fill="#23847c" stroke="#12554d" d="M14.2 10.419H15.2V16.519H13.8V10.819Z M5.15 10.419H8.2L8.6 10.819V11.619H6.65V15.499H5.15Z"/>
+        <path fill="#ce682b" stroke="#a64e21" d="M9.12 15.142H9.9V13.642H9.12Z M12.5 13.642H13.28V15.142H12.5Z"/>
+        <path fill="#efad66" stroke="#a64e21" d="M10.05 7.842L10.25 7.592H12.15L12.35 7.842V11.942L12.75 12.892V13.192H11.75V9.542H10.65V13.192H9.65V12.892L10.05 11.942Z"/>
+        <!-- A continuous open route verified in all three pin slots. -->
+        <path d="M11.2 17V13.417H9.15V7.3" fill="none" stroke="#075ddb" stroke-width=".136" stroke-linejoin="round"/>
+        <path fill="#075ddb" d="M8.93 7.63L9.15 7.11 9.37 7.63Z"/>
+      </g>
+      <use xlink:href="#gap" x="200" y="143.5"/>
+      <text x="191" y="170" class="measure" text-anchor="end">1.41</text>
+      <text x="196" y="104" text-anchor="middle" class="white" transform="rotate(-90 196 104)">SKIRT</text>
+      <text x="438" y="247" text-anchor="middle" class="measure">Cover</text>
+      <text x="90" y="325" class="label">INSIDE CASE</text>
+    </g>
+    <text x="0" y="375" style="fill:#0751be;font-weight:bold">Open path through the pin slot</text>
+    <text x="0" y="400">The bridge clears the skirt by 1.41 mm. Water could</text>
+    <text x="0" y="423">pass around the locking strip and through the cover.</text>
+  </g>
+  <g transform="translate(576 170)">
+    <g clip-path="url(#window)">
+      <rect width="502" height="346" fill="#f0f5f6"/>
+      <g transform="translate(-62 560) scale(32 -32)" stroke-linejoin="round" stroke-width=".04">
+        <use xlink:href="#shaft"/>
+        <use xlink:href="#wheel" transform="translate(0 -.8)"/>
+        <path fill="#23847c" stroke="#12554d" d="M5.15 9.0424H26V11.6332H15.8L15.2 12.2332V16.519H13.7V11.6332H7.25L6.65 12.2332V15.5H5.15Z"/>
+      </g>
+      <use xlink:href="#gap" x="196" y="143.5"/>
+      <text x="222" y="170" class="measure">1.40</text>
+      <text x="196" y="104" text-anchor="middle" class="white" transform="rotate(-90 196 104)">SKIRT</text>
+      <text x="295" y="235" class="white" text-anchor="middle">ONE-PIECE COVER</text>
+      <text x="90" y="325" class="label">INSIDE CASE</text>
+    </g>
+    <text x="0" y="375" style="fill:#116e68;font-weight:bold">No pin holes or collar seam</text>
+    <text x="0" y="400">The skirt clears the cover by 1.40 mm. The opening</text>
+    <text x="0" y="423">around the shaft remains a possible water path.</text>
+  </g>
+  <path d="M42 608H1078" stroke="#cad5d9"/>
+  <text x="42" y="634" class="small">Section through one of three pins. Orange shows the pin and lock. Blue traces open space in CAD. Actual leakage is untested.</text>
+</svg>
