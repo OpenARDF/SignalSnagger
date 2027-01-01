@@ -71,6 +71,8 @@ __pycache__/
 !/FreeCAD/rod-antenna/2W/modular-antenna/SignalSnagger-B8-Slice-Results.csv
 !/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/Print-register.csv
 !/FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1/Bench-results.csv
+!/FreeCAD/rod-antenna/STEP-R2/Baseline.csv
+!/FreeCAD/rod-antenna/STEP-R2/Checks.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Blockers.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/Print/Slice-results.csv
 !/FreeCAD/rod-antenna/studies/2W-folding-platform/SignalSnagger-2W-Clearances.csv
