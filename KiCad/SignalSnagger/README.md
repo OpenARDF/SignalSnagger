@@ -1,4 +1,4 @@
-# SignalSnagger hardware 0.4.9
+# SignalSnagger hardware 0.4.10
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -172,6 +172,19 @@ openings with mask subtraction disabled.
 | JP202 | 2 | Both printed bridge marks fit between the unequal openings. Keep both copper bridges. |
 | T901 | 1 | The back outline stops short of T101 pad 4. Keep both transformer positions and winding labels. |
 
+## Silkscreen text in 0.4.10
+
+All 30 references and 12 transformer winding labels from
+[#69](https://github.com/OpenARDF/SignalSnagger/issues/69) are visible at
+the board minimum height of 0.80 mm. Keep these details when updating the board.
+
+- U103 reads vertically in the gap between its two upper pads. Keep the
+  pin 1 mark and the orientation of the part unchanged.
+- C909, C910 and C906 form a narrow column in component order. The 0.10 mm
+  strokes leave space between the three rows and the R909 and R907 marks.
+- Preserve the winding labels, primes and center taps in the two local
+  Coilcraft footprints. Check them from the back of the board after placement.
+
 ## Match the rod enclosure
 
 The recovered PCB used to model the rod receiver has SHA-256 `917fed24e2890b2d0eb447ca1b56ba0804786704a0d6086ef326e53f60fbb96a`. Adding the 0.4.1 title-block revision changes that digest to `ecd9b1c3eafa6c33f057a4a382e3d8b480d7350b2db7e56b5bf7d9132398b86b`. The 0.4.2 board has SHA-256 `d97393cb3b84b6fd3107fddfdace74584e8b3a53cdf55060fe41c7a6c0a8c4d5`. All three board files match byte for byte with the revision line removed. Copper, pads, holes and component positions are unchanged from the fit model's source.
@@ -203,23 +216,22 @@ Only the silkscreen changed in the fabrication plots. All four copper layers,
 both mask and paste layers, board outline and drills match 0.4.8. All nine
 locks, component positions and 663 pin connections are unchanged.
 
+The 0.4.10 board has SHA-256 `36f6f6e642b4635c2571f8658ce87e05ee837626f560b9929d85ca89398fcf82`.
+Only the revision and the 42 silkscreen text placements, sizes and strokes
+changed in the PCB file. The copper, masks, paste, drills, outline and all
+179 nets match 0.4.9.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.9 has zero ERC warnings and 42 DRC warnings, with zero errors,
-disconnected items or parity findings.
-Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
-are temporarily accepted for development. A new ID, duplicate or error fails
-the check. Remove fixed IDs and link the matching issue in each fix PR.
-
-| Check | Remaining in 0.4.9 | High priority work |
-| --- | ---: | --- |
-| DRC | 42 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
-
-`just kicad-release-check` requires zero warnings for promotion to `main`.
+0.4.10 passes `just kicad-release-check` with zero ERC and DRC warnings,
+errors, disconnected items or schematic parity findings. The
+[development exception list](../../scripts/kicad-warnings.json) is empty.
+Any new warning fails the check. Track it as a high-priority issue under
+the [warning policy](../../CODEX_WORKFLOW.md#warning-policy).
 
 ## Review before fabrication
 
-- The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Resolve the remaining findings, review the markings and regenerate all manufacturing files from the approved design.
+- The [Gerber and drill files](Gerber/) and [HTML parts list](SignalSnagger.html) are historical 0.4 exports. **Do not order from them.** The board also carries an older silkscreen date. Check the markings and the fabricator's print limits, then regenerate all manufacturing files from the approved design.
 - Run `just kicad-check` and `just receiver-sim` from the repository root. The [simulation notes](../../Docs/receiver-simulation-roadmap.md#rev-048-rf-to-headphone-case) describe the model and its limitations. Bench measurements and physical enclosure fit are still pending.

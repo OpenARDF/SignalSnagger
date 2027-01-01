@@ -73,7 +73,7 @@ kicad-check: spice-check spice-regression
 kicad-release-check: spice-check spice-regression
     python3 ./scripts/kicad_check.py --release
 
-# Run the 0.4.9 RF-to-headphone case with standalone ngspice.
+# Run the 0.4.10 RF-to-headphone case with standalone ngspice.
 receiver-sim rf_peak_uv="10":
     python3 ./scripts/receiver-sim.py --rf-peak-uv "{{rf_peak_uv}}"
 

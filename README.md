@@ -19,7 +19,7 @@ SignalSnagger is an 80m band radio orienteering (ARDF) direction-finding receive
 
 <b>Mechanical Design</b>
 
-Start the **80m rod receiver** review with [Layout B and Robert’s X1 Carbon fit trials](FreeCAD/rod-antenna/X1C-R1/README.md). [Download the R1 ZIP](FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1.zip) for the 7½-inch design. Print the paired battery track sample first. The [rod design archive](FreeCAD/rod-antenna/) includes the other lengths, 2W compass and 2V prototypes. The populated fit model uses the Rev 0.4 board. Check the [0.4.9 PCB](KiCad/SignalSnagger/) and actual hardware before relying on the clearances. Physical fit, drainage and RF checks remain open.
+Start the **80m rod receiver** review with [Layout B and Robert’s X1 Carbon fit trials](FreeCAD/rod-antenna/X1C-R1/README.md). [Download the R1 ZIP](FreeCAD/rod-antenna/X1C-R1/SignalSnagger-X1C-R1.zip) for the 7½-inch design. Print the paired battery track sample first. The [rod design archive](FreeCAD/rod-antenna/) includes the other lengths, 2W compass and 2V prototypes. The populated fit model uses the Rev 0.4 board. Check the [0.4.10 PCB](KiCad/SignalSnagger/) and actual hardware before relying on the clearances. Physical fit, drainage and RF checks remain open.
 
 The [square-loop designs](Docs/enclosure-study/README.md) use a symmetrical grip for either hand, recessed controls and a separately accessible battery. The bottom-facing jack and recessed switches reduce direct splash exposure. Water resistance still needs testing. The schematic and BOM support troubleshooting and repair.
 
@@ -27,7 +27,7 @@ The custom Polycase KT-70 cover requires a continuous 45° exterior bevel around
 
 <b>Electronics Design</b>
 
-[Review the 0.4.9 KiCad project and outstanding checks](KiCad/SignalSnagger/README.md) · [Schematic PDF](Schematic.pdf). The archived Gerber files and HTML parts list predate this layout.
+[Review the 0.4.10 KiCad project and fabrication checklist](KiCad/SignalSnagger/README.md) · [Schematic PDF](Schematic.pdf). The archived Gerber files and HTML parts list predate this layout.
 
 The electronics design is optimized to avoid part obsolescence and to provide high performance. SignalSnagger uses a Software Defined Radio design, utilizing a quadrature sampling detector to provide high dynamic range and to maximize software-upgradable features. A 25-MHz processor capable of sampling the baseband signal can filter and process the audio to achieve reliable signal strength indication and signal detection and supports DSP algorithms to achieve unparalleled SNR performance to detect weak signals deep in the noise.
 
