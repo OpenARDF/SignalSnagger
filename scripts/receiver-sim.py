@@ -5,12 +5,13 @@ import argparse
 from array import array
 import cmath
 import json
-from math import degrees, isfinite, sqrt, tau
+from math import degrees, log10, isfinite, sqrt, tau
 import os
 from statistics import mean, pstdev
 import subprocess
 import sys
 
+from audio_variants import FULL_ONLY
 from audio_spice import channel, prepare_audio
 from kicad_check import ROOT
 from receiver_spice import circuit_lines, run_deck
@@ -32,8 +33,7 @@ C924 R113 C116 C919 R914 C122 XU302 XU103 C111 XT101 XU102 R109 R108
 C114 C918 R112 R915 R117 C121 C920 R916 XU901 C106 R106 XQ102 XQ103 R105
 C107 R103 R104 R122 R120 R121 R110 R111 XU101 XU106 C119 C126 L101
 C120 C105 L102 L103 C110 R107 XU202 C311 R306 C901 R903 C902 R901 R902
-R930 R931 R310 R311 C310 R304 R305 C227 R217 R218 R301 R302 C304
-C313 R307 XD301 R308 R313 C314 R309
+C310 R304 R305 C227 R217 R218 R301 R302 C304
 """.split()
 
 
@@ -101,7 +101,7 @@ def main():
     parser.add_argument("--rf-peak-uv", type=float, default=RF_PEAK_VOLTS * 1e6,
                         help="open-circuit amplitude at the 50-ohm source, in microvolts")
     # Both decks see the same two-cell battery. Specify the load per ear
-    # because JP301 is open and this receiver path drives only U304.
+    # for the primary U304 path of a full board in DAC mode.
     parser.add_argument("--rail-v", type=float, default=7.4, help="switched battery rail in volts")
     parser.add_argument("--load-ohms", type=float, default=32, help="resistive load at J301.4")
     args = parser.parse_args()
@@ -127,14 +127,18 @@ def main():
         "Ebias rf_bias 0 Net-_J909-Pin_1_ 0 1",
         f"Vrf source 0 SIN(0 {rf_peak} {LO_HZ + OFFSET_HZ})",
         "Rsource source Net-_J105-Pin_1_ 50",
-        *circuit_lines(exported_lines, RF_REFS),
     ]
-    # U302B pin 7 precedes R301/R302 and C304. Since 0.4.1 the net named
-    # Q_amped is downstream of that network, at the processor input.
+    # Preserve the detector loading when the entire Q amplifier is omitted.
+    lean_refs = [ref for ref in RF_REFS if ref.lstrip("X") not in FULL_ONLY]
+    lean_wave = simulate(output, ngspice, "rf-lean",
+                         rf + circuit_lines(exported_lines, lean_refs + ["R323"]),
+                         "v(i_adc)", "20n")
+    rf.extend(circuit_lines(exported_lines, RF_REFS))
+    # U302 pin 7 precedes the mirrored PD3 coupling and bias network.
     q_amp = circuit_lines(exported_lines, ["XU302"])[0].split()[7].lower()
     rf_waveform = simulate(
         output, ngspice, "rf", rf,
-        f"v(i_amped) v(q_amped) v(i_adc) v(rf_gain_dac) v(rf_bias) v({q_amp})", "20n",
+        f"v(i_amped) v(q_adc) v(i_adc) v(rf_gain_dac) v(rf_bias) v({q_amp})", "20n",
     )
     # Keep both captures aligned to the same RF run. Only the ADC stream
     # supplies the firmware input and existing summary measurements.
@@ -151,6 +155,12 @@ def main():
     q_tone = 2 * sum((q - q_bias) * phase for (_, _, q), phase in zip(settled, phases)) / len(settled)
     if min(abs(i_tone), abs(q_tone)) < 1e-6:
         raise RuntimeError("The expected beat is missing from I or Q")
+    lean = settled_window(lean_wave)
+    lean_bias = mean(row[1] for row in lean)
+    lean_tone = 2 * sum((i - lean_bias) * phase for (_, i), phase in zip(lean, phases)) / len(lean)
+    lean_db = 20 * log10(abs(lean_tone / i_tone))
+    if abs(lean_db) > 0.3 or abs(lean_bias - i_bias) > 0.01:
+        raise RuntimeError("Review the lean detector termination and ADC bias")
     dac_source, inputs, codes = adc_to_dac(program, adc_waveform)
     (output / "as-wired-codes.tsv").write_text(
         "time_s\tadc_code\tdac_code\n" + "".join(
@@ -158,7 +168,7 @@ def main():
             for (time, _), adc, dac in zip(adc_waveform, inputs, codes)
         )
     )
-    audio = [*dac_source, *channel(exported_lines, "U304", args.rail_v, args.load_ohms)]
+    audio = [*dac_source, *channel(exported_lines, "U304", args.rail_v, args.load_ohms, digital=True)]
     headphone = simulate(output, ngspice, "as-wired", audio, "v(jack)", "2u")
     headphone_settled = settled_window(headphone)
     ac_rms = pstdev(voltage for _, voltage in headphone_settled)
@@ -178,7 +188,7 @@ def main():
 
     summary = {
         "kicad": version,
-        "schematic_revision": "0.4.10",
+        "schematic_revision": "0.4.11",
         "gain_dac_output_v": mean(row[4] for row in rf_waveform),
         "rf_bias_output_v": mean(row[5] for row in rf_waveform),
         "ngspice": next(line.strip() for line in subprocess.check_output(
@@ -187,6 +197,7 @@ def main():
         "rf_source_ohms": 50, "headphone_load_ohms": args.load_ohms,
         "switched_rail_v": args.rail_v, "headphone_contact": "J301.4",
         "adc_reference_v": ADC_REFERENCE, "i_adc_dc_v": i_bias, "q_adc_dc_v": q_bias,
+        "lean_i_beat_peak_v": abs(lean_tone), "lean_i_relative_to_full_db": lean_db,
         "i_amped_dc_v": mean(row[1] for row in rf_waveform),
         "i_beat_peak_v": abs(i_tone), "q_beat_peak_v": abs(q_tone),
         "q_phase_relative_to_i_deg": degrees(cmath.phase(q_tone / i_tone)),

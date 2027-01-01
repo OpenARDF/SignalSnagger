@@ -11,11 +11,14 @@ the project remains portable.
 | --- | --- | --- | --- |
 | Q101–Q103 | `SS_SMMBT2222ALT1G` | 2N2222A-class Gummel-Poon model and onsemi device limits | Not yet correlated to a measured SMMBT2222ALT1G lot at 3.5-3.7 MHz |
 | Q104 | `SS_SMMBFJ310LT3G` | Square-law N-channel JFET constrained by the onsemi DC ratings | Estimated capacitances and channel modulation. Check against actual parts and windings. |
-| U104, U105, U301 | `SS_DG9422E` | Vishay published on-resistance and nominal capacitance | Charge injection and control feedthrough omitted |
+| U104, U105 | `SS_DG9422E` | Vishay published on-resistance and nominal capacitance | Charge injection and control feedthrough omitted |
 | RV101 | `SS_POT_10K` | Schematic resistance | Linear, nominal midscale |
 | U101 | `SS_MIC6211_BIAS` | MIC6211 nominal open-loop gain and 2.5 MHz GBP | DC bias servo with approximate output headroom |
 | U106 | `SS_MCP4726_FIXED` | 12-bit DAC with VDD reference, fixed code 1024 | I²C, settling, and noise omitted |
-| U303, U903 | `SS_MCP4018_50K` | 50 kΩ ladder, terminal B tied to VSS, fixed tap 64 | I²C and analog rail protection omitted |
+| U301 | `SS_TMUX1133` | Three 2 Ω switches with 1 GΩ off resistance | No switching charge or capacitance |
+| U305 | `SS_TLV9001` | Follower with 5 Ω source impedance | No dynamics or rail limits |
+| U306 | `SS_PCA9306` | Bus placeholder | No translation or timing model |
+| U303, U903 | `SS_MCP4531` | 50 kΩ, terminal B at AUD_MID, tap 64/128 | I²C and analog rail protection omitted |
 | T101 | `SS_PWB_4_CLC` | Coilcraft published inductance, DCR, 1:4 impedance ratio, and bandwidth | Coupling and capacitance are nominal; S-parameter fit is Stage 2 |
 | U102 | `SS_PI5C3253` | Diodes Incorporated truth table, on-resistance, and capacitance | Behavioral switches omit nonlinear distortion and charge injection |
 | U103 | `SS_REF4132B25` | TI 2.5 V part selected by the BOM/MPN and the circuit's mid-supply bias requirement | Nominal DC behavior only; startup/noise/load regulation are simplified |
@@ -75,7 +78,7 @@ correlation of loaded audio levels remains open in [#70](https://github.com/Open
 - Microchip, *MCP4706/MCP4716/MCP4726 Data Sheet*:
   <https://ww1.microchip.com/downloads/en/DeviceDoc/22272C.pdf>
 - Microchip, *MCP4017/18/19 Data Sheet*:
-  <https://www.microchip.com/en-us/product/MCP4018>
+  <https://www.microchip.com/en-us/product/MCP4531>
 - Microchip, *AVR128DA28/32/48/64 Data Sheet*:
   <https://www.microchip.com/en-us/product/AVR128DA48>
 

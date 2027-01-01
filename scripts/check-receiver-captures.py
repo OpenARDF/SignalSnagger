@@ -12,11 +12,11 @@ def check(output):
     lines = (output / "rf.dat").read_text().splitlines()
     columns = lines[0].lower().split()
     rows = [list(map(float, line.split())) for line in lines[1:]]
-    # The B outputs are package pin 7. Q_amped now names the divided ADC signal.
+    # The B outputs are package pin 7. Q_ADC follows the PD3 coupling network.
     netlist = (output / "reference.cir").read_text().splitlines()
     unscaled = [next(line for line in netlist if line.startswith(ref + " ")).split()[7]
                 for ref in ("XU901", "XU302")]
-    for stem, nodes in (("iq-amped", unscaled), ("iq", ["I_ADC", "Q_amped"])):
+    for stem, nodes in (("iq-amped", unscaled), ("iq", ["I_ADC", "Q_ADC"])):
         data = output / (stem + ".cf32")
         if not data.exists():
             raise ValueError(f"Missing {data.name}")

@@ -1,5 +1,7 @@
 # LM386 gain and headphone response
 
+For the new board use the [0.4.11 assembly guide and bench checklist](production-audio.md). The source routing, gain results and assembly instructions below document the 0.4.10 baseline.
+
 The 0.4.10 schematic drives one earphone from U304 and the other from U902.
 Use **32 Ω per channel** as the nominal resistive load with JP301 open.
 These are simulation results. [Issue #70](https://github.com/OpenARDF/SignalSnagger/issues/70)

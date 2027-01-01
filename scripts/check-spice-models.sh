@@ -34,13 +34,15 @@ U105 SS_DG9422E
 U106 SS_MCP4726_FIXED
 U201 SS_AVR128DA48_PASS_44K1
 U202 SS_SI5351_QSD
-U301 SS_DG9422E
+U301 SS_TMUX1133
 U302 SS_TS912_DUAL
-U303 SS_MCP4018_50K
+U303 SS_MCP4531
 U304 SS_LM386_1
+U305 SS_TLV9001
+U306 SS_PCA9306
 U901 SS_TS912_DUAL
 U902 SS_LM386_1
-U903 SS_MCP4018_50K
+U903 SS_MCP4531
 RV101 SS_POT_10K
 D301 SS_MSS1P4_M3
 MODELS
@@ -52,6 +54,6 @@ if ! grep -Fxq 'XQ104 Net-_JP105-B_ Net-_Q101-B_ Net-_Q104-S_ SS_SMMBFJ310LT3G' 
 	exit 1
 fi
 
-echo "Rev 0.4.10 SPICE model assignments verified for 22 references."
+echo "Rev 0.4.11 SPICE model assignments verified for 24 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
 echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."

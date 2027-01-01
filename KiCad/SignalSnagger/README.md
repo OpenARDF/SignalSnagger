@@ -1,4 +1,6 @@
-# SignalSnagger hardware 0.4.10
+# SignalSnagger hardware 0.4.11
+
+See the [0.4.11 audio assembly guide](../../Docs/production-audio.md) for the two populations and verification results. Earlier revision notes below describe the removed JP301 and superseded parts.
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -8,7 +10,7 @@ The previous published layout dated from June 2024. The 0.4 design in commit `16
 
 Install the standard KiCad 9.0.4 symbol and footprint libraries and use the
 default global library tables. Open the project from a clean checkout.
-The [project table](sym-lib-table) loads [25 symbols](SignalSnagger.kicad_sym)
+The [project table](sym-lib-table) loads [29 symbols](SignalSnagger.kicad_sym)
 through `${KIPRJMOD}`. Keep it beside the [footprint table](fp-lib-table).
 No custom global entries are needed. Run `just kicad-check` and confirm that
 `build/kicad/erc.json` has no missing or mismatched symbols
@@ -225,7 +227,7 @@ changed in the PCB file. The copper, masks, paste, drills, outline and all
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.10 passes `just kicad-release-check` with zero ERC and DRC warnings,
+0.4.11 passes `just kicad-release-check` with zero ERC and DRC warnings,
 errors, disconnected items or schematic parity findings. The
 [development exception list](../../scripts/kicad-warnings.json) is empty.
 Any new warning fails the check. Track it as a high-priority issue under

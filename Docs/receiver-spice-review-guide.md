@@ -45,7 +45,7 @@ standalone end-to-end simulation deck.
 
 Run `just spice-regression` for the nominal LM386 and AVR hold tests.
 `just audio-check` checks U304 and U902 with 32 Ω per channel at 7.4 V.
-Use `just audio-sim` for the [full load and supply sweep](lm386-audio.md).
+Use `just audio-sim` for the [full load and supply sweep](production-audio.md).
 The [KiCad warning policy](../KiCad/SignalSnagger/README.md) applies only
 to known design findings. Export diagnostics fail verification.
 Record skipped checks and their blockers.

@@ -76,16 +76,15 @@ def export_netlist(path):
             PROJECT / "SignalSnagger.kicad_sch")
 
 
-def check_board(release):
+def check_board(release, project=PROJECT, reports=ROOT / "build/kicad"):
     version()
-    reports = ROOT / "build/kicad"
     reports.mkdir(parents=True, exist_ok=True)
     # A failed export must never reuse yesterday's clean report.
     def report(tool, command, extension, *extra):
         path = reports / f"{command}.json"
         path.unlink(missing_ok=True)
         print(run_cli(tool, command, "--severity-all", "--format", "json", *extra,
-                      "-o", path, PROJECT / f"SignalSnagger.{extension}"))
+                      "-o", path, project / f"SignalSnagger.{extension}"))
         return json.loads(path.read_text())
 
     drc = report("pcb", "drc", "kicad_pcb", "--schematic-parity")

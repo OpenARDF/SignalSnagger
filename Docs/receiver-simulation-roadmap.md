@@ -65,16 +65,14 @@ The stimulus at J105 is 3.6008 MHz with a 50 Ω source and a 3.6000 MHz LO.
 This conducted test bypasses the antenna and sense path. The RF deck
 includes the recovered U106 DAC and U101 bias circuit. U106 is fixed at
 code 1024 with a 5 V supply reference. Both decks use 7.4 V on `+VSW` by
-default. U303 at tap 64 and U304 drive a 32 Ω load at J301.4 with JP301
-open and the U301 analog Q feed off. Use `just receiver-sim 10 7.4 16`
+default. U303 at tap 64 and U304 drive a 32 Ω load at J301.4 with U301 parked at AUD_MID. The [0.4.11 audio checks](production-audio.md) also exercise both detector populations and both jack contacts. Use `just receiver-sim 10 7.4 16`
 for the same RF input with a 16 Ω earphone. The last two arguments accept
 6–8.4 V and 4–32 Ω per channel.
 
 The 12-bit ADC samples `I_ADC` at 48 ksample/s with a 2.048 V reference.
 C227 (2.2 µF) couples the U901B output to that node. R217 (14.7 kΩ) and
 R218 (10.2 kΩ) set the bias from the 2.5 V `Vref` to GNDD. They replace
-the archived R918/R919 I-channel divider. The Q channel retains its
-divider and C304. The host helper runs the existing firmware's neutral-gain,
+the archived R918/R919 I-channel divider. The full Q channel uses a matched divider and C304. The host helper runs the existing firmware's neutral-gain,
 filter-off direct path to the 10-bit DAC. Each run saves the schematic
 netlist, decks, logs, ADC/DAC codes, I/Q samples, headphone waveform and
 `summary.json` under `build/`.
@@ -214,7 +212,7 @@ to verify both against the raw voltages in `rf.dat`.
 
 | Recording | I channel | Q channel |
 | --- | --- | --- |
-| `iq.cf32` | I_ADC after C227 and the bias divider | Q_amped after R301/R302 and C304 |
+| `iq.cf32` | I_ADC after C227 and the bias divider | Q_ADC after R301/R302 and C304 |
 | `iq-amped.cf32` | U901B pin 7 before C227 | U302B pin 7 before the divider |
 
 Compare the two to separate amplifier behavior from the ADC input networks.

@@ -252,3 +252,40 @@ RW NTAP 5 100
 RSC 3 2 1G
 RSD 4 2 1G
 .ENDS SS_MCP4018_50K
+* Audio routing, nominal closed switches only. Off-state capacitance,
+* switching transients, code changes and the digital protocols are omitted.
+.SUBCKT SS_TMUX1133 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+B1A A1 8 V={(V(6,8)<1.5 && V(11,8)<1.5) ? 5 : 0}
+B1B B1 8 V={(V(6,8)<1.5 && V(11,8)>1.5) ? 5 : 0}
+B2A A2 8 V={(V(6,8)<1.5 && V(10,8)<1.5) ? 5 : 0}
+B2B B2 8 V={(V(6,8)<1.5 && V(10,8)>1.5) ? 5 : 0}
+B3A A3 8 V={(V(6,8)<1.5 && V(9,8)<1.5) ? 5 : 0}
+B3B B3 8 V={(V(6,8)<1.5 && V(9,8)>1.5) ? 5 : 0}
+R1A 12 14 R={V(A1,8)>1.5 ? 2 : 1e9}
+R1B 13 14 R={V(B1,8)>1.5 ? 2 : 1e9}
+R2A 2 15 R={V(A2,8)>1.5 ? 2 : 1e9}
+R2B 1 15 R={V(B2,8)>1.5 ? 2 : 1e9}
+R3A 5 4 R={V(A3,8)>1.5 ? 2 : 1e9}
+R3B 3 4 R={V(B3,8)>1.5 ? 2 : 1e9}
+.ENDS SS_TMUX1133
+
+* Pins: A0 SCL SDA VSS A W B VDD. Midscale is 64 of 128.
+.SUBCKT SS_MCP4531 1 2 3 4 5 6 7 8 PARAMS: CODE=64
+RA 5 TAP {MAX(50000*(128-CODE)/128,0.001)}
+RB TAP 7 {MAX(50000*CODE/128,0.001)}
+RW TAP 6 100
+RSC 2 4 1G
+RSD 3 4 1G
+.ENDS SS_MCP4531
+
+* Unity follower approximation. 5 ohms is a fixture assumption.
+.SUBCKT SS_TLV9001 1 2 3 4 5
+EBUF BUF 2 3 2 1
+ROUT BUF 1 5
+.ENDS SS_TLV9001
+
+* No bus traffic in the analog study. Do not use for level qualification.
+.SUBCKT SS_PCA9306 1 2 3 4 5 6 7 8
+RSC 3 6 1G
+RSD 4 5 1G
+.ENDS SS_PCA9306
