@@ -65,23 +65,28 @@ spice-regression:
     python3 ./scripts/test-spice.py
     python3 ./scripts/test-sense-null.py
 
+# Check assembly options and generate both audio placement lists.
+audio-variants:
+    python3 ./scripts/audio_variants.py
+
 # Verify both loaded audio channels at the nominal supply and headphone load.
 audio-check:
     python3 ./scripts/audio-sim.py --nominal
+    python3 ./scripts/test-audio-routing.py
 
 # Sweep the loaded audio paths at three supplies and four resistive loads.
 audio-sim:
     python3 ./scripts/audio-sim.py
 
 # Check the schematic, board and simulations for Development1.
-kicad-check: spice-check spice-regression audio-check
+kicad-check: spice-check spice-regression audio-variants audio-check
     python3 ./scripts/kicad_check.py
 
 # Require zero warnings for promotion and publication.
-kicad-release-check: spice-check spice-regression audio-check
+kicad-release-check: spice-check spice-regression audio-variants audio-check
     python3 ./scripts/kicad_check.py --release
 
-# Run the 0.4.10 RF-to-headphone case with standalone ngspice.
+# Run the 0.4.11 RF-to-headphone case with standalone ngspice.
 receiver-sim rf_peak_uv="10" rail_v="7.4" load_ohms="32":
     python3 ./scripts/receiver-sim.py --rf-peak-uv {{quote(rf_peak_uv)}} --rail-v {{quote(rail_v)}} --load-ohms {{quote(load_ohms)}}
 

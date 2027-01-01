@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.10")
+		(rev "0.4.11")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:Conn_01x01_Female"
@@ -11712,7 +11712,7 @@
 			)
 		)
 	)
-	(global_label "Q_amped"
+	(global_label "Q_ADC"
 		(shape input)
 		(at 102.87 114.3 0)
 		(fields_autoplaced yes)
@@ -13022,7 +13022,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "0fac0199-4032-4f23-bcdf-98487dc2973f")
 		(property "Reference" "C214"
@@ -24950,4 +24950,5 @@
 	(wire (pts (xy 224.79 24.13) (xy 224.79 34.29)) (stroke (width 0) (type default)) (uuid "a7e3541f-18f3-475e-a8db-aad161a25fa2"))
 	(junction (at 224.79 24.13) (diameter 0) (color 0 0 0 0) (uuid "560aaad9-2770-451b-b7e4-e5e1ac03b9ec"))
 	(junction (at 224.79 34.29) (diameter 0) (color 0 0 0 0) (uuid "c01dbaed-8dba-4e2a-8fc2-0d218fe8f101"))
+	(global_label "IQ_SEL" (shape bidirectional) (at 102.87 76.2 270) (effects (font (size 1.12 1.12)) (justify right bottom)) (uuid "03b7ade3-540c-5755-966f-3fd179786e76"))
 )

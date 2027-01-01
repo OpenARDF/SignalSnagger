@@ -7,7 +7,7 @@
 	(title_block
 		(title "SignalSnagger")
 		(date "2026-02-25")
-		(rev "0.4.10")
+		(rev "0.4.11")
 	)
 	(lib_symbols
 		(symbol "SignalSnagger:TS912IDT"
@@ -6834,7 +6834,7 @@
 		)
 		(uuid "580d8d05-e61c-4297-a5cf-5fcc2af4d142")
 	)
-	(text "DAC slave addr: 0x61 (MCP4726A1T-E/CH)"
+	(text "RF gain DAC  0x62 (MCP4726A2T-E/CH)"
 		(exclude_from_sim no)
 		(at 163.83 157.48 0)
 		(effects
@@ -10357,7 +10357,7 @@
 		)
 		(uuid "ffb2c8b8-25f0-44a0-86ae-11f33470a25b")
 	)
-	(global_label "SCL0"
+	(global_label "SCL_5"
 		(shape input)
 		(at 190.5 137.16 0)
 		(fields_autoplaced yes)
@@ -10401,7 +10401,7 @@
 			)
 		)
 	)
-	(global_label "SDA0"
+	(global_label "SDA_5"
 		(shape input)
 		(at 190.5 139.7 0)
 		(fields_autoplaced yes)
@@ -16567,7 +16567,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7a00b53a-8bfc-43c2-873c-aca7817a58d8")
 		(property "Reference" "R931"
 			(at 267.97 109.22 90)
@@ -19673,7 +19673,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "abd561bd-564f-4a4d-9f14-919c8df1e06c")
 		(property "Reference" "R310"
 			(at 241.3 134.62 90)
@@ -20199,7 +20199,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b972a5ba-6913-4f3f-94ef-09c7a636ade6")
 		(property "Reference" "R311"
 			(at 241.3 146.05 90)
@@ -23787,7 +23787,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f9de3880-e897-4973-9572-dd24921d145d")
 		(property "Reference" "R930"
 			(at 267.97 97.79 90)
@@ -24361,4 +24361,5 @@
 		)
 	)
 	(embedded_fonts no)
+	(global_label "Q_DET" (shape bidirectional) (at 215.9 64.77 0) (effects (font (size 1.12 1.12)) (justify left bottom)) (uuid "51168dfc-6403-5d75-b3a2-dbeb6646c95d"))
 )
