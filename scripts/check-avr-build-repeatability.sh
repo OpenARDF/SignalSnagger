@@ -13,9 +13,9 @@ cleanup() {
 trap cleanup EXIT
 
 printf 'SignalSnagger AVR repeatability: pass 1 of 2\n'
-SIGNALSNAGGER_BUILD_ROOT="$first_build" "$repo_root/scripts/avr-build.sh"
+SIGNALSNAGGER_BUILD_ROOT="$first_build" "$repo_root/scripts/avr-build.sh" "${1:-prototype}"
 printf 'SignalSnagger AVR repeatability: pass 2 of 2\n'
-SIGNALSNAGGER_BUILD_ROOT="$second_build" "$repo_root/scripts/avr-build.sh"
+SIGNALSNAGGER_BUILD_ROOT="$second_build" "$repo_root/scripts/avr-build.sh" "${1:-prototype}"
 
 for artifact in SignalSnagger.elf SignalSnagger.hex; do
 	if ! cmp -s "$first_build/$artifact" "$second_build/$artifact"; then

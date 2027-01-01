@@ -28,6 +28,14 @@ def check(tree):
     components = {c.get("ref"): c for c in tree.findall("components/comp")}
     pins = {f"{p.get('ref')}.{p.get('pin')}": net.get("name")
             for net in tree.findall("nets/net") for p in net}
+    # Check the firmware's physical port assignments independently of the
+    # net labels. A swapped pin can pass both ERC and schematic parity.
+    ports = {p.get("pin"): p.get("pinfunction") for p in tree.findall("nets/net/node")
+             if p.get("ref") == "U201"}
+    for number, port in zip("4 6 7 9 12 13 22 23 26 48".split(),
+                            "PB0 PB2 PB3 PB5 PC2 PC3 PD2 PD3 PD6 PA4".split()):
+        if ports.get(number) != port:
+            raise ValueError(f"Firmware expects U201.{number} on {port}")
     if "JP301" in components:
         raise ValueError("JP301 can bridge two driven outputs")
     missing = (LEAN_ONLY | FULL_ONLY | COMMON | UNUSED) - components.keys()
@@ -65,6 +73,9 @@ U902.5 C912.2
 J301.4 C325.1 R315.1
 J301.1 C326.1 C912.1
 R315.2 D201.1 D202.1 C204.1
+U201.48 D202.2
+U201.6 U205.15 U205.16
+U201.7 U205.17
 U201.13 U306.3 U202.4
 U201.12 U306.4 U202.5
 U306.6 U106.5 U303.2 U903.2 R330.2
@@ -117,6 +128,13 @@ def export(tree, output):
 def lean_population(block):
     # KiCad 9 stores one top-level block per footprint or symbol unit.
     # Preserve UUIDs, nets, formatting and unrelated population options.
+    # Carry the population through to the printed assembly instructions.
+    if block.startswith('\t(text "Full I/Q is shown.'):
+        return block.replace("Full I/Q is shown. Fit R112 and C912.",
+                             "Lean mono shown. Omit R112 and C912.")
+    if block.startswith('\t(text "Lean mono uses R323,'):
+        return block.replace("Lean mono uses R323, R324 and C326 instead.",
+                             "Fit R323, R324 and C326 on this build.")
     board = block.startswith("\t(footprint ")
     if not board and not re.match(r"\t\(symbol\s", block):
         return block
@@ -130,6 +148,21 @@ def lean_population(block):
     return re.sub(r"\(dnp (yes|no)\)", "(dnp yes)" if omit else "(dnp no)", block, count=1)
 
 
+def check_footprints(project, omit):
+    # Check native board DNP flags as well as the schematic-derived BOM.
+    blocks = re.split(r"(?m)(?=^\t\(\w)", (project / "SignalSnagger.kicad_pcb").read_text())
+    flags = {}
+    for block in blocks:
+        if block.startswith("\t(footprint "):
+            ref = re.search(r'\(property "Reference" "([^"]+)"', block)
+            attr = re.search(r"\(attr ([^)]*)\)", block)
+            if ref:
+                flags[ref[1]] = bool(attr and "dnp" in attr[1].split())
+    for ref in LEAN_ONLY | FULL_ONLY | COMMON | UNUSED:
+        if flags.get(ref) != (ref in omit or ref in UNUSED):
+            raise ValueError(f"Check {project.name} board population at {ref}")
+
+
 def verify_lean(folder, full):
     target = folder / "lean"
     target.mkdir(exist_ok=True)
@@ -141,12 +174,15 @@ def verify_lean(folder, full):
             shutil.copyfile(path, target / path.name)
         elif path.name == "spice" or path.suffix == ".pretty":
             shutil.copytree(path, target / path.name, dirs_exist_ok=True)
+    if "Lean mono shown. Omit R112 and C912." not in (target / "audio.kicad_sch").read_text():
+        raise ValueError("Check the assembly instructions on the lean audio drawing")
     lean = check(read_parts(target, folder / "lean.xml"))
     for ref, part in full.items():
         expected = ref in FULL_ONLY or (ref not in LEAN_ONLY and
                                          part.find("property[@name='dnp']") is not None)
         if expected != (lean[ref].find("property[@name='dnp']") is not None):
             raise ValueError(f"Lean assembly mismatch for {ref}")
+    check_footprints(target, FULL_ONLY)
     check_board(True, target, target)
 
 
@@ -161,4 +197,5 @@ if __name__ == "__main__":
     folder.mkdir(parents=True, exist_ok=True)
     tree = read_parts(PROJECT, folder / "audio.xml")
     export(tree, folder)
+    check_footprints(PROJECT, LEAN_ONLY)
     verify_lean(folder, check(tree))

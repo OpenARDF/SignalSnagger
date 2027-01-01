@@ -20,6 +20,16 @@ Foreground-only receiver frequencies and configuration values must not be
 declared `volatile`. If a future ISR begins accessing one, add an explicit
 atomic accessor or transfer event rather than relying on `volatile`.
 
+## Production audio
+
+The foreground owns I2C, the PB5/PB0 selectors and all settling delays.
+It publishes a byte-sized audio gate to the DSP interrupt. The DSP then
+publishes gain, feedthrough and signed cue data together in the existing
+frame slots. A parked path supplies a centered DAC value. Analog bypass
+continues acquisition while gating both the incoming program and any
+residual filter output. See the [assembly guide](Docs/production-audio.md)
+for fault containment, image selection and bench checks.
+
 ## Runtime lockup containment
 
 The hardware watchdog uses a two-second period. Foreground code may execute

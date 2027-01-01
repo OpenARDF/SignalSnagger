@@ -31,9 +31,14 @@ just doctor
 just --list
 just test
 just avr-build
+just avr-audio-builds
 just check
 just avr-repeatability
 ```
+
+The standard AVR recipe builds the prototype. The [0.4.11 audio guide](Docs/production-audio.md#selecting-the-firmware)
+identifies the separate lean and full test images. Both `just check`
+and `just avr-repeatability` exercise all three configurations.
 
 Products remain under the ignored `build/` directory. The portable wrapper
 does not modify Microchip Studio's tracked `Debug` directory or its generated

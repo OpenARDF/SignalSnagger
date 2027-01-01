@@ -34,7 +34,7 @@
 
 /******************************************************
  * Set the text that gets displayed to the user       */
-#define SW_REVISION "0.38.5"
+#define SW_REVISION "0.38.5a"
 
 //#define TRANQUILIZE_WATCHDOG
 
@@ -47,9 +47,9 @@
  * I2C Slave Addresses                                 */
 #define SI5351_I2C_SLAVE_ADDR			0xC0   
 #define DISPLAY_I2C_SLAVE_ADDR			0x78
-#define DIGITAL_POT_I_I2C_SLAVE_ADDR	0x2F
-#define DIGITAL_POT_Q_I2C_SLAVE_ADDR	0x2F
-#define RF_GAIN_DAC_I2C_SLAVE_ADDR		0x61
+/* Audio pot addresses live in audio_routing.h. U106 is MCP4726A2.
+ * Unlike the two legacy constants above, these addresses are seven-bit. */
+#define RF_GAIN_DAC_I2C_SLAVE_ADDR		0x62
 /*******************************************************/
 
 /*******************************************************/

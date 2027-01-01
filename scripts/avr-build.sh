@@ -8,7 +8,15 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 firmware_root="$repo_root/Software/AVR128DA48/SignalSnagger"
 project_file="$firmware_root/SignalSnagger.cppproj"
-build_root="${SIGNALSNAGGER_BUILD_ROOT:-$repo_root/build/avr}"
+# A separate output directory prevents a production check from replacing
+# the prototype firmware used by the existing single-image release recipe.
+case "${1:-prototype}" in
+	prototype) assembly=0; folder=avr ;;
+	lean) assembly=1; folder=avr-lean ;;
+	full) assembly=2; folder=avr-full ;;
+	*) printf 'Expected prototype, lean or full\n' >&2; exit 2 ;;
+esac
+build_root="${SIGNALSNAGGER_BUILD_ROOT:-$repo_root/build/$folder}"
 cxx="$AVR_TOOLCHAIN_ROOT/bin/avr-g++"
 cc="$AVR_TOOLCHAIN_ROOT/bin/avr-gcc"
 objcopy="$AVR_TOOLCHAIN_ROOT/bin/avr-objcopy"
@@ -45,6 +53,7 @@ common_flags=(
 	-funsigned-char
 	-funsigned-bitfields
 	-DDEBUG
+	-DSIGNALSNAGGER_AUDIO_BUILD="$assembly"
 	-I"$firmware_root/Config"
 	-I"$firmware_root/include"
 	-I"$firmware_root/utils"

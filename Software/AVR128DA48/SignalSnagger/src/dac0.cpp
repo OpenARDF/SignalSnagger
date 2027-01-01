@@ -24,6 +24,7 @@
 
 
 #include "dac0.h"
+#include "audio_path.h"
 #include "tcb.h"
 
 static void VREF_init(void);
@@ -61,6 +62,10 @@ void DAC0_init(void)
     PORTD.PIN6CTRL |= PORT_ISC_INPUT_DISABLE_gc;
     /* Disable pull-up resistor */
     PORTD.PIN6CTRL &= ~PORT_PULLUPEN_bm;   
+#if SIGNALSNAGGER_AUDIO_BUILD
+	/* Preload the midpoint before exposing PD6 to the buffer. */
+	DAC0_setVal(AUDIO_DAC_CENTER);
+#endif
     DAC0.CTRLA = DAC_ENABLE_bm          /* Enable DAC */
                | DAC_OUTEN_bm;           /* Enable output buffer */
 //                | DAC_RUNSTDBY_bm;       /* Enable Run in Standby mode */

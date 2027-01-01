@@ -4,6 +4,7 @@
 #include <type_traits>
 
 #include "audio_path.h"
+#include "audio_routing.h"
 #include "battery_estimator.h"
 #include "CircularFloatBuff.h"
 #include "CircularStringBuff.h"
@@ -1106,6 +1107,148 @@ void testGoertzelAnalyzesSelectedCwOffsetCenter()
 	}
 }
 
+struct FakeAudioIo
+{
+	bool second;
+	bool rejectFirst;
+	bool badRead;
+	bool badSelect;
+	uint8_t code[2];
+	uint8_t select;
+	uint8_t gate;
+	unsigned writes;
+	unsigned waits;
+	explicit FakeAudioIo(bool full) : second(full), rejectFirst(false), badRead(false),
+		badSelect(false), code{64, 64}, select(0), gate(0), writes(0), waits(0) {}
+
+	bool write(uint8_t addr, uint8_t command, uint8_t value)
+	{
+		CHECK(addr == 0x2f || addr == 0x2e);
+		CHECK(command == 0 && value <= 128);
+		if (addr == 0x2e ? !second : rejectFirst) return false;
+		++writes;
+		code[addr == 0x2e] = value;
+		return true;
+	}
+	bool read(uint8_t addr, uint8_t command, uint8_t* data)
+	{
+		CHECK(command == 0x0c);
+		if (addr == 0x2e && !second) return false;
+		data[0] = 0;
+		data[1] = code[addr == 0x2e] ^ (badRead ? 1 : 0);
+		return true;
+	}
+	bool route(bool analog, bool stereo)
+	{
+		CHECK(!stereo || analog);
+		if (analog)
+		{
+			CHECK(code[0] == 0 && (!second || code[1] == 0));
+			CHECK(gate == AUDIO_PARKED);
+		}
+		select = (analog ? 32 : 0) | (stereo ? 1 : 0);
+		return !badSelect;
+	}
+	void output(AudioGate value) { gate = value; }
+	void wait(uint16_t ms) { waits += ms; }
+};
+
+void testAssemblyAudioRouting()
+{
+	for (int full = 0; full <= 1; ++full)
+	{
+		FakeAudioIo io(full);
+		AudioRouting<FakeAudioIo> audio(io, full, 0, 2);
+		CHECK(audio.begin(4));
+		CHECK(io.select == 0 && io.gate == AUDIO_PROGRAM && io.waits >= 1200);
+		CHECK(io.code[0] == 16 && io.code[1] == (full ? 18 : 64));
+		CHECK(audio.next(4));
+		CHECK(io.select == 32 && io.gate == AUDIO_CUES);
+		CHECK(audio.volume(8));
+		CHECK(io.code[0] == 64 && (!full || io.code[1] == 66));
+		CHECK(audio.next(8));
+		CHECK(io.select == (full ? 33 : 0));
+		CHECK(io.gate == (full ? AUDIO_CUES : AUDIO_PROGRAM));
+		if (full) CHECK(audio.next(8));
+		CHECK(io.select == 0 && io.gate == AUDIO_PROGRAM);
+		CHECK(audio.mute(true, 8));
+		CHECK(io.gate == AUDIO_CUES && io.select == 0);
+		CHECK(audio.mute(false, 8));
+		CHECK(io.gate == AUDIO_PROGRAM);
+		audio.stop();
+		CHECK(io.code[0] == 0 && (!full || io.code[1] == 0));
+		CHECK(io.gate == AUDIO_PARKED && io.select == 0);
+		CHECK(audio.begin(4));
+		io.badRead = true;
+		CHECK(!audio.volume(5));
+		CHECK(audio.failed() && io.gate == AUDIO_PARKED && io.select == 0);
+		CHECK(io.code[0] == 0 && (!full || io.code[1] == 0));
+		CHECK(!audio.next(5));
+	}
+	for (int fault = 0; fault < 4; ++fault)
+	{
+		FakeAudioIo io(fault != 0);
+		io.rejectFirst = fault == 1;
+		io.badSelect = fault == 2;
+		AudioRouting<FakeAudioIo> audio(io, fault != 3);
+		CHECK(!audio.begin(4));
+		CHECK(audio.failed() && io.gate == AUDIO_PARKED && !io.select);
+	}
+	CHECK(audioWiper(0, 4) == 0 && audioWiper(1, -10) == 1);
+	CHECK(audioWiper(10, 12) == 128);
+	int tickSum = 0;
+	int peak = 0;
+	for (uint8_t index = 0; index < AUDIO_TICK_FRAMES; ++index)
+	{
+		const int value = audioTick(index);
+		tickSum += value;
+		if (value > peak) peak = value;
+	}
+	CHECK(tickSum == 0 && peak == 32);
+	CHECK(audioTick(0) == 0 && audioTick(AUDIO_TICK_FRAMES - 1) == 0);
+	CHECK(audioCue(256) == 32 && audioCue(-256) == -32);
+	CHECK(audioCue(127) == audioCue(128) && audioCue(-127) == audioCue(-128));
+	/* Reserve eight DAC counts without attenuating small receiver signals.
+	 * Compare every 12-bit input with both extremes of the cue waveform. */
+	AudioPathProcessor path;
+	path.Reset(AUDIO_FILTER_OFF);
+	for (uint16_t raw = 0; raw < 4096; ++raw)
+	{
+		const uint16_t base = audioDirectDacValue(raw, AUDIO_NEUTRAL_GAIN, true, 0, true);
+		CHECK(base >= 8 && base <= 1015);
+		if (raw >= 32 && raw <= 4060)
+			CHECK(base == audioDirectDacValue(raw, AUDIO_NEUTRAL_GAIN, true, 0));
+		for (int sign = -1; sign <= 1; sign += 2)
+		{
+			const int cue = 32 * sign;
+			const int mixed = audioDirectDacValue(raw, AUDIO_NEUTRAL_GAIN, true, cue, true);
+			AudioFrame frame;
+			path.ProcessFrame(raw - AUDIO_ADC_CENTER, AUDIO_NEUTRAL_GAIN, true,
+				cue, AUDIO_FILTER_OFF, CW_OFFSET_DEFAULT_SETTING, &frame, true);
+			CHECK(mixed == frame.dacValue);
+			CHECK(mixed >= 0 && mixed <= 1023);
+			CHECK(mixed == base + 8 * sign);
+		}
+	}
+}
+
+void testAnalogRouteRejectsFilterTailButRetainsAnalysis()
+{
+	AudioPathProcessor processor;
+	processor.Reset(AUDIO_FILTER_400_HZ, CW_OFFSET_DEFAULT_SETTING);
+	AudioFrame frame;
+	for (int index = 0; index < 160; ++index)
+	{
+		processor.ProcessFrame(index % 16 < 8 ? 1600 : -1600, AUDIO_NEUTRAL_GAIN,
+			true, 0, AUDIO_FILTER_400_HZ, CW_OFFSET_DEFAULT_SETTING, &frame);
+	}
+	processor.ProcessFrame(111, AUDIO_NEUTRAL_GAIN, false, 32,
+		AUDIO_FILTER_400_HZ, CW_OFFSET_DEFAULT_SETTING, &frame);
+	CHECK(frame.dacValue == AUDIO_DAC_CENTER + 8);
+	CHECK(frame.analysisSample == AUDIO_ADC_CENTER + 111);
+	CHECK(audioDirectDacValue(4095, AUDIO_NEUTRAL_GAIN, false, -32) == AUDIO_DAC_CENTER - 8);
+}
+
 void testAudioPathUsesSignedSaturatingGainAndDacScaling()
 {
 	CHECK(audioScaleAndSaturate(100, AUDIO_NEUTRAL_GAIN, 0) == 100);
@@ -1612,6 +1755,8 @@ int main()
 	testGoertzelReadyBlockIsNotOverwritten();
 	testGoertzelUsesReleasedSaturationThreshold();
 	testGoertzelAnalyzesSelectedCwOffsetCenter();
+	testAssemblyAudioRouting();
+	testAnalogRouteRejectsFilterTailButRetainsAnalysis();
 	testAudioPathUsesSignedSaturatingGainAndDacScaling();
 	testDirectAudioPreservesEveryCenteredSampleWithoutLegacyWrapping();
 	testAudioBacklogTripsOnlyAfterSustainedDrops();

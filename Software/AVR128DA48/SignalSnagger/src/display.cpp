@@ -37,7 +37,12 @@ void Display::begin(display_t id) {
 	}
 	ddramStart = ADDRESS_DDRAM;
 	lines = 4;
+#if SIGNALSNAGGER_AUDIO_BUILD
+	/* U205 is on PB2/PB3. PC2/PC3 service the clock and translated pots. */
+	I2C_1_Init();
+#else
 	I2C_0_Init();
+#endif
 	reset();
 	init();
 	cls();
@@ -345,6 +350,10 @@ bool Display::display_write_bulk(uint8_t regAddr, uint8_t *data, uint8_t bytes)
 {
 	uint8_t tries = 5;
 	bool fail;
+#if SIGNALSNAGGER_AUDIO_BUILD
+	while(tries-- && (fail = I2C_1_SendData(this->i2cAddr, regAddr, data, bytes) != bytes));
+#else
 	while(tries-- && (fail = I2C_0_SendData(this->i2cAddr, regAddr, data, bytes) != bytes));
+#endif
 	return(fail);
 }

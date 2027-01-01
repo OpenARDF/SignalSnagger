@@ -65,8 +65,18 @@ void mcu_init(void)
 	}
 
 	for (uint8_t i = 0; i < 8; i++) {
+#if SIGNALSNAGGER_AUDIO_BUILD
+		/* Do not override the two external DAC-mode defaults, even briefly. */
+		if (i == 0 || i == 5) continue;
+#endif
 		*((uint8_t *)&PORTB + 0x10 + i) |= 1 << PORT_PULLUPEN_bp;
 	}
+#if SIGNALSNAGGER_AUDIO_BUILD
+	PORTB.OUTCLR = PIN0_bm | PIN5_bm;
+	PORTB.PIN0CTRL &= ~PORT_PULLUPEN_bm;
+	PORTB.PIN5CTRL &= ~PORT_PULLUPEN_bm;
+	PORTB.DIRSET = PIN0_bm | PIN5_bm;
+#endif
 
 // 	for (uint8_t i = 0; i < 8; i++) {
 // 		*((uint8_t *)&PORTC + 0x10 + i) |= 1 << PORT_PULLUPEN_bp;

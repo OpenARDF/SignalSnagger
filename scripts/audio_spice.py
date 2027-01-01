@@ -1,10 +1,12 @@
 """Shared SignalSnagger audio fixtures for the receiver and LM386 studies."""
 
 import cmath
+import os
+import subprocess
 from math import sqrt, tau
 import xml.etree.ElementTree as ET
 
-from kicad_check import PROJECT, run_cli
+from kicad_check import PROJECT, ROOT, run_cli
 from audio_variants import export
 from receiver_spice import circuit_lines, prepare
 
@@ -100,3 +102,39 @@ def tone(samples, period=500):
     if rms[0] <= 1e-12:
         raise ValueError("Missing fundamental")
     return rms[0], sqrt(sum(v*v for v in rms[1:])) / rms[0]
+
+FIRMWARE = ROOT / "Software/AVR128DA48/SignalSnagger"
+DAC_REFERENCE = 2.048
+
+
+def build_audio_dsp(output):
+    program = output / "audio-dsp"
+    subprocess.run(
+        [os.environ.get("CXX", "c++"), "-std=c++11", "-Wall", "-Wextra", "-Werror",
+         "-pedantic", "-I", FIRMWARE / "include", ROOT / "scripts/receiver-sim-audio.cpp",
+         FIRMWARE / "src/audio_path.cpp", FIRMWARE / "src/receiver_frequency.cpp",
+         "-o", program], check=True,
+    )
+    return program
+
+
+def dac_samples(program, rows, enabled, node):
+    """Apply the actual signed cue and direct-path mix before the DAC hold."""
+    result = subprocess.run(
+        [program], input="".join(f"{code} {cue} {int(enabled)}\n" for _, code, cue in rows), check=True,
+        capture_output=True, text=True,
+    )
+    codes = list(map(int, result.stdout.split()))
+    if len(codes) != len(rows) or any(code < 0 or code > 1023 for code in codes):
+        raise RuntimeError("Firmware helper returned invalid DAC codes")
+    # Preserve the sample-and-hold step. A 1 ns transition approximates an
+    # ideal hold independently of the analog output impedance assumption.
+    points = [f"0 {codes[0] * DAC_REFERENCE / 1024:.12g}"]
+    for index, code in enumerate(codes[1:], start=1):
+        previous = codes[index - 1]
+        if code != previous:
+            time = rows[index][0]
+            points += [f"{time - 1e-9:.14g} {previous * DAC_REFERENCE / 1024:.12g}",
+                       f"{time:.14g} {code * DAC_REFERENCE / 1024:.12g}"]
+    points.append(f"{rows[-1][0] + 1 / 48000:.14g} {codes[-1] * DAC_REFERENCE / 1024:.12g}")
+    return [f"Vdac {node} 0 PWL(", *[f"+ {point}" for point in points], "+ )"], codes

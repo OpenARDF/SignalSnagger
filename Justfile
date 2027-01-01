@@ -110,9 +110,16 @@ adc-bias-check:
 avr-build:
     ./scripts/avr-build.sh
 
+# Keep the two 0.4.11 images separate from the prototype release path.
+avr-audio-builds:
+    ./scripts/avr-build.sh lean
+    ./scripts/avr-build.sh full
+
 # Build twice and require byte-identical ELF and HEX artifacts.
 avr-repeatability:
     ./scripts/check-avr-build-repeatability.sh
+    ./scripts/check-avr-build-repeatability.sh lean
+    ./scripts/check-avr-build-repeatability.sh full
 
 # Build the deterministic single-target GitHub release package.
 release-package:
@@ -147,7 +154,7 @@ secrets:
     gitleaks detect --source "{{repo_root}}" --no-banner --redact
 
 # Blocking local gate for repository and firmware changes.
-check: doctor docs-check policy-check branch-workflow-regression kicad-regression release-evidence-check release-evidence-regression test avr-build
+check: doctor docs-check policy-check branch-workflow-regression kicad-regression release-evidence-check release-evidence-regression test avr-build avr-audio-builds
 
 # Complete deterministic release-candidate gate; hardware validation remains separate.
 release-preflight: check kicad-release-check secrets avr-repeatability release-package-repeatability release-package-regression
