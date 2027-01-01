@@ -22,7 +22,7 @@ the project remains portable.
 | U302, U901 | `SS_TS912_DUAL` | ST TS912 limits (1 MHz GBP, rail-to-rail output, 65 ohm macro-model output resistance) | Behavioral surrogate; slew rate, noise, and output-current limiting are not complete |
 | U201 | `SS_AVR128DA48_PASS_44K1` | Requested Stage 1 processor placeholder | Samples I/PD2 at 44.1 kHz, quantizes to 10 bits, and drives DAC0/PD6; Q/DSP/decimation are deferred |
 | U202 | `SS_SI5351_QSD` | Receiver quadrature-clock requirement | Ideal 3.6 MHz quadrature clocks; programmed frequency and clock impairments are parameters for later sweeps |
-| U304, U902 | `SS_LM386_1` | TI LM386-1 gain and bandwidth limits | AC gain control and fixed 300 kHz pole. Gain-pin DC bias, loaded bandwidth, power and distortion need bench correlation. Run `just spice-regression` for the unloaded gain checks. |
+| U304, U902 | `SS_LM386_1` | TI LM386-1 typical gain, bandwidth and output curves | Gain-dependent bandwidth and nominal clipping. Gain-pin DC bias is omitted. See the [loaded audio checks and bench plan](../../../Docs/lm386-audio.md) for limitations. |
 | D301 | `SS_MSS1P4_M3` | Vishay ratings and typical Schottky behavior | Nominal detector/limiter model pending measured curve fit |
 
 These are analysis aids, not substitutes for hardware measurements.  The

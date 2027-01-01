@@ -121,3 +121,5 @@ for the current Stage 1 scope and the hardware-correlation, antenna, and DSP
 work explicitly scheduled for Stage 2. Independent reviewers can follow the
 [Stage 1 receiver SPICE review guide](Docs/receiver-spice-review-guide.md) to
 check out the correct branch, reproduce validation, and report model findings.
+The [LM386 audio study](Docs/lm386-audio.md) covers gain, frequency response,
+clipping and the 32 Ω per-channel headphone load.
