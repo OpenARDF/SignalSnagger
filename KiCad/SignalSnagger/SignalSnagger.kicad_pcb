@@ -8,7 +8,7 @@
 	)
 	(paper "USLetter")
 	(title_block
-		(rev "0.4.8")
+		(rev "0.4.9")
 		(date "2026-02-13")
 	)
 	(layers
@@ -13841,11 +13841,11 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_0603_1608Metric"
+	(footprint "SignalSnagger_Legacy:C_0603_1608Metric_Pad1Mask0.2mm"
 		(layer "F.Cu")
 		(uuid "4d65d248-2360-4992-895c-742be5589123")
 		(at 128.74 108.73 180)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(descr "0603 capacitor, pad 1 with 0.2 mm mask expansion and clearance, offset silk")
 		(tags "capacitor")
 		(property "Reference" "C918"
 			(at 0.06 1.24 0)
@@ -13935,8 +13935,8 @@
 		(sheetfile "SignalSnagger.kicad_sch")
 		(attr smd)
 		(fp_line
-			(start -0.14058 0.51)
-			(end 0.14058 0.51)
+			(start 0.02 0.585)
+			(end 0.28 0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -13945,8 +13945,8 @@
 			(uuid "19e542b1-72ff-4399-8d07-8c6569e45803")
 		)
 		(fp_line
-			(start -0.14058 -0.51)
-			(end 0.14058 -0.51)
+			(start 0.02 -0.585)
+			(end 0.28 -0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -23689,13 +23689,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R201"
-			(at -2.36 0.26 0)
+			(at -2.33 0.2 0)
 			(layer "F.SilkS")
 			(uuid "ea08695d-e57c-4df9-8ab7-095e4e95cec6")
 			(effects
 				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
+					(size 0.8 0.55)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -33841,7 +33841,7 @@
 		)
 		(fp_line
 			(start 0.73 -1.16)
-			(end 0.73 -0.5)
+			(end 0.73 -0.62)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -33850,7 +33850,7 @@
 			(uuid "a8bb88f8-05aa-4bc1-b077-43de6136cc70")
 		)
 		(fp_line
-			(start 0.73 0.5)
+			(start 0.73 0.62)
 			(end 0.73 1.16)
 			(stroke
 				(width 0.12)
@@ -34497,11 +34497,11 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_0603_1608Metric"
+	(footprint "SignalSnagger_Legacy:C_0603_1608Metric_Pad1Mask0.2mm"
 		(layer "F.Cu")
 		(uuid "b6416343-6143-4fa0-b8fc-843a010d9ec9")
 		(at 126.24 111.07 -90)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(descr "0603 capacitor, pad 1 with 0.2 mm mask expansion and clearance, offset silk")
 		(tags "capacitor")
 		(property "Reference" "C115"
 			(at 2.81 -0.06 90)
@@ -34603,8 +34603,8 @@
 		(sheetfile "SignalSnagger.kicad_sch")
 		(attr smd)
 		(fp_line
-			(start -0.14058 0.51)
-			(end 0.14058 0.51)
+			(start 0.02 0.585)
+			(end 0.28 0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -34613,8 +34613,8 @@
 			(uuid "1d968e22-8dd8-4fac-a007-c642fea56cbe")
 		)
 		(fp_line
-			(start -0.14058 -0.51)
-			(end 0.14058 -0.51)
+			(start 0.02 -0.585)
+			(end 0.28 -0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -43407,11 +43407,11 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_0603_1608Metric"
+	(footprint "SignalSnagger_Legacy:C_0603_1608Metric_Pad1Mask0.2mm"
 		(layer "F.Cu")
 		(uuid "e79de346-3148-4f23-b071-43d22604deb4")
 		(at 127.8 111.03 -90)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(descr "0603 capacitor, pad 1 with 0.2 mm mask expansion and clearance, offset silk")
 		(tags "capacitor")
 		(property "Reference" "C113"
 			(at 2.83 -0.31 90)
@@ -43513,8 +43513,8 @@
 		(sheetfile "SignalSnagger.kicad_sch")
 		(attr smd)
 		(fp_line
-			(start -0.14058 0.51)
-			(end 0.14058 0.51)
+			(start 0.02 0.585)
+			(end 0.28 0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -43523,8 +43523,8 @@
 			(uuid "3460571e-3fd0-4e24-9a84-67748f555478")
 		)
 		(fp_line
-			(start -0.14058 -0.51)
-			(end 0.14058 -0.51)
+			(start 0.02 -0.585)
+			(end 0.28 -0.585)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -43836,7 +43836,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -0.47 -0.42) (xy 0.46 -0.42) (xy 0.46 0.45) (xy -0.47 0.45)
+				(xy -0.28 -0.42) (xy 0.38 -0.42) (xy 0.38 0.42) (xy -0.28 0.42)
 			)
 			(stroke
 				(width 0)
@@ -43848,7 +43848,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -0.46 -0.42) (xy 0.45 -0.42) (xy 0.45 0.45) (xy -0.46 0.45)
+				(xy -0.28 -0.42) (xy 0.38 -0.42) (xy 0.38 0.42) (xy -0.28 0.42)
 			)
 			(stroke
 				(width 0)
@@ -59254,8 +59254,8 @@
 		)
 		(fp_arc
 			(start 2.17 4.62)
-			(mid -0.31528 5.089703)
-			(end -2.74 4.37)
+			(mid -0.170386 5.095121)
+			(end -2.485422 4.508814)
 			(stroke
 				(width 0.25)
 				(type solid)

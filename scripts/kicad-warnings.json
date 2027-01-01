@@ -1,21 +1,4 @@
 {
-  "silk_over_copper": {
-    "issue": 68,
-    "items": [
-      "19e542b1-72ff-4399-8d07-8c6569e45803",
-      "1d968e22-8dd8-4fac-a007-c642fea56cbe",
-      "29712cea-450e-4f0d-a15e-4194d0644920",
-      "3460571e-3fd0-4e24-9a84-67748f555478",
-      "7d3ce60b-0fbc-4d1c-8ad6-57910cd4368e",
-      "80b591a8-d458-4462-96aa-6deb12434c89",
-      "898750b2-770c-40e6-8ad7-9942ce5641ce",
-      "a09d9345-c503-47a8-bb88-fb97be2ff9a3",
-      "a8bb88f8-05aa-4bc1-b077-43de6136cc70",
-      "ab60fb1b-979c-4692-b9af-6acc59c6343e",
-      "e0840473-35db-4fb2-9daa-a5797481a384",
-      "ea08695d-e57c-4df9-8ab7-095e4e95cec6"
-    ]
-  },
   "text_height": {
     "issue": 69,
     "items": [
@@ -56,7 +39,6 @@
       "d648e4c8-78a9-4be2-96ff-9e52a6eab242",
       "d7d5ef86-7d24-4da0-be71-7342c592a271",
       "e0e64fa9-5ac0-46c7-aa44-95f77b9d5430",
-      "ea08695d-e57c-4df9-8ab7-095e4e95cec6",
       "ec72418e-b42d-4928-a1fc-8dcb6159d7ce",
       "ef111e35-016d-46be-a529-626a41a6f22b",
       "fe092942-ff39-443b-82e2-e50da68849ec",
