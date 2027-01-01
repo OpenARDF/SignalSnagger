@@ -64,9 +64,11 @@ standalone ngspice, Python 3.8+ and the C++ compiler used by `just test`.
 The stimulus at J105 is 3.6008 MHz with a 50 Ω source and a 3.6000 MHz LO.
 This conducted test bypasses the antenna and sense path. The RF deck
 includes the recovered U106 DAC and U101 bias circuit. U106 is fixed at
-code 1024 with a 5 V supply reference. The 32 Ω headphone load is driven
-through U303 at tap 64 and the U304 audio stage. The fixture selects
-digital audio with the U301 analog Q feed off.
+code 1024 with a 5 V supply reference. Both decks use 7.4 V on `+VSW` by
+default. U303 at tap 64 and U304 drive a 32 Ω load at J301.4 with JP301
+open and the U301 analog Q feed off. Use `just receiver-sim 10 7.4 16`
+for the same RF input with a 16 Ω earphone. The last two arguments accept
+6–8.4 V and 4–32 Ω per channel.
 
 The 12-bit ADC samples `I_ADC` at 48 ksample/s with a 2.048 V reference.
 C227 (2.2 µF) couples the U901B output to that node. R217 (14.7 kΩ) and
@@ -79,7 +81,9 @@ netlist, decks, logs, ADC/DAC codes, I/Q samples, headphone waveform and
 
 The run starts from a settled DC operating point. It uses ideal ADC sampling
 and fixed device control settings. Bench correlation is required for RF gain
-versus U106 code, actual ADC noise and loaded audio output.
+versus U106 code, actual ADC noise and loaded audio output. See the
+[LM386 study](lm386-audio.md) for the change from 4 V, checks of both
+U304 and U902, and the bench procedure.
 
 ## Compare the sense amplifiers
 

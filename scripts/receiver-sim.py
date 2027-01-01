@@ -11,15 +11,15 @@ from statistics import mean, pstdev
 import subprocess
 import sys
 
+from audio_spice import channel, prepare_audio
 from kicad_check import ROOT
-from receiver_spice import circuit_lines, prepare, run_deck
+from receiver_spice import circuit_lines, run_deck
 
 FIRMWARE = ROOT / "Software/AVR128DA48/SignalSnagger"
 SAMPLE_RATE = 48000
 DURATION = 0.010
 ADC_REFERENCE = 2.048
 DAC_REFERENCE = 2.048
-HEADPHONE_OHMS = 32
 LO_HZ = 3600000
 OFFSET_HZ = 800
 RF_PEAK_VOLTS = 10e-6
@@ -34,13 +34,6 @@ C107 R103 R104 R122 R120 R121 R110 R111 XU101 XU106 C119 C126 L101
 C120 C105 L102 L103 C110 R107 XU202 C311 R306 C901 R903 C902 R901 R902
 R930 R931 R310 R311 C310 R304 R305 C227 R217 R218 R301 R302 C304
 C313 R307 XD301 R308 R313 C314 R309
-""".split()
-
-# The separated DAC-to-U304 simulation selects the digital audio path.
-# U303 is fixed at midscale and the U301 analog Q feed is off.
-AUDIO_REFS = """
-R209 C301 R312 XU303 C325 R320 C319 R303 C312 C322 C320 XU304 R322 C324
-R321 C321 R315 C204
 """.split()
 
 
@@ -100,18 +93,24 @@ def adc_to_dac(program, rows):
             points += [f"{time - 1e-9:.14g} {previous * DAC_REFERENCE / 1024:.12g}",
                        f"{time:.14g} {code * DAC_REFERENCE / 1024:.12g}"]
     points.append(f"{DURATION + 1 / SAMPLE_RATE:.14g} {codes[-1] * DAC_REFERENCE / 1024:.12g}")
-    return ["Vdac dac_ideal 0 PWL(", *[f"+ {point}" for point in points], "+ )"], inputs, codes
+    return ["Vdac audio_in 0 PWL(", *[f"+ {point}" for point in points], "+ )"], inputs, codes
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rf-peak-uv", type=float, default=RF_PEAK_VOLTS * 1e6,
                         help="open-circuit amplitude at the 50-ohm source, in microvolts")
+    # Both decks see the same two-cell battery. Specify the load per ear
+    # because JP301 is open and this receiver path drives only U304.
+    parser.add_argument("--rail-v", type=float, default=7.4, help="switched battery rail in volts")
+    parser.add_argument("--load-ohms", type=float, default=32, help="resistive load at J301.4")
     args = parser.parse_args()
+    if not 6 <= args.rail_v <= 8.4 or not 4 <= args.load_ohms <= 32:
+        parser.error("expected 6–8.4 V and a 4–32 ohm load")
     if not isfinite(args.rf_peak_uv) or args.rf_peak_uv <= 0:
         parser.error("--rf-peak-uv must be positive and finite")
     rf_peak = args.rf_peak_uv * 1e-6
-    version, ngspice, output, exported_lines = prepare("receiver-sim-")
+    version, ngspice, output, exported_lines = prepare_audio("receiver-sim-")
     print(f"Receiver simulation output: {output}", flush=True)
 
     program = output / "audio-dsp"
@@ -123,7 +122,7 @@ def main():
     )
 
     rf = [
-        "V5 +5V 0 5", "V3 +3V3 0 3.3", "Vsw +VSW 0 4",
+        "V5 +5V 0 5", "V3 +3V3 0 3.3", f"Vsw +VSW 0 {args.rail_v}",
         "Ecommand rf_gain_dac 0 Net-_U106-VOUT_ 0 1",
         "Ebias rf_bias 0 Net-_J909-Pin_1_ 0 1",
         f"Vrf source 0 SIN(0 {rf_peak} {LO_HZ + OFFSET_HZ})",
@@ -159,12 +158,8 @@ def main():
             for (time, _), adc, dac in zip(adc_waveform, inputs, codes)
         )
     )
-    audio = [
-        *dac_source, "Rdac dac_ideal /Processor/DAC0 50", "Vsw +VSW 0 4",
-        f"Rheadphone Headphone 0 {HEADPHONE_OHMS}",
-        *circuit_lines(exported_lines, AUDIO_REFS),
-    ]
-    headphone = simulate(output, ngspice, "as-wired", audio, "v(headphone)", "2u")
+    audio = [*dac_source, *channel(exported_lines, "U304", args.rail_v, args.load_ohms)]
+    headphone = simulate(output, ngspice, "as-wired", audio, "v(jack)", "2u")
     headphone_settled = settled_window(headphone)
     ac_rms = pstdev(voltage for _, voltage in headphone_settled)
     headphone_tone = sqrt(2) * abs(sum(
@@ -178,7 +173,7 @@ def main():
         "adc_min_code": min(inputs), "adc_max_code": max(inputs),
         "headphone_ac_rms_v": ac_rms,
         "headphone_beat_rms_v": headphone_tone,
-        "headphone_ac_power_w": ac_rms ** 2 / HEADPHONE_OHMS,
+        "headphone_ac_power_w": ac_rms ** 2 / args.load_ohms,
     }
 
     summary = {
@@ -189,7 +184,8 @@ def main():
         "ngspice": next(line.strip() for line in subprocess.check_output(
             [ngspice, "--version"], text=True).splitlines() if "ngspice-" in line),
         "rf_hz": LO_HZ + OFFSET_HZ, "rf_open_circuit_peak_v": rf_peak,
-        "rf_source_ohms": 50, "headphone_load_ohms": HEADPHONE_OHMS,
+        "rf_source_ohms": 50, "headphone_load_ohms": args.load_ohms,
+        "switched_rail_v": args.rail_v, "headphone_contact": "J301.4",
         "adc_reference_v": ADC_REFERENCE, "i_adc_dc_v": i_bias, "q_adc_dc_v": q_bias,
         "i_amped_dc_v": mean(row[1] for row in rf_waveform),
         "i_beat_peak_v": abs(i_tone), "q_beat_peak_v": abs(q_tone),

@@ -21,8 +21,8 @@ git rev-parse HEAD
 Record the reviewed commit from `git rev-parse HEAD`
 with the findings so the review can be tied to an exact revision.
 
-KiCad 9 with `kicad-cli` is required for the focused check.  ngspice is useful
-for independent component-level experiments.  The complete repository gate
+KiCad 9.0.4 with `kicad-cli` and standalone ngspice are required for
+`just kicad-check`. The complete repository gate
 also requires the pinned AVR toolchain described in
 [`BUILD_ENVIRONMENT.md`](../BUILD_ENVIRONMENT.md).
 
@@ -37,13 +37,15 @@ just check
 ```
 
 `just spice-check` exports the hierarchical schematic as a SPICE netlist and
-verifies the repository-local model assignments for 21 receiver-path
-references.  The expected result currently also reports 66 unrelated
+verifies the repository-local model assignments for 22 receiver-path
+references.  The expected result currently also reports 65 unrelated
 connector, mechanical, and other non-path placeholders.  Those placeholders
 are expected in Stage 1 and mean that the exported full schematic is not yet a
 standalone end-to-end simulation deck.
 
 Run `just spice-regression` for the nominal LM386 and AVR hold tests.
+`just audio-check` checks U304 and U902 with 32 Ω per channel at 7.4 V.
+Use `just audio-sim` for the [full load and supply sweep](lm386-audio.md).
 The [KiCad warning policy](../KiCad/SignalSnagger/README.md) applies only
 to known design findings. Export diagnostics fail verification.
 Record skipped checks and their blockers.
@@ -104,9 +106,10 @@ voltages, source/load impedances, and analysis commands with the results.
   bandwidth, output swing, and capacitive-load sensitivity.  Specifically note
   where the behavioral surrogate diverges from the ST data sheet or official
   PSpice model.
-- Sweep the LM386 model through the expected audio band and load.  Check nominal
-  gain and pole behavior, but treat output power, distortion, noise, and
-  clipping recovery as unvalidated.
+- Compare the LM386 response to TI's open and bypassed curves. Check the
+  loaded jack response and clipping against measurements on both channels.
+  [Issue #70](https://github.com/OpenARDF/SignalSnagger/issues/70) tracks
+  the remaining hardware comparison.
 - Apply DC ramps and near-Nyquist tones to the AVR passthrough.  Confirm
   44.1 kHz sample-and-hold timing, 10-bit transfer steps, full-scale behavior,
   and DAC output resistance.  Aliasing and quantization are expected; firmware

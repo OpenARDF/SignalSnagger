@@ -160,20 +160,32 @@ COUT OUT VM 1P
 .SUBCKT SS_LM386_1 1 2 3 4 5 6 7 8
 RINP 3 4 50K
 RINM 2 4 50K
-* AC divider approximates gain control, not the DC bias on pins 1 and 8.
-* The 150 ohm drop gives 20 V/V open and 200 V/V with the 1.35k bypassed.
+* Small-signal equivalent, not the DC bias on pins 1 and 8.
+* The 150 ohm drop gives 20 V/V open and 200 V/V with 1.35k bypassed.
 EDIFF NDIFF 4 3 2 1
-RDEGEN NDIFF 1 150
+* Equivalent series L makes the first pole track the gain impedance.
+* Open: 1500 ohms / 512 uH gives 466 kHz. Bypassed: about 47 kHz.
+LBW NDIFF NSENSE 512U
+RDEGEN NSENSE 1 150
 RGAIN 1 8 1.35K
 RRETURN 8 4 0.001
-EGAIN NERR 4 NDIFF 1 200
-* Nominal 300 kHz bandwidth with the gain pins open (TI LM386).
+EGAIN NERR 4 NSENSE 1 200
+* Second 466 kHz pole gives 300 kHz combined open bandwidth (TI Fig. 6-4).
 RPOLE NERR NDOM 10K
-CPOLE NDOM 4 53.05P
-BCLAMP NDRV 4 V={V(6,4)/2+(V(6,4)-0.4)/2*TANH(V(NDOM,4)/((V(6,4)-0.4)/2))}
-ROUT NDRV 5 5
-CBYP 7 4 15P
-RBYPP 7 4 100K
+CPOLE NDOM 4 34.15P
+* Bypass filters the midpoint. The divider and idle source draw 4 mA at 6 V.
+RBIAS 6 7 10K
+RRETURNB 7 4 10K
+BSUPPLY 6 4 I={3.1M+V(6,4)/10K+MAX(I(VSENSE),0)}
+* Nominal soft knee fitted to TI's 6 V, 8 ohm output levels.
+* Feedback cancels 1.3 of the 1.4 ohms at small signal, fading at clipping.
+VSENSE NOUT 5 0
+BDEMAND NX 4 V={V(NDOM,4)+1.3*I(VSENSE)}
+* Pin 7 lags the local supply during overload. Measure headroom to
+* each instantaneous rail so a sagging pin 6 cannot be overdriven.
+BHEAD NH 4 V={MAX((V(NX,4)>0 ? V(6,7) : V(7,4))-0.6,0.01)}
+BLIMIT NDRV 4 V={V(7,4)+V(NX,4)/(1+(ABS(V(NX,4))/V(NH,4))^9)^(1/9)}
+ROUT NDRV NOUT 1.4
 .ENDS SS_LM386_1
 
 * Si5351 receiver-LO surrogate.  Outputs CLK0 and CLK1 are equal-frequency,
