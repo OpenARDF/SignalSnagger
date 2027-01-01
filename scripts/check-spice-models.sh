@@ -52,6 +52,6 @@ if ! grep -Fxq 'XQ104 Net-_JP105-B_ Net-_Q101-B_ Net-_Q104-S_ SS_SMMBFJ310LT3G' 
 	exit 1
 fi
 
-echo "Rev 0.4.9 SPICE model assignments verified for 22 references."
+echo "Rev 0.4.10 SPICE model assignments verified for 22 references."
 placeholder_count=$(grep -c -E '__[[:alnum:]_+-]+' "$netlist" || true)
 echo "Full-schematic export contains $placeholder_count placeholders outside the selected simulation path; see the Stage 2 roadmap."

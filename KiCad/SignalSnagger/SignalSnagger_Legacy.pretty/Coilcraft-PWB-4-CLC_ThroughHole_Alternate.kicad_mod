@@ -111,68 +111,68 @@
 		(uuid "cc05f380-f56b-4aa0-90b3-5512a23ad933")
 	)
 	(fp_text user "C'"
-		(at 0.61 -1.51 0)
+		(at 0.66 -1.6 0)
 		(layer "F.SilkS")
 		(uuid "2414054f-4cc3-448f-8c58-d23d47107c83")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.66)
+				(thickness 0.12)
 			)
 		)
 	)
 	(fp_text user "B"
-		(at -7.24 2.4 0)
+		(at -7.34 2.5 0)
 		(layer "F.SilkS")
 		(uuid "32c28a5b-6c00-4b9b-a0d6-4b431e6e2613")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.7)
+				(thickness 0.12)
 			)
 		)
 	)
 	(fp_text user "P"
-		(at -6.49 -0.42 0)
+		(at -6.5 -0.42 0)
 		(layer "F.SilkS")
 		(uuid "4b39d049-a09e-468e-aac7-d4760a7fb318")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.7)
+				(thickness 0.12)
 			)
 		)
 	)
 	(fp_text user "P'"
-		(at -1.28 1.09 0)
+		(at -1.15 0.97 0)
 		(layer "F.SilkS")
 		(uuid "5396a30a-57c8-4ae7-a74a-551900383a98")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.66)
+				(thickness 0.12)
 			)
 		)
 	)
 	(fp_text user "C"
-		(at -5.44 4.1 0)
+		(at -5.44 4.11 0)
 		(layer "F.SilkS")
 		(uuid "c0e792a0-d8a3-464e-b4fc-a9e73918ab38")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.7)
+				(thickness 0.12)
 			)
 		)
 	)
 	(fp_text user "B'"
-		(at -2.69 -2.55 0)
+		(at -2.71 -2.56 0)
 		(layer "F.SilkS")
 		(uuid "fe092942-ff39-443b-82e2-e50da68849ec")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.15)
+				(size 0.8 0.7)
+				(thickness 0.12)
 			)
 		)
 	)
