@@ -161,3 +161,13 @@ commit-push message: stage-non-kicad
 # Rebuild the Rev 0.4 mechanical models, offline viewer and illustrated briefs.
 enclosure-study:
     python3 Docs/enclosure-study/source/rebuild.py
+
+# Check the 38 R2 STEP parts, isolated backup, native solids, meshes and installed fits.
+step-check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -z "${FREECAD_PYTHON:-}" && -x /Applications/FreeCAD.app/Contents/Resources/bin/python ]]; then
+        export PYTHONPATH="/Applications/FreeCAD.app/Contents/Resources/lib${PYTHONPATH:+:$PYTHONPATH}"
+        FREECAD_PYTHON=/Applications/FreeCAD.app/Contents/Resources/bin/python
+    fi
+    "${FREECAD_PYTHON:-python3}" scripts/step_geometry/check.py
