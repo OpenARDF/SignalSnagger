@@ -1,4 +1,4 @@
-# SignalSnagger hardware 0.4.8
+# SignalSnagger hardware 0.4.9
 
 **Engineering review only.** Open [the project](SignalSnagger.kicad_pro) in KiCad 9.0.4. Use the [schematic](SignalSnagger.kicad_sch) as the source of truth, the [board](SignalSnagger.kicad_pcb) for layout, and the [four-sheet PDF](../../Schematic.pdf) for a quick review.
 
@@ -157,6 +157,21 @@ netlist matches 0.4.1 across all 179 nets and 663 pin connections.
 | 0 | SCL0 · PC3 · U201 pin 13 | SDA0 · PC2 · U201 pin 12 |
 | 1 | SCL1 · PB3 · U201 pin 7 | SDA1 · PB2 · U201 pin 6 |
 
+## Silkscreen clearances in 0.4.9
+
+Keep these markings when updating footprints. The 12 overlaps in
+[#68](https://github.com/OpenARDF/SignalSnagger/issues/68) came from seven
+placements. Front and back plots show the revised ink clear of the mask
+openings with mask subtraction disabled.
+
+| References | Overlaps fixed | What to preserve |
+| --- | ---: | --- |
+| C113, C115, C918 | 6 | Use the [local 0603 footprint](SignalSnagger_Legacy.pretty/C_0603_1608Metric_Pad1Mask0.2mm.kicad_mod) only for these three. Both strokes sit toward pad 2 because pad 1 has 0.20 mm mask expansion and clearance. |
+| R201 | 1 | The reference fits between adjacent openings at 0.80 mm high with a 0.12 mm stroke. |
+| Q201 | 2 | The two outline ends stop short of pad 3. Keep the pin 1 mark. |
+| JP202 | 2 | Both printed bridge marks fit between the unequal openings. Keep both copper bridges. |
+| T901 | 1 | The back outline stops short of T101 pad 4. Keep both transformer positions and winding labels. |
+
 ## Match the rod enclosure
 
 The recovered PCB used to model the rod receiver has SHA-256 `917fed24e2890b2d0eb447ca1b56ba0804786704a0d6086ef326e53f60fbb96a`. Adding the 0.4.1 title-block revision changes that digest to `ecd9b1c3eafa6c33f057a4a382e3d8b480d7350b2db7e56b5bf7d9132398b86b`. The 0.4.2 board has SHA-256 `d97393cb3b84b6fd3107fddfdace74584e8b3a53cdf55060fe41c7a6c0a8c4d5`. All three board files match byte for byte with the revision line removed. Copper, pads, holes and component positions are unchanged from the fit model's source.
@@ -183,20 +198,24 @@ Q104 metadata, pin functions and the generated source net name changed.
 All 179 nets retain the same 663 pin connections. The copper, drills,
 footprint locations and component orientations match 0.4.7.
 
+The 0.4.9 board has SHA-256 `6368aa492f706c1d2d82cff6777d21090366006dc04713f35add46012f0bdf09`.
+Only the silkscreen changed in the fabrication plots. All four copper layers,
+both mask and paste layers, board outline and drills match 0.4.8. All nine
+locks, component positions and 663 pin connections are unchanged.
+
 ## High priority warning cleanup
 
 Run `just kicad-check` from the repository root with KiCad 9.0.4 and standalone
 ngspice. Inspect `build/kicad/erc.json` and `build/kicad/drc.json` for locations.
-0.4.8 has zero ERC warnings and 55 DRC warnings, with zero errors,
+0.4.9 has zero ERC warnings and 42 DRC warnings, with zero errors,
 disconnected items or parity findings.
 Only the following warning types and [specific item IDs](../../scripts/kicad-warnings.json)
 are temporarily accepted for development. A new ID, duplicate or error fails
 the check. Remove fixed IDs and link the matching issue in each fix PR.
 
-| Check | Remaining in 0.4.8 | High priority work |
+| Check | Remaining in 0.4.9 | High priority work |
 | --- | ---: | --- |
-| DRC | 12 | [#68 Clear silkscreen overlaps](https://github.com/OpenARDF/SignalSnagger/issues/68) |
-| DRC | 43 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
+| DRC | 42 | [#69 Correct silkscreen text heights](https://github.com/OpenARDF/SignalSnagger/issues/69) |
 
 `just kicad-release-check` requires zero warnings for promotion to `main`.
 
