@@ -128,6 +128,13 @@ def export(tree, output):
 def lean_population(block):
     # KiCad 9 stores one top-level block per footprint or symbol unit.
     # Preserve UUIDs, nets, formatting and unrelated population options.
+    # Carry the population through to the printed assembly instructions.
+    if block.startswith('\t(text "Full I/Q is shown.'):
+        return block.replace("Full I/Q is shown. Fit R112 and C912.",
+                             "Lean mono shown. Omit R112 and C912.")
+    if block.startswith('\t(text "Lean mono uses R323,'):
+        return block.replace("Lean mono uses R323, R324 and C326 instead.",
+                             "Fit R323, R324 and C326 on this build.")
     board = block.startswith("\t(footprint ")
     if not board and not re.match(r"\t\(symbol\s", block):
         return block
@@ -167,6 +174,8 @@ def verify_lean(folder, full):
             shutil.copyfile(path, target / path.name)
         elif path.name == "spice" or path.suffix == ".pretty":
             shutil.copytree(path, target / path.name, dirs_exist_ok=True)
+    if "Lean mono shown. Omit R112 and C912." not in (target / "audio.kicad_sch").read_text():
+        raise ValueError("Check the assembly instructions on the lean audio drawing")
     lean = check(read_parts(target, folder / "lean.xml"))
     for ref, part in full.items():
         expected = ref in FULL_ONLY or (ref not in LEAN_ONLY and
