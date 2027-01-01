@@ -92,6 +92,7 @@ SignalSlinger, adapted for SignalSnagger's single AVR128DA48 target:
 
 - [Codex workflow](CODEX_WORKFLOW.md)
 - [Build environment](BUILD_ENVIRONMENT.md)
+- [Lean and full firmware selection](Docs/production-audio.md#selecting-the-firmware)
 - [Firmware safety invariants](FIRMWARE_SAFETY.md)
 - [Feature roadmap](Docs/feature-roadmap.md)
 - [Release workflow](RELEASE_WORKFLOW.md)

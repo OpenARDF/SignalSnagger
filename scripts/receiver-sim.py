@@ -6,21 +6,17 @@ from array import array
 import cmath
 import json
 from math import degrees, log10, isfinite, sqrt, tau
-import os
 from statistics import mean, pstdev
 import subprocess
 import sys
 
 from audio_variants import FULL_ONLY
-from audio_spice import channel, prepare_audio
-from kicad_check import ROOT
+from audio_spice import build_audio_dsp, channel, dac_samples, prepare_audio
 from receiver_spice import circuit_lines, run_deck
 
-FIRMWARE = ROOT / "Software/AVR128DA48/SignalSnagger"
 SAMPLE_RATE = 48000
 DURATION = 0.010
 ADC_REFERENCE = 2.048
-DAC_REFERENCE = 2.048
 LO_HZ = 3600000
 OFFSET_HZ = 800
 RF_PEAK_VOLTS = 10e-6
@@ -76,24 +72,9 @@ def write_iq(output, stem, iq):
 def adc_to_dac(program, rows):
     inputs = [min(4095, max(0, int(voltage * 4096 / ADC_REFERENCE)))
               for _, voltage in rows]
-    result = subprocess.run(
-        [program], input="".join(f"{code}\n" for code in inputs), check=True,
-        capture_output=True, text=True,
-    )
-    codes = list(map(int, result.stdout.split()))
-    if len(codes) != len(rows) or any(code < 0 or code > 1023 for code in codes):
-        raise RuntimeError("Firmware helper returned invalid DAC codes")
-    # Preserve the sample-and-hold step. A 1 ns transition approximates an
-    # ideal hold independently of the analog output impedance assumption.
-    points = [f"0 {codes[0] * DAC_REFERENCE / 1024:.12g}"]
-    for index, code in enumerate(codes[1:], start=1):
-        previous = codes[index - 1]
-        if code != previous:
-            time = rows[index][0]
-            points += [f"{time - 1e-9:.14g} {previous * DAC_REFERENCE / 1024:.12g}",
-                       f"{time:.14g} {code * DAC_REFERENCE / 1024:.12g}"]
-    points.append(f"{DURATION + 1 / SAMPLE_RATE:.14g} {codes[-1] * DAC_REFERENCE / 1024:.12g}")
-    return ["Vdac audio_in 0 PWL(", *[f"+ {point}" for point in points], "+ )"], inputs, codes
+    source, codes = dac_samples(program, [(t, code, 0) for (t, _), code in zip(rows, inputs)],
+                                True, "audio_in")
+    return source, inputs, codes
 
 
 def main():
@@ -113,14 +94,7 @@ def main():
     version, ngspice, output, exported_lines = prepare_audio("receiver-sim-")
     print(f"Receiver simulation output: {output}", flush=True)
 
-    program = output / "audio-dsp"
-    subprocess.run(
-        [os.environ.get("CXX", "c++"), "-std=c++11", "-Wall", "-Wextra", "-Werror",
-         "-pedantic", "-I", FIRMWARE / "include", ROOT / "scripts/receiver-sim-audio.cpp",
-         FIRMWARE / "src/audio_path.cpp", FIRMWARE / "src/receiver_frequency.cpp",
-         "-o", program], check=True,
-    )
-
+    program = build_audio_dsp(output)
     rf = [
         "V5 +5V 0 5", "V3 +3V3 0 3.3", f"Vsw +VSW 0 {args.rail_v}",
         "Ecommand rf_gain_dac 0 Net-_U106-VOUT_ 0 1",

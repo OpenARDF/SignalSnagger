@@ -291,7 +291,7 @@ void I2C_1_Init(void)
 	
 	/* Host Baud Rate Control */
 //	TWI1.MBAUD = TWI1_BAUD((I2C_SCL_FREQ), 0.3);
-	TWI1.MBAUD = (uint8_t)TWI0_BAUD(I2C_SCL_FREQ, 0);
+	TWI1.MBAUD = (uint8_t)TWI1_BAUD(I2C_SCL_FREQ, 0);
 		
 	/* Enable TWI */
 	TWI1.MCTRLA = TWI_ENABLE_bm;

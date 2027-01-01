@@ -51,6 +51,48 @@ capacitors remain open.
 - [MCP4531-503E/MS](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/22096b.pdf) U303 uses A0 high (0x2F), U903 low (0x2E). [MCP4726A2](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/22272C.pdf) U106 is 0x62. All are 7-bit addresses.
 - [PCA9306DCTR](https://www.ti.com/lit/ds/symlink/pca9306.pdf) U306 translates I²C0 for the pots and U106. The project footprint follows TI's DCT0008A land pattern to preserve the 0.20 mm board clearance. Keep U202 on the low side and the display on I²C1.
 
+## Selecting the firmware
+
+Run `just avr-audio-builds`. Select the image by the assembly record
+and confirm it on **Sounds → Route**. A missing I²C response cannot
+identify the assembly.
+
+| Build | Compiler setting | Local image | Route sequence |
+| --- | --- | --- | --- |
+| Lean | `SIGNALSNAGGER_AUDIO_BUILD=1` | `build/avr-lean/SignalSnagger.hex` | DAC mono → analog I |
+| Full | `SIGNALSNAGGER_AUDIO_BUILD=2` | `build/avr-full/SignalSnagger.hex` | DAC mono → analog I → analog I/Q |
+
+The existing `just avr-build` and single-image packaging path target
+the prototype (setting 0). The two 0.4.11 builds are test images.
+Use **Sounds → Route** and press the encoder to advance. The row identifies
+LEAN or FULL. Hold left sense and turn the encoder for volume. The existing
+encoder-held right-sense double press mutes program audio while leaving
+cues available. Route changes restore program audio. A cold boot starts
+in DAC mono at volume 4 (wiper 16 of 128). Routes and volume remain in
+RAM. Per-ear calibration starts at zero trim.
+
+On power-up or wake the firmware drives both selects low, centers PD6,
+checks the expected volatile wipers at zero and allows 1.2 s for bias
+settling. Mode changes take the wipers to zero before switching. Each ramp
+step changes at most four codes and checks readback. The AVR uses PC2/PC3
+for I²C0 and PB2/PB3 for the display. Check display rise times with the
+internal pulls and with any J208 fixture connected. A failed control or
+selector check shows **FAULT**. Inspect the image, straps, bus and selector
+pins, then restart. The software parks the source and attempts to zero
+both wipers. Hardware power-up and failed-device transients still need
+measurement.
+
+The 48 ksps direct path and the 12 ksps DSP both reserve eight DAC codes
+at each end. The signed cue peaks at 16 mV nominal. In bypass, the ADC
+continues to feed signal analysis and PD6 idles at 512 between cues. An
+encoder tick is a four-cycle burst. Cues do not change either selector.
+The battery menu still borrows the ADC. Dual-channel ADC processing and
+the RF bias transfer curve are outside this audio change. The existing
+RF control drives PE2, which goes to J213 on this revision. U106's A2
+address is recorded for integration. Verify the actual device, program
+the RF bias for bench tests and characterize RF gain versus code before
+relying on the RF control. The RF simulation fixes U106 at code 1024.
+
 ## Reproduce and qualify
 
 1. Run `just audio-check` for the nominal amplifier tests and all five
@@ -58,11 +100,15 @@ capacitors remain open.
    The routing test separates the 800 Hz analog signal from DAC program
    and 250 Hz cue tones. It compares both ears before and during a 16 mV
    peak cue. At 7.4 V the modeled stereo phase difference is 89.99°.
+   Five additional 7.4 V/32 Ω runs replay the shared firmware mixer
+   through the circuit with a held 10-bit DAC output. The largest simulated
+   program change during the cue is under 0.001 dB. This exercises the
+   integer audio path with synthetic input, independent of AVR timing.
 2. Run `just audio-sim` for the 24 individual channel sweeps. From a
    filter output at 1 kHz, 7.4 V, 32 Ω and code 64, U304 and U902 give
    5.469 and 5.470 V/V respectively. The nominal half-power range is
    approximately 190–1419 Hz. See the [LM386 model study](lm386-audio.md)
-   for device validation and the older board measurements to reproduce.
+   for device validation and the earlier simulation fixtures.
 3. Run `just receiver-sim` for both detector populations. At 3.6008 MHz,
    10 µV peak, the modeled I beat is 3.918 mV peak lean and 3.865 mV full
    (+0.117 dB). Full ADC phase separation is 90.12°. The direct DAC

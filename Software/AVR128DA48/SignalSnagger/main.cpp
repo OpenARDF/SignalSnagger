@@ -14,6 +14,12 @@
 #include "morse.h"
 #include "adc.h"
 #include "audio_path.h"
+#include "audio_routing.h"
+#ifndef SIGNALSNAGGER_AUDIO_BUILD
+#define SIGNALSNAGGER_AUDIO_BUILD 0
+#endif
+#include "i2c.h"
+#include "tcb.h"
 #include "battery_estimator.h"
 #include "Goertzel.h"
 #include "util.h"
@@ -131,6 +137,9 @@ enum SoundsMenu_t {
 	SOUND_BEEP,
 	SOUND_TURN_TICK,
 	SOUND_GAIN_INDICATOR,
+#if SIGNALSNAGGER_AUDIO_BUILD
+	SOUND_ROUTE,
+#endif
 	NUMBER_OF_SOUND_MENUS,
 	INVALID_SOUND_MENU
 };
@@ -261,7 +270,9 @@ static volatile bool g_suppress_cardioid_until_side_release = false;
 
 /* Values are 1..10; keeping this byte-sized makes ISR/foreground access atomic. */
 volatile uint8_t g_audio_gain = 4;
+#if !SIGNALSNAGGER_AUDIO_BUILD
 volatile bool g_enable_audio_feedthrough = true;
+#endif
 volatile AudioFilterMode g_audio_filter_mode = AUDIO_FILTER_DEFAULT_MODE;
 /* Foreground restores this snapshot when live filter preview is cancelled. */
 static AudioFilterMode g_audio_filter_edit_original = AUDIO_FILTER_DEFAULT_MODE;
@@ -394,15 +405,90 @@ static volatile uint8_t g_tick = 0;
 static volatile uint8_t g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
 static RfGainAudioCue g_rf_gain_audio_cue;
 
+#if SIGNALSNAGGER_AUDIO_BUILD
+#if SIGNALSNAGGER_AUDIO_BUILD != 1 && SIGNALSNAGGER_AUDIO_BUILD != 2
+#error Select lean (1) or full (2) for the production audio board
+#endif
+
+/* One byte communicates the route to the DSP ISR. Only the foreground
+ * touches the pots. Never delay or run a bus transaction in an audio ISR. */
+static volatile AudioGate g_audio_gate = AUDIO_PARKED;
+
+struct AvrAudioIo
+{
+	bool write(uint8_t address, uint8_t command, uint8_t data)
+	{
+		/* The existing TWI driver takes an address byte including R/W. */
+		return I2C_0_SendData(address << 1, command, &data, 1) == 1;
+	}
+
+	bool read(uint8_t address, uint8_t command, uint8_t* data)
+	{
+		return I2C_0_GetData(address << 1, command, data, 2) == 2;
+	}
+
+	bool route(bool analog, bool stereo)
+	{
+		const uint8_t mask = PIN5_bm | PIN0_bm;
+		const uint8_t pins = (analog ? PIN5_bm : 0) | (stereo ? PIN0_bm : 0);
+		PORTB.OUTCLR = mask & ~pins;
+		PORTB.OUTSET = pins;
+		util_wait_ms(1);
+		return (PORTB.IN & mask) == pins;
+	}
+
+	void output(AudioGate gate) { g_audio_gate = gate; }
+	void wait(uint16_t ms) { util_wait_ms(ms); }
+};
+
+static AvrAudioIo g_audio_io;
+/* Per-ear calibration offsets in wiper steps. Start with matched channels. */
+static AudioRouting<AvrAudioIo> g_routing(g_audio_io, SIGNALSNAGGER_AUDIO_BUILD == 2, 0, 0);
+
+static void beginProductionAudio()
+{
+	DAC0_init();
+	util_wait_ms(10);
+	I2C_0_Init();
+	g_routing.begin(g_audio_gain);
+}
+
+static const char* routeDescription()
+{
+	if (g_routing.failed()) return "20Restart   ";
+	if (g_routing.muted()) return "20Muted     ";
+	if (g_routing.route() == ROUTE_IQ) return "20Analog I/Q";
+	return g_routing.route() == ROUTE_I ? "20Analog I  " : "20DAC mono  ";
+}
+
+static const char* listeningMode()
+{
+	if (g_routing.failed()) return "FAULT";
+	if (g_routing.muted()) return "MUTE";
+	return g_routing.route() == ROUTE_IQ ? "I/Q" :
+		(g_routing.route() == ROUTE_I ? "I" : "DAC");
+}
+#endif
+
+static AudioControlFrame baseAudioControl()
+{
+#if SIGNALSNAGGER_AUDIO_BUILD
+	/* Keep gain fixed here. Both DAC and bypass volume use the wipers. */
+	return {0, AUDIO_NEUTRAL_GAIN, g_audio_gate == AUDIO_PROGRAM && !g_audio_test};
+#else
+	return {0, (uint8_t)(g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain),
+		g_enable_audio_feedthrough && !g_audio_test};
+#endif
+}
+
 static AudioControlFrame nextAudioControlFrame(void)
 {
 	static uint8_t sineIndex = 0;
 	static uint8_t gainCueSineIndex = 0;
-	AudioControlFrame frame = {
-		0,
-		(uint8_t)(g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain),
-		g_enable_audio_feedthrough && !g_audio_test
-	};
+	AudioControlFrame frame = baseAudioControl();
+#if SIGNALSNAGGER_AUDIO_BUILD
+	if (g_audio_gate == AUDIO_PARKED) return frame;
+#endif
 	const uint8_t requestedRfGainCue = g_requested_rf_gain_cue;
 	if (!g_gain_indicator_audio_feedback_enabled)
 	{
@@ -418,6 +504,9 @@ static AudioControlFrame nextAudioControlFrame(void)
 	if (g_beep && g_sine_period_steps)
 	{
 		frame.injectedSample = sineWave[sineIndex++];
+#if SIGNALSNAGGER_AUDIO_BUILD
+		frame.injectedSample = audioCue(frame.injectedSample);
+#endif
 		if(sineIndex >= g_sine_period_steps) sineIndex = 0;
 		g_beep--;
 		return frame;
@@ -431,6 +520,9 @@ static AudioControlFrame nextAudioControlFrame(void)
 			gainCueSineIndex = 0;
 		}
 		frame.injectedSample = g_rf_gain_cue_sine_wave[gainCueSineIndex++];
+#if SIGNALSNAGGER_AUDIO_BUILD
+		frame.injectedSample = audioCue(frame.injectedSample);
+#endif
 		if(gainCueSineIndex >= RF_GAIN_CUE_TONE_PERIOD_FRAMES)
 		{
 			gainCueSineIndex = 0;
@@ -438,8 +530,13 @@ static AudioControlFrame nextAudioControlFrame(void)
 	}
 	else if (g_tick)
 	{
+#if SIGNALSNAGGER_AUDIO_BUILD
+		frame.injectedSample = audioTick(AUDIO_TICK_FRAMES - g_tick);
+		g_tick--;
+#else
 		g_tick--;
 		frame.feedthrough = false;
+#endif
 	}
 	return frame;
 }
@@ -469,7 +566,11 @@ static void scheduleTurnTickAudioFeedback(void)
 {
 	if (g_turn_tick_audio_feedback_enabled)
 	{
+#if SIGNALSNAGGER_AUDIO_BUILD
+		g_tick = AUDIO_TICK_FRAMES;
+#else
 		g_tick++;
+#endif
 	}
 }
 
@@ -579,7 +680,7 @@ ISR(ADC0_RESRDY_vect)
 	if (g_audio_filter_mode == AUDIO_FILTER_OFF)
 	{
 		DAC0_setVal(audioDirectDacValue(sample, gain, feedthrough,
-			injectedSample));
+			injectedSample, SIGNALSNAGGER_AUDIO_BUILD != 0));
 	}
 
 	int16_t decimatedSample = 0;
@@ -639,7 +740,7 @@ ISR(TCA1_CMP0_vect)
 	const uint8_t cwOffsetSetting = g_cw_offset_setting;
 	g_audio_path.ProcessFrame(decimatedSample, control.gain,
 		control.feedthrough, control.injectedSample, g_audio_filter_mode,
-		cwOffsetSetting, &frame);
+		cwOffsetSetting, &frame, SIGNALSNAGGER_AUDIO_BUILD != 0);
 	if (g_audio_filter_mode != AUDIO_FILTER_OFF)
 	{
 		DAC0_setVal(frame.dacValue);
@@ -1281,11 +1382,7 @@ static void startAudioFlow(void)
 	g_audio_lockout = false;
 	g_requested_rf_gain_cue = RF_GAIN_CUE_NO_REQUEST;
 	g_rf_gain_audio_cue.Cancel();
-	const AudioControlFrame initialControl = {
-		0,
-		(uint8_t)(g_audio_test ? AUDIO_NEUTRAL_GAIN : g_audio_gain),
-		g_enable_audio_feedthrough && !g_audio_test
-	};
+	const AudioControlFrame initialControl = baseAudioControl();
 	g_audio_control_active = 0;
 	for (uint8_t index = 0; index < 2; ++index)
 	{
@@ -1350,6 +1447,9 @@ void powerdown(void)
 	 * before the general EEPROM save records the receiver state. */
 	rollbackMenuEditsIfActive();
 	EEPromMgr.saveAllEEPROM();
+#if SIGNALSNAGGER_AUDIO_BUILD
+	g_routing.stop();
+#endif
 	PORTA_set_pin_level(PWR_5V_ENABLE, LOW);	
 	PORTA_set_pin_level(POWER_ENABLE, LOW);
 	
@@ -1574,6 +1674,9 @@ int main(void)
 	float temp_float = 0.;
 		
 	atmel_start_init();
+#if SIGNALSNAGGER_AUDIO_BUILD
+	beginProductionAudio();
+#endif
 
 	x = si5351_get_status() & 0x80;
 	while((util_delay_ms(1000)) && x)
@@ -1861,7 +1964,12 @@ int main(void)
 					if(hold_audio_gain != g_audio_gain)
 					{
 						hold_audio_gain = g_audio_gain;
+#if SIGNALSNAGGER_AUDIO_BUILD
+						snprintf(g_tempStr, sizeof(g_tempStr), "20A=%u %-5s",
+							(unsigned)hold_audio_gain, listeningMode());
+#else
 						sprintf(g_tempStr, "20A=%d  ", hold_audio_gain);
+#endif
 						g_text_buff.putString(g_tempStr);
 					}
 			
@@ -1897,6 +2005,21 @@ int main(void)
 				case MenuSetTurnTickAudioFeedback:
 				case MenuSetGainIndicatorAudioFeedback:
 				{
+#if SIGNALSNAGGER_AUDIO_BUILD
+					if (currentMenu == MenuSounds && soundMenuRow == SOUND_ROUTE)
+					{
+						if (hold_soundMenuRow != soundMenuRow)
+						{
+							hold_soundMenuRow = soundMenuRow;
+							g_text_buff.putString(SIGNALSNAGGER_AUDIO_BUILD == 2
+								? "00Route FULL" : "00Route LEAN");
+							g_text_buff.putString(g_routing.failed()
+								? "10Check pots" : "10Press next");
+							g_text_buff.putString(routeDescription());
+						}
+						break;
+					}
+#endif
 					const bool showGainIndicator =
 						currentMenu == MenuSetGainIndicatorAudioFeedback ||
 						(currentMenu == MenuSounds &&
@@ -2286,6 +2409,10 @@ int main(void)
 				{
 					PORTA_set_pin_level(PWR_5V_ENABLE, HIGH);  /* Enable 5V power regulator */
 					PORTA_set_pin_level(POWER_ENABLE, HIGH);
+#if SIGNALSNAGGER_AUDIO_BUILD
+					beginProductionAudio();
+					refresh_display = true;
+#endif
 				}
 			}
 		}
@@ -2432,7 +2559,12 @@ int main(void)
 				{
 					if(g_encoderswitch_pressed)
 					{
+#if SIGNALSNAGGER_AUDIO_BUILD
+						g_routing.mute(!g_routing.muted(), g_audio_gain);
+						refresh_display = true;
+#else
 						g_enable_audio_feedthrough = !g_enable_audio_feedthrough;
+#endif
 					}
 				}
 			
@@ -2592,6 +2724,14 @@ int main(void)
 
 						case MenuSounds:
 						{
+#if SIGNALSNAGGER_AUDIO_BUILD
+							if (soundMenuRow == SOUND_ROUTE)
+							{
+								g_routing.next(g_audio_gain);
+								hold_soundMenuRow = INVALID_SOUND_MENU;
+								break;
+							}
+#endif
 							if (soundMenuRow == SOUND_GAIN_INDICATOR)
 							{
 								g_gain_indicator_audio_feedback_edit_original =
@@ -2787,6 +2927,9 @@ int main(void)
 								if(g_audio_gain < 10) 
 								{
 									g_audio_gain++;
+#if SIGNALSNAGGER_AUDIO_BUILD
+									g_routing.volume(g_audio_gain);
+#endif
 									scheduleTurnTickAudioFeedback();
 								}
 							}
@@ -2989,6 +3132,9 @@ int main(void)
 								if(g_audio_gain > 1) 
 								{
 									g_audio_gain--;
+#if SIGNALSNAGGER_AUDIO_BUILD
+									g_routing.volume(g_audio_gain);
+#endif
 									scheduleTurnTickAudioFeedback();
 								}
 							}
@@ -3127,7 +3273,7 @@ int main(void)
 						{
 							if (soundMenuRow == SOUND_BEEP)
 							{
-								soundMenuRow = SOUND_GAIN_INDICATOR;
+								soundMenuRow = (SoundsMenu_t)(NUMBER_OF_SOUND_MENUS - 1);
 							}
 							else
 							{
@@ -3355,6 +3501,9 @@ int main(void)
 		{
 			wdt_init(WD_DISABLE);
 			LEDS.deactivate();
+#if SIGNALSNAGGER_AUDIO_BUILD
+			g_routing.stop();
+#endif
 			shutdown_receiver();
 			PORTA_set_pin_level(PWR_5V_ENABLE, LOW);	
 			system_sleep_settings();
@@ -3381,6 +3530,11 @@ int main(void)
 			g_sleeping = false;
 			atmel_start_init();
 			PORTA_set_pin_level(PWR_5V_ENABLE, HIGH);  /* Enable 5V power regulator */
+#if SIGNALSNAGGER_AUDIO_BUILD
+			beginProductionAudio();
+			display.begin(DOGS104);
+			refresh_display = true;
+#endif
 			init_receiver();
 			startAudioFlow();
 			armRuntimeWatchdog();

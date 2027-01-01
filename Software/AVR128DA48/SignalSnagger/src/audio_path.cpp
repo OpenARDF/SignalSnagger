@@ -162,8 +162,22 @@ uint16_t audioCenteredToDac(int16_t centeredSample)
 	return (uint16_t)((bounded / 4) + AUDIO_DAC_CENTER);
 }
 
+static uint16_t mixDac(int16_t sample, uint8_t gain, int16_t cue, bool reserveCueHeadroom)
+{
+	if (!reserveCueHeadroom) return audioCenteredToDac(audioScaleAndSaturate(sample, gain, cue));
+	/* In production the wipers set volume. Preserve weak-signal resolution
+	 * and reserve eight steps at both rails even between cues. */
+	const int16_t program = gain == AUDIO_NEUTRAL_GAIN ? sample :
+		audioScaleAndSaturate(sample, gain, 0);
+	const int16_t limited = program < -2016 ? -2016 : (program > 2015 ? 2015 : program);
+	/* Quantize the two contributions separately so crossing zero during
+	 * a cue cannot change the recovered program by one DAC step. */
+	const int16_t boundedCue = cue < -32 ? -32 : (cue > 32 ? 32 : cue);
+	return audioCenteredToDac(limited) + boundedCue / 4;
+}
+
 uint16_t audioDirectDacValue(uint16_t adcSample, uint8_t gain,
-	bool feedthrough, int16_t injectedSample)
+	bool feedthrough, int16_t injectedSample, bool reserveCueHeadroom)
 {
 	if (adcSample > 4095)
 	{
@@ -172,8 +186,7 @@ uint16_t audioDirectDacValue(uint16_t adcSample, uint8_t gain,
 	const int16_t centeredSample = feedthrough
 		? (int16_t)adcSample - AUDIO_ADC_CENTER
 		: 0;
-	return audioCenteredToDac(audioScaleAndSaturate(centeredSample, gain,
-		injectedSample));
+	return mixDac(centeredSample, gain, injectedSample, reserveCueHeadroom);
 }
 
 AudioPathProcessor::AudioPathProcessor()
@@ -286,7 +299,7 @@ bool AudioPathProcessor::CaptureAdcSample(uint16_t adcSample,
 
 void AudioPathProcessor::ProcessFrame(int16_t decimatedSample, uint8_t gain,
 	bool feedthrough, int16_t injectedSample, AudioFilterMode requestedMode,
-	uint8_t requestedOffsetSetting, AudioFrame* frame)
+	uint8_t requestedOffsetSetting, AudioFrame* frame, bool reserveCueHeadroom)
 {
 	requestedMode = audioFilterModeFromStored((uint8_t)requestedMode);
 	if (requestedMode != pendingMode_ ||
@@ -320,11 +333,10 @@ void AudioPathProcessor::ProcessFrame(int16_t decimatedSample, uint8_t gain,
 		listeningSample = (int16_t)(((int32_t)listeningSample * rampNumerator) /
 			FILTER_TRANSITION_HALF);
 	}
-	/* Apply listening gain after filtering so rejected energy cannot consume
-	 * internal headroom. Injected UI tones retain their established fixed level. */
-	const int16_t output = audioScaleAndSaturate(listeningSample, gain,
-		injectedSample);
-	lastDacValue_ = audioCenteredToDac(output);
+	/* Apply gain after filtering. A bandpass can still ring with zero
+	 * input. Gate its output too so the first bypass frame is cue-only. */
+	lastDacValue_ = mixDac(feedthrough ? listeningSample : 0, gain,
+		injectedSample, reserveCueHeadroom);
 
 	if (frame)
 	{

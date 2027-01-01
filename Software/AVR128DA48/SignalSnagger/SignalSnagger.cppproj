@@ -207,6 +207,9 @@
     <Compile Include="include\audio_path.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="include\audio_routing.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="include\battery_estimator.h">
       <SubType>compile</SubType>
     </Compile>

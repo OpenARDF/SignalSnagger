@@ -54,7 +54,7 @@ uint16_t audioCenteredToDac(int16_t centeredSample);
 /* Preserve every ADC sample for unfiltered listening while retaining the
  * signed, centered gain and bounded DAC conversion used by the DSP path. */
 uint16_t audioDirectDacValue(uint16_t adcSample, uint8_t gain,
-	bool feedthrough, int16_t injectedSample);
+	bool feedthrough, int16_t injectedSample, bool reserveCueHeadroom = false);
 
 class AudioPathProcessor
 {
@@ -69,7 +69,8 @@ public:
 	bool CaptureAdcSample(uint16_t adcSample, int16_t* decimatedSample);
 	void ProcessFrame(int16_t decimatedSample, uint8_t gain, bool feedthrough,
 		int16_t injectedSample, AudioFilterMode requestedMode,
-		uint8_t requestedOffsetSetting, AudioFrame* frame);
+		uint8_t requestedOffsetSetting, AudioFrame* frame,
+		bool reserveCueHeadroom = false);
 	bool ProcessAdcSample(uint16_t adcSample, uint8_t gain, bool feedthrough,
 		int16_t injectedSample, AudioFilterMode requestedMode,
 		uint8_t requestedOffsetSetting, AudioFrame* frame);
