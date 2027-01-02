@@ -43,6 +43,16 @@
    unchanged.
 7. Freeze the exact clean source commit used for the qualified build.
 
+### Pending before the next firmware release
+
+- [ ] Before promoting `Development1` to `main`, complete the
+  [Si5351 bench checks](FIRMWARE_SAFETY.md#receiver-clock-boundary) for
+  [PR #95](https://github.com/OpenARDF/SignalSnagger/pull/95) on the prototype,
+  lean and full assemblies. The simulated I²C tests passed. Physical CLK0/CLK1
+  frequency and quadrature, fault recovery and retained settings still need
+  verification. Record the firmware revision and results for each assembly in
+  the release notes, then close the [roadmap item](Docs/feature-roadmap.md#near-term).
+
 ## Pre-1.0 development releases
 
 - Use a risk-based hardware test plan for every `0.x.y` development release.
