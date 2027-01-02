@@ -34,7 +34,7 @@
 
 /******************************************************
  * Set the text that gets displayed to the user       */
-#define SW_REVISION "0.38.5a"
+#define SW_REVISION "0.38.5b"
 
 //#define TRANQUILIZE_WATCHDOG
 

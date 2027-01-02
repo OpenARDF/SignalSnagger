@@ -621,8 +621,8 @@ char* batteryVoltsString(bool volts, float* value);
 char* batteryPercentString(float adcCounts, float* result);
 char* batteryTimeLeftString(float* adcCounts);
 
-uint8_t nextActiveMemory(uint8_t currentChan, bool up);
-bool advanceActiveMemory(bool up);
+static void advanceActiveMemory(bool up);
+static void browseMemory(bool up);
 MenuState_t setMenu(MenuState_t menu);
 // char* centerHorizontally(const char* text, uint8_t row);
 
@@ -1306,14 +1306,16 @@ static void sineWaveInit(int sine_period_steps)
 
 static bool tuneReceiverTo(Frequency_Hz carrierFrequency)
 {
-	if (rxSetFrequency(&carrierFrequency, false))
-	{
-		g_hardware_error |= (uint16_t)HARDWARE_NO_SI5351;
-		return false;
-	}
-	g_rx_frequency = carrierFrequency;
+	if (rxSetFrequency(&carrierFrequency, false)) return false;
 	/* RF retuning changes the detector input spectrum. Do not compare its first
 	 * blocks at the new frequency with thresholds learned at the old frequency. */
+	g_signal_analysis_reset_requested = true;
+	return true;
+}
+
+static bool selectMemory(uint8_t candidate)
+{
+	if (!rxSelectMemory(&g_active_memory, candidate)) return false;
 	g_signal_analysis_reset_requested = true;
 	return true;
 }
@@ -1367,11 +1369,35 @@ static bool applyCwOffsetSetting(uint8_t setting)
 {
 	if (!cwOffsetSettingIsValid(setting) || rxSetCwOffsetSetting(setting))
 	{
-		g_hardware_error |= (uint16_t)HARDWARE_NO_SI5351;
 		return false;
 	}
 	configureCwDetector();
 	return true;
+}
+
+static void showClockNotice(bool ready)
+{
+	// Do not replay a queued detent or a pending menu action after recovery.
+	// Only this short snapshot excludes interrupts. LCD and TWI stay outside.
+	ENTER_CRITICAL(clock_inputs);
+	g_rotary_count = 0;
+	g_clock_display_toggle_requested = false;
+	g_clock_display_gesture_cancel_requested = true;
+	g_handle_counted_encoder_presses = 0;
+	g_handle_counted_leftsense_presses = 0;
+	g_handle_counted_rightsense_presses = 0;
+	g_handle_counted_doublesense_presses = 0;
+	g_long_encoder_press = g_long_leftsense_press = false;
+	g_long_rightsense_press = g_long_doublesense_press = false;
+	EXIT_CRITICAL(clock_inputs);
+
+	g_text_buff.reset();
+	display.display(LINES_4);
+	display.cls();
+	const bool rtcError = (g_hardware_error & HARDWARE_NO_RTC) != 0;
+	for (unsigned row = 0; row < 4; ++row)
+		g_text_buff.putString(clockNoticeRow(ready, row, rtcError));
+	g_display_active_countdown = ready ? (rtcError ? 15 : 2) : 0;
 }
 
 static void startAudioFlow(void)
@@ -1573,7 +1599,8 @@ static void rollbackMenuEditsIfActive(void)
 
 	if (g_cw_offset_edit_active)
 	{
-		(void)applyCwOffsetSetting(g_cw_offset_edit_original);
+		rxCancelCwOffsetPreview(g_cw_offset_edit_original);
+		configureCwDetector();
 		g_cw_offset_edit_active = false;
 	}
 
@@ -1665,8 +1692,7 @@ int main(void)
 	bool hold_clock_display_active = false;
 	bool clock_display_before_menu_entry = false;
 	bool refresh_display = true;
-	uint8_t x;
-	EC ec;
+	ReceiverNotice notice = ReceiverNotice::None;
 	ReceiverLedColor detectorLedColor = RECEIVER_LED_OFF;
 	ReceiverLedColor holdReceiverLedColor = NUMBER_OF_RECEIVER_LED_COLORS;
 	bool inhibit_long_encoder_press = false;
@@ -1678,12 +1704,6 @@ int main(void)
 	beginProductionAudio();
 #endif
 
-	x = si5351_get_status() & 0x80;
-	while((util_delay_ms(1000)) && x)
-	{
-		x = si5351_get_status() & 0x80;
-	}
-	
 	EEPromMgr.initializeEEPROMVars();
 	EEPromMgr.readNonVols();
 	configureCwDetector();
@@ -1697,9 +1717,10 @@ int main(void)
 		atomicWriteU16(&g_beep, 0);
 	}
 
-	ec = init_receiver(g_rx_frequency);
-	
-	if(ec != ERROR_CODE_NO_ERROR)
+#if !SIGNALSNAGGER_AUDIO_BUILD
+	DAC0_init();
+#endif
+	if (rxStartClock(util_delay_ms) != ERROR_CODE_NO_ERROR)
 	{
 		g_hardware_error |= (int)HARDWARE_NO_SI5351;
 	}
@@ -1793,8 +1814,32 @@ int main(void)
 		bool refreshReceiverLed = false;
 		EEPromMgr.serviceQueuedWrites();
 
-		if(!g_display_active_countdown)
+		// One automatic attempt per fault. An offline unit accepts a new
+		// encoder press to retry, while headphone power and watchdog run.
+		const bool clockErrorShown = notice == ReceiverNotice::ClockFailed;
+		const bool manualRetry = clockErrorShown && g_headphones_detected &&
+			atomicExchangeU16(&g_handle_counted_encoder_presses, 0) == 1;
+		const bool attempted = rxServiceClock(util_delay_ms, manualRetry);
+		if (attempted)
 		{
+			// Discard pre-fault RSSI and any detector block collected without a valid LO.
+			detectorLedColor = RECEIVER_LED_OFF;
+			configureCwDetector();
+			if (rxIsInitialized()) g_hardware_error &= ~HARDWARE_NO_SI5351;
+			else g_hardware_error |= HARDWARE_NO_SI5351;
+		}
+		const bool offline = !rxIsInitialized() && g_headphones_detected &&
+			setMenu(MenuGetCurrent) != MenuInactivityPoweroff;
+		if ((attempted && g_headphones_detected) || (offline && !clockErrorShown))
+		{
+			notice = rxIsInitialized() ? ReceiverNotice::ClockRecovered : ReceiverNotice::ClockFailed;
+			showClockNotice(rxIsInitialized());
+			refresh_display = true;
+		}
+
+		if(!offline && !g_display_active_countdown)
+		{
+			notice = ReceiverNotice::None;
 			MenuState_t currentMenu = setMenu(MenuGetCurrent);
 			if(currentMenu != MenuMain)
 			{
@@ -2411,8 +2456,10 @@ int main(void)
 					PORTA_set_pin_level(POWER_ENABLE, HIGH);
 #if SIGNALSNAGGER_AUDIO_BUILD
 					beginProductionAudio();
-					refresh_display = true;
 #endif
+					rxStartClock(util_delay_ms);
+					notice = ReceiverNotice::None;
+					refresh_display = true;
 				}
 			}
 		}
@@ -2421,7 +2468,7 @@ int main(void)
 		USER INPUT - Handing button presses and rotary encoder turns
 		**************************************************************************************/
 		
-		if(hold_headphone_state)
+		if(hold_headphone_state && rxIsInitialized() && !attempted)
 		{
 			/* Both sense switches pressed simultaneously */
 			uint16_t doublesense_presses = atomicExchangeU16(&g_handle_counted_doublesense_presses, 0);
@@ -2483,16 +2530,7 @@ int main(void)
 
 					if(g_channel_frequency[g_active_memory] == EMPTY_MEMORY)
 					{
-						if(!advanceActiveMemory(UP))
-						{
-							g_frequency_mode = MODE_VFO;
-							g_active_memory = 0;
-						}
-						else if(g_frequency_mode == MODE_MEMORY)
-						{
-							(void)tuneReceiverTo(
-								g_channel_frequency[g_active_memory]);
-						}
+						advanceActiveMemory(UP);
 					}
 				
 					commitMenuEditsIfActive();
@@ -2524,16 +2562,7 @@ int main(void)
 
 					if(g_channel_frequency[g_active_memory] == EMPTY_MEMORY)
 					{
-						if(!advanceActiveMemory(UP))
-						{
-							g_frequency_mode = MODE_VFO;
-							g_active_memory = 0;
-						}
-						else if(g_frequency_mode == MODE_MEMORY)
-						{
-							(void)tuneReceiverTo(
-								g_channel_frequency[g_active_memory]);
-						}
+						advanceActiveMemory(UP);
 					}
 				
 					commitMenuEditsIfActive();
@@ -2579,16 +2608,7 @@ int main(void)
 
 					if(g_channel_frequency[g_active_memory] == EMPTY_MEMORY)
 					{
-						if(!advanceActiveMemory(UP))
-						{
-							g_frequency_mode = MODE_VFO;
-							g_active_memory = 0;
-						}
-						else if(g_frequency_mode == MODE_MEMORY)
-						{
-							(void)tuneReceiverTo(
-								g_channel_frequency[g_active_memory]);
-						}
+						advanceActiveMemory(UP);
 					}
 				
 					commitMenuEditsIfActive();
@@ -2620,16 +2640,7 @@ int main(void)
 
 					if(g_channel_frequency[g_active_memory] == EMPTY_MEMORY)
 					{
-						if(!advanceActiveMemory(UP))
-						{
-							g_frequency_mode = MODE_VFO;
-							g_active_memory = 0;
-						}
-						else if(g_frequency_mode == MODE_MEMORY)
-						{
-							(void)tuneReceiverTo(
-								g_channel_frequency[g_active_memory]);
-						}
+						advanceActiveMemory(UP);
 					}
 				
 					commitMenuEditsIfActive();
@@ -2669,8 +2680,7 @@ int main(void)
 								INVALID_CHANNEL);
 							if(selectedMemory != INVALID_CHANNEL)
 							{
-								g_active_memory = selectedMemory;
-								if (tuneReceiverTo(g_channel_frequency[g_active_memory]))
+								if (selectMemory(selectedMemory))
 								{
 									g_frequency_mode = MODE_MEMORY;
 								}
@@ -2825,7 +2835,7 @@ int main(void)
 							{
 								if((g_rx_frequency > RX_MAXIMUM_80M_FREQUENCY) || (g_rx_frequency < RX_MINIMUM_80M_FREQUENCY))
 								{
-									g_rx_frequency = MEMORY_DEFAULT_FREQUENCY;
+									if (!tuneReceiverTo(MEMORY_DEFAULT_FREQUENCY)) break;
 								}
 							
 								g_channel_frequency[g_active_memory] = g_rx_frequency;
@@ -2908,16 +2918,7 @@ int main(void)
 								}
 								else
 								{
-									if(advanceActiveMemory(UP))
-									{
-									(void)tuneReceiverTo(
-										g_channel_frequency[g_active_memory]);
-									}
-									else
-									{
-										g_frequency_mode = MODE_VFO;
-										g_active_memory = 0;
-									}
+									advanceActiveMemory(UP);
 								}
 
 								scheduleTurnTickAudioFeedback();
@@ -2949,18 +2950,8 @@ int main(void)
 					
 						case MenuFreqMemories:
 						{
-							g_active_memory++;
-							if(g_active_memory >= NUMBER_OF_FREQUENCY_CHANNELS) g_active_memory = 0;
+							browseMemory(true);
 							refresh_display = true;
-						
-							Frequency_Hz f = g_channel_frequency[g_active_memory];
-							
-							if((f <= RX_MAXIMUM_80M_FREQUENCY) &&
-								(f >= RX_MINIMUM_80M_FREQUENCY))
-							{
-								(void)tuneReceiverTo(
-									g_channel_frequency[g_active_memory]);
-							}
 						}
 						break;
 					
@@ -3113,16 +3104,7 @@ int main(void)
 								}
 								else
 								{
-									if(advanceActiveMemory(!UP))
-									{
-									(void)tuneReceiverTo(
-										g_channel_frequency[g_active_memory]);
-									}
-									else
-									{
-										g_frequency_mode = MODE_VFO;
-										g_active_memory = 0;
-									}
+									advanceActiveMemory(!UP);
 								}
 
 								scheduleTurnTickAudioFeedback();
@@ -3154,24 +3136,8 @@ int main(void)
 					
 						case MenuFreqMemories:
 						{
-							if(g_active_memory == 0) 
-							{
-								g_active_memory = NUMBER_OF_FREQUENCY_CHANNELS-1;
-							}
-							else
-							{
-								g_active_memory--;
-							}
-							
-							Frequency_Hz f = g_channel_frequency[g_active_memory];
+							browseMemory(false);
 							refresh_display = true;
-													
-							if((f <= RX_MAXIMUM_80M_FREQUENCY) &&
-								(f >= RX_MINIMUM_80M_FREQUENCY))
-							{
-								(void)tuneReceiverTo(
-									g_channel_frequency[g_active_memory]);
-							}
 						}
 						break;				
 					
@@ -3329,7 +3295,7 @@ int main(void)
 		}
 		
 //======================================================		
-		if(g_cw_offset_setting != CW_OFFSET_ZERO_SETTING &&
+		if(rxIsInitialized() && g_cw_offset_setting != CW_OFFSET_ZERO_SETTING &&
 			g_goertzel.SamplesReady() && !atomicReadU16(&g_rssi_countdown))
 		{
 			static uint8_t init = NOMINAL_BUFF_SIZE;
@@ -3473,12 +3439,12 @@ int main(void)
 			}
 		}
 
-		/* Direction indication is derived from the RF outputs actually enabled.
-		 * Releasing the sense button restores the latest detector color. */
+		/* Normal direction and detector indications resume when the clock
+		 * notice leaves the display. */
 		const ReceiverLedColor receiverLedColor = resolveReceiverLedColor(
 			g_cardioid_front_enabled,
 			g_cardioid_back_enabled,
-			detectorLedColor);
+			detectorLedColor, notice);
 		if(refreshReceiverLed || receiverLedColor != holdReceiverLedColor)
 		{
 			applyReceiverLedColor(receiverLedColor);
@@ -3504,7 +3470,8 @@ int main(void)
 #if SIGNALSNAGGER_AUDIO_BUILD
 			g_routing.stop();
 #endif
-			shutdown_receiver();
+			// Even if disabling the outputs fails, continue to remove power.
+			(void)shutdown_receiver();
 			PORTA_set_pin_level(PWR_5V_ENABLE, LOW);	
 			system_sleep_settings();
 			
@@ -3535,7 +3502,11 @@ int main(void)
 			display.begin(DOGS104);
 			refresh_display = true;
 #endif
-			init_receiver();
+#if !SIGNALSNAGGER_AUDIO_BUILD
+			DAC0_init();
+#endif
+			notice = ReceiverNotice::None;
+			rxStartClock(util_delay_ms);
 			startAudioFlow();
 			armRuntimeWatchdog();
 			
@@ -3702,23 +3673,35 @@ char *trimwhitespace(char *str)
   return str;
 }
 
-uint8_t nextActiveMemory(uint8_t currentChan, bool up)
+static void advanceActiveMemory(bool up)
 {
-	return findNextActiveMemory(g_channel_frequency,
-		NUMBER_OF_FREQUENCY_CHANNELS,
-		currentChan,
-		up,
-		INVALID_CHANNEL);
+	const uint8_t next = findNextActiveMemory(g_channel_frequency,
+		NUMBER_OF_FREQUENCY_CHANNELS, g_active_memory, up, INVALID_CHANNEL);
+	if (next == INVALID_CHANNEL)
+	{
+		g_frequency_mode = MODE_VFO;
+		g_active_memory = 0;
+	}
+	else if (g_frequency_mode == MODE_MEMORY)
+	{
+		// A bus fault is not an empty memory list. Keep the prior selection.
+		selectMemory(next);
+	}
+	else
+	{
+		g_active_memory = next;
+	}
 }
 
-bool advanceActiveMemory(bool up)
+static void browseMemory(bool up)
 {
-	const uint8_t nextChannel = nextActiveMemory(g_active_memory, up);
-	if(nextChannel == INVALID_CHANNEL)
-	{
-		return false;
-	}
-
-	g_active_memory = nextChannel;
-	return true;
+	const uint8_t count = NUMBER_OF_FREQUENCY_CHANNELS;
+	const uint8_t candidate = up ? (g_active_memory + 1) % count :
+		(g_active_memory ? g_active_memory - 1 : count - 1);
+	// Empty slots are editable without moving the LO. Occupied slots must
+	// tune successfully before the display can move to their memory number.
+	if (receiverFrequencyIsSupported(g_channel_frequency[candidate]))
+		selectMemory(candidate);
+	else
+		g_active_memory = candidate;
 }

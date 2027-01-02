@@ -33,6 +33,7 @@
 #include "defs.h"
 #include "include/si5351.h"
 #include "receiver_frequency.h"
+#include "status_wait.h"
 
 typedef int16_t Attenuation;
 
@@ -58,33 +59,25 @@ typedef int16_t Attenuation;
 /* Byte-sized so foreground menu changes and the audio ISR share it atomically. */
 extern volatile uint8_t g_cw_offset_setting;
 
-/**
- */
- void shutdown_receiver(void);
-	
-/**
- */
- void restart_receiver(void);
-	
-/**
- */
+EC shutdown_receiver(void);
+
+// Start once on boot/wake. Service a pending fault once in the foreground.
+// A further attempt requires an explicit press while the receiver is offline.
+EC rxStartClock(TimeoutPoll poll);
+bool rxServiceClock(TimeoutPoll poll, bool manual = false);
+
 EC init_receiver(void);
 EC init_receiver(Frequency_Hz freq);
- 
-/** 
- */
- bool rxIsInitialized(void);
+bool rxIsInitialized(void);
+EC rxSetParameters(void);
 
-/**
- */
- EC rxSetParameters(void);
+// These two legacy calls return true on error. Publish only successful tunes.
+bool rxSetFrequency(Frequency_Hz *freq, bool leaveClockOff);
+bool rxSetCwOffsetSetting(uint8_t setting);
+void rxCancelCwOffsetPreview(uint8_t original);
 
-/**
- */
- bool rxSetFrequency(Frequency_Hz *freq, bool leaveClockOff);
-
-/** Retune the current carrier with a new CW offset, committing only on success. */
- bool rxSetCwOffsetSetting(uint8_t setting);
+// Memory operations return true only when the requested change was applied.
+bool rxSelectMemory(uint8_t* active, uint8_t candidate);
 
 /**
  * Step a memory frequency, tune the receiver, and commit both values only when
@@ -95,8 +88,6 @@ bool rxTuneMemoryStep(Frequency_Hz *receiverFrequency,
 	int8_t direction,
 	uint32_t stepHz);
 
-/**
- */
- Frequency_Hz rxGetFrequencty(void);
+Frequency_Hz rxGetFrequencty(void);
 
 #endif  /* TRANSMITTER_H_ */

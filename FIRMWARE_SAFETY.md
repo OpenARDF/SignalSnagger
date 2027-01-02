@@ -64,6 +64,34 @@ All receiver entry points use `receiverFrequencyIsSupported`; 3.500000 MHz and
 4.000000 MHz are valid inclusive limits. The experimentally established Si5351
 quadrature function and register sequence are a protected hardware boundary.
 
+Only foreground code starts or recovers the receiver. On boot, wake and
+recovery, poll `SYS_INIT` with a one-second timeout and a 3,000-read ceiling.
+An unreadable status is a failure. Each I²C transfer has five attempts.
+Exhausting them invalidates both cached clock frequencies. A partial write
+can leave either output running at an unknown frequency.
+
+Keep the last accepted carrier, memory selection and CW offset. On a clock
+fault, restart the host I²C peripheral once and replay the complete setup at
+that carrier plus offset. Leave the shared audio supply and watchdog alone.
+If recovery fails, the display shows `Si5351` and `Failed` with a red LED.
+Restore communication and press the encoder once to retry. A successful
+recovery shows `Success` and `Freq held` with a green LED before normal
+indications resume. Unplugging cancels an uncommitted CW preview before
+EEPROM is saved. The prototype LCD shares the clock bus, so a physically
+stuck bus can also prevent the message from appearing.
+
+`just test` injects failures into the real receiver and driver through a
+simulated bus. It checks the original programming bytes at 3.5, 3.6 and
+4.0 MHz, including divider 126, both MultiSynth P3 values, CLK1 phase 126
+and the final PLLA reset. Normal retuning still writes only PLLA parameters.
+
+Before a firmware release, scope CLK0 and CLK1 at those carriers. Verify
+frequency and quadrature after power-up, tuning, sleep and recovery. Use
+an I²C fault injector to interrupt tuning and then keep the Si5351 offline
+through the automatic retry. Confirm the message, single-press recovery,
+original frequency and memory after restart, headphone power-down, audio
+and watchdog behavior on the target hardware.
+
 ## Hardware smoke-test menu
 
 `RELEASE_WORKFLOW.md` defines which checks are required according to release
