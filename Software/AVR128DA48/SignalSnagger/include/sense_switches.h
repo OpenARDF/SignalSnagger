@@ -30,12 +30,15 @@ SenseSwitchState resolveSenseSwitches(bool leftPinHigh,
 	bool rightPinHigh,
 	bool cardioidSelectionAllowed);
 
+enum class ReceiverNotice { None, ClockFailed, ClockRecovered };
+
 /**
- * Give an enabled cardioid direction temporary priority over detector color.
+ * While a clock result is on the LCD, use the LEDs for that same result.
+ * Otherwise give an enabled cardioid direction priority over detector color.
  * Ambiguous or inactive direction state preserves the detector indication.
  */
 ReceiverLedColor resolveReceiverLedColor(bool cardioidFrontEnabled,
 	bool cardioidBackEnabled,
-	ReceiverLedColor detectorColor);
+	ReceiverLedColor detectorColor, ReceiverNotice notice = ReceiverNotice::None);
 
 #endif /* SENSE_SWITCHES_H_ */

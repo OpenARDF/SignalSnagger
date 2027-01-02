@@ -13,10 +13,12 @@ uint32_t lastFrequency = 0;
 void resetReceiverHardwareStubs(void)
 {
 	setFrequencyResult = ERROR_CODE_NO_ERROR;
+	// Most API tests simulate a working receiver before the first user action.
+	g_cw_offset_setting = CW_OFFSET_DEFAULT_SETTING;
+	init_receiver(EEPROM_TX_80M_FREQUENCY_DEFAULT);
 	setFrequencyCallCount = 0;
 	initializeQuadratureCallCount = 0;
 	lastFrequency = 0;
-	g_cw_offset_setting = CW_OFFSET_DEFAULT_SETTING;
 }
 
 void setReceiverFrequencyResult(uint8_t result)
@@ -68,7 +70,7 @@ EC si5351_set_quad_frequency(Frequency_Hz frequencyHz)
 	return setFrequencyResult;
 }
 
-void si5351_shutdown(void) {}
+EC si5351_read_status(uint8_t* status) { *status = 0; return ERROR_CODE_NO_ERROR; }
+EC si5351_shutdown(void) { return ERROR_CODE_NO_ERROR; }
 void si5351_shutdown_comms(void) {}
 void si5351_start_comms(void) {}
-void DAC0_init(void) {}

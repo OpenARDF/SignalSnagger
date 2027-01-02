@@ -469,6 +469,37 @@ void testCarrierFrequencyMapsToHighSideOscillator()
 	CHECK(oscillator == 456);
 }
 
+void testClockNotice()
+{
+	// A stale detector or held sense switch must not indicate reception
+	// while the four-line clock notice owns the display.
+	CHECK(resolveReceiverLedColor(false, true, RECEIVER_LED_GREEN,
+		ReceiverNotice::ClockFailed) == RECEIVER_LED_RED);
+	CHECK(resolveReceiverLedColor(true, false, RECEIVER_LED_RED,
+		ReceiverNotice::ClockRecovered) == RECEIVER_LED_GREEN);
+	CHECK(resolveReceiverLedColor(true, false, RECEIVER_LED_GREEN,
+		ReceiverNotice::None) == RECEIVER_LED_RED);
+	CHECK(std::strcmp(clockNoticeRow(false, 0), "00Si5351") == 0);
+	CHECK(std::strcmp(clockNoticeRow(false, 1), "10Failed") == 0);
+	CHECK(std::strcmp(clockNoticeRow(false, 2), "20Press knob") == 0);
+	CHECK(std::strcmp(clockNoticeRow(false, 3), "30to retry") == 0);
+	CHECK(std::strcmp(clockNoticeRow(true, 0), "00Si5351") == 0);
+	CHECK(std::strcmp(clockNoticeRow(true, 1), "10Success") == 0);
+	CHECK(std::strcmp(clockNoticeRow(true, 2), "20Freq held") == 0);
+	CHECK(std::strcmp(clockNoticeRow(true, 3), "30RX ready") == 0);
+	// The recovery screen replaces the startup alert, including any RTC error.
+	CHECK(std::strcmp(clockNoticeRow(false, 0, true), "00Si5351+RTC") == 0);
+	CHECK(std::strcmp(clockNoticeRow(true, 3, true), "3032kCLK err") == 0);
+	for (unsigned row = 0; row < 4; ++row)
+	{
+		for (int flags = 0; flags < 4; ++flags)
+		{
+			const char* text = clockNoticeRow(flags & 1, row, flags & 2);
+			CHECK(std::strlen(text) <= 12 && isDisplayable(text, 12));
+		}
+	}
+}
+
 void testReceiverAppliesInclusiveBandEdges()
 {
 	resetReceiverHardwareStubs();
@@ -1719,6 +1750,7 @@ int main()
 	testCwOffsetSettingsNormalizeAndClampWithoutWrapping();
 	testTuningStepSettingsNormalizeAndKeepDecadeCoarseStep();
 	testCarrierFrequencyMapsToHighSideOscillator();
+	testClockNotice();
 	testReceiverAppliesInclusiveBandEdges();
 	testReceiverRejectsInvalidFrequencyAndPropagatesHardwareFailure();
 	testReceiverOffsetChangeCommitsOnlyAfterSuccessfulRetune();

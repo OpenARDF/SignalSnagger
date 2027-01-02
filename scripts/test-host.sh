@@ -4,8 +4,9 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 firmware_root="$repo_root/Software/AVR128DA48/SignalSnagger"
-test_binary="$(mktemp "${TMPDIR:-/tmp}/signalsnagger-host-tests.XXXXXX")"
-trap 'rm -f "$test_binary"' EXIT
+work="$(mktemp -d "${TMPDIR:-/tmp}/signalsnagger-host-tests.XXXXXX")"
+trap 'rm -rf "$work"' EXIT
+test_binary="$work/host-tests"
 
 "${CXX:-c++}" \
 	-std=c++11 \
@@ -38,3 +39,16 @@ trap 'rm -f "$test_binary"' EXIT
 	-o "$test_binary"
 
 "$test_binary"
+
+# Link the actual Si5351 driver separately from the receiver API stubs.
+# Substitute only the AVR headers and physical I/O. Use stdint's host widths.
+mkdir -p "$work/avr" "$work/util"
+touch "$work/avr/io.h" "$work/avr/interrupt.h" "$work/util/twi.h"
+"${CXX:-c++}" -std=c++11 -Wall -Wextra -Werror \
+	-Duint16_t_defined -Duint32_t_defined -Dunit8_t_defined \
+	-I"$work" -I"$firmware_root" -I"$firmware_root/include" \
+	"$repo_root/tests/host/test_si5351.cpp" \
+	"$firmware_root/src/si5351.cpp" "$firmware_root/src/si5351_fraction.cpp" \
+	"$firmware_root/src/receiver.cpp" "$firmware_root/src/receiver_frequency.cpp" \
+	"$firmware_root/src/status_wait.cpp" -o "$work/clock-tests"
+"$work/clock-tests"

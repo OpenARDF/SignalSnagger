@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "receiver_frequency.h"
+#include "status_wait.h"
 
 typedef uint32_t Frequency_Hz;
 typedef uint8_t EC;
@@ -37,19 +38,24 @@ EC si5351_drive_strength(uint8_t clock, uint8_t drive);
 EC si5351_clock_enable(uint8_t clock, uint8_t enabled);
 EC si5351_init_for_quad(Frequency_Hz frequencyHz);
 EC si5351_set_quad_frequency(Frequency_Hz frequencyHz);
-void si5351_shutdown(void);
+#define SI5351_STATUS_SYS_INIT 0x80
+EC si5351_read_status(uint8_t* status);
+EC si5351_shutdown(void);
 void si5351_shutdown_comms(void);
 void si5351_start_comms(void);
-void DAC0_init(void);
 
-void shutdown_receiver(void);
-void restart_receiver(void);
+EC shutdown_receiver(void);
+EC rxStartClock(TimeoutPoll poll);
+bool rxServiceClock(TimeoutPoll poll, bool manual = false);
+
 EC init_receiver(void);
 EC init_receiver(Frequency_Hz frequencyHz);
 bool rxIsInitialized(void);
 EC rxSetParameters(void);
 bool rxSetFrequency(Frequency_Hz* frequencyHz, bool leaveClockOff);
 bool rxSetCwOffsetSetting(uint8_t setting);
+void rxCancelCwOffsetPreview(uint8_t original);
+bool rxSelectMemory(uint8_t* active, uint8_t candidate);
 bool rxTuneMemoryStep(Frequency_Hz* receiverFrequency,
 	Frequency_Hz* memoryFrequency,
 	int8_t direction,

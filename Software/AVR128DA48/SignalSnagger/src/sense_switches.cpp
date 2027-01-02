@@ -17,8 +17,12 @@ SenseSwitchState resolveSenseSwitches(bool leftPinHigh,
 
 ReceiverLedColor resolveReceiverLedColor(bool cardioidFrontEnabled,
 	bool cardioidBackEnabled,
-	ReceiverLedColor detectorColor)
+	ReceiverLedColor detectorColor, ReceiverNotice notice)
 {
+	// A missing LO makes both detector and direction indications unreliable.
+	if (notice == ReceiverNotice::ClockFailed) return RECEIVER_LED_RED;
+	if (notice == ReceiverNotice::ClockRecovered) return RECEIVER_LED_GREEN;
+
 	if (cardioidFrontEnabled != cardioidBackEnabled)
 	{
 		return cardioidFrontEnabled ? RECEIVER_LED_RED : RECEIVER_LED_GREEN;

@@ -192,44 +192,41 @@
 	EC si5351_set_CLK1_phase(uint8_t steps);
 	
 
-bool g_si5351_initialized = false;
+static bool g_si5351_initialized = false;
+
+// A partial transfer may have changed the chip. Neither output frequency
+// is trustworthy again until the entire quadrature sequence succeeds.
+static void invalidateClock()
+{
+	g_si5351_initialized = false;
+	clock_out[SI5351_CLK0] = clock_out[SI5351_CLK1] = 0;
+	freqVCOB = 0;
+}
+
+static EC disableOutputs()
+{
+	uint8_t data = 0xff;
+	if (si5351_write_bulk(SI5351_OUTPUT_ENABLE_CTRL, &data, 1))
+		return ERROR_CODE_CLKGEN_NONRESPONSIVE;
+
+	// Keep the eight individual writes in the validated CLK0..CLK7 order.
+	data = 0x8c;
+	for (uint8_t reg = SI5351_CLK0_CTRL; reg <= SI5351_CLK7_CTRL; ++reg)
+	{
+		if (si5351_write_bulk(reg, &data, 1)) return ERROR_CODE_CLKGEN_NONRESPONSIVE;
+	}
+	return ERROR_CODE_NO_ERROR;
+}
 
 EC si5351_shutdown(void)
 {
-	uint8_t data[2];
-
-	/* Block 1: Disable Outputs */
-	/* Set CLKx_DIS high; Reg. 3 = 0xFF */
-	data[0] = 0xFF; // ~enabledClocksMask | 0xF9;
-	si5351_write_bulk(SI5351_OUTPUT_ENABLE_CTRL, data, 1); /*  disable all clock outputs */
-
-	/* Block 2: */
-	/* Power down all output drivers */
-	/* Reg. 16, 17, 18, 19, 20, 21, 22, 23 = 0x8C */
-	data[0] = 0x8C;
-	si5351_write_bulk(SI5351_CLK0_CTRL, data, 1); // power down all clocks */
-	si5351_write_bulk(SI5351_CLK1_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK2_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK3_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK4_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK5_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK6_CTRL, data, 1);
-	si5351_write_bulk(SI5351_CLK7_CTRL, data, 1);
-	
-	return(ERROR_CODE_NO_ERROR);
+	invalidateClock();
+	return disableOutputs();
 }
 
-	
-/*
- * bool si5351_init_for_quad(Frequency_Hz freq_Fout, Si5351_clock clk, bool clocksOff)
- *
- * Sets CLK0 and CLK1 operating in quadrature at the specified frequency
- *
- * freq - Output frequency in Hz
- *
- * Returns an error code
- *
- */
+// The working receiver uses divider 126, MS0/MS1 P3 = 0, CLK1 phase 126
+// and a single PLLA reset after both outputs are live. Preserve this order
+// on initial setup and recovery. Normal tuning writes only PLLA parameters.
 	EC si5351_init_for_quad(Frequency_Hz freq_Fout)
 	{
 		Union_si5351_regs ms_reg;
@@ -243,60 +240,9 @@ EC si5351_shutdown(void)
 		Si5351_pll target_pll = SI5351_PLLA;
 		uint8_t data[2];
 
-		if(!g_si5351_initialized) return(ERROR_CODE_NO_ERROR);
-				
-/******************************************************************************************/
-		
-		/* Block 1: Disable Outputs */
-		/* Set CLKx_DIS high; Reg. 3 = 0xFF */
- 		data[0] = 0xFF; // ~enabledClocksMask | 0xF9;
-		si5351_write_bulk(SI5351_OUTPUT_ENABLE_CTRL, data, 1); /*  disable all clock outputs */
-
-		clock_out[SI5351_CLK0] = freq_Fout; /* store the value for quick reference */
-		clock_out[SI5351_CLK1] = freq_Fout;
-
-		/* https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN619.pdf */
-		/* Page 19 */
-		/* I2C Programming Procedure */
-		/* */
-
-		
-/******************************************************************************************/
-		
-		/* Block 2: */
-		/* Power down all output drivers */
-		/* Reg. 16, 17, 18, 19, 20, 21, 22, 23 = 0x8C */
-  		data[0] = 0x8C;
-		si5351_write_bulk(SI5351_CLK0_CTRL, data, 1); // power down all clocks */
-		si5351_write_bulk(SI5351_CLK1_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK2_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK3_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK4_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK5_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK6_CTRL, data, 1); 
-		si5351_write_bulk(SI5351_CLK7_CTRL, data, 1); 
-		/*   o Drive strength = 2 mA */
-		/*   o Input source = multisynth */
-		/*   o Output clock not inverted */
-		/*   o PLLA is multisynth source */
-		/*   o Integer mode set */
-		/*   o Clock powered down */
-		/* If any of the above settings is incorrect, it needs to be set correctly in the code that follows. */
-
-		
-/******************************************************************************************/
-/******************************************************************************************/
-		
-		/* Block 3: */
-		/* Set interrupt masks */
-		/* Ignore this for Si5153A */
-
-		/* Block 4: */
-		/* Write new configuration to device using */
-		/* the contents of the register map */
-		/* generated in software above. This */
-		/* step also needs to power up the output drivers */
-		/* (Registers 15-92 and 149-170 and 183) */
+		if (!g_si5351_initialized) return ERROR_CODE_CLKGEN_NONRESPONSIVE;
+		clock_out[SI5351_CLK0] = clock_out[SI5351_CLK1] = 0;
+		if (disableOutputs() != ERROR_CODE_NO_ERROR) return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 
 		freq_VCO = SI5351_EVEN_INTEGER_FEEDBACK*freq_Fout;
 	
@@ -410,15 +356,11 @@ EC si5351_shutdown(void)
 		
 /******************************************************************************************/	
 		
-		set_integer_mode(SI5351_CLK0, false);
-		set_integer_mode(SI5351_CLK1, false);
+		if (set_integer_mode(SI5351_CLK0, false) || set_integer_mode(SI5351_CLK1, false))
+			return ERROR_CODE_CLKGEN_NONRESPONSIVE;
+		const EC phase = si5351_set_CLK1_phase(SI5351_EVEN_INTEGER_FEEDBACK);
+		if (phase != ERROR_CODE_NO_ERROR) return phase;
 
-/******************************************************************************************/
-				
-		si5351_set_CLK1_phase(SI5351_EVEN_INTEGER_FEEDBACK); /* affects only SI5351_CLK1 */
-	
-/******************************************************************************************/
-		
 		/* Block 6: */
 		/* Enable desired outputs */
 		/* (see Register 3) */
@@ -448,8 +390,10 @@ EC si5351_shutdown(void)
 		/*   o Integer mode off */
 		/*   o Clock powered up */
 
-		si5351_pll_reset(SI5351_PLLA);
-		return(ERROR_CODE_NO_ERROR);
+		const EC reset = si5351_pll_reset(SI5351_PLLA);
+		if (reset != ERROR_CODE_NO_ERROR) return reset;
+		clock_out[SI5351_CLK0] = clock_out[SI5351_CLK1] = freq_Fout;
+		return ERROR_CODE_NO_ERROR;
 	}
 
 
@@ -461,12 +405,10 @@ EC si5351_shutdown(void)
 		Union_si5351_regs ms_reg;
 		Frequency_Hz freq_VCO = 0;
 
-		if(!g_si5351_initialized) return(ERROR_CODE_NO_ERROR);
-		
-		Frequency_Hz freq = freq_Fout;
+		if (!g_si5351_initialized || !clock_out[SI5351_CLK0])
+			return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 
-		clock_out[SI5351_CLK0] = freq_Fout; /* store the value for quick reference */
-		clock_out[SI5351_CLK1] = freq_Fout;
+		Frequency_Hz freq = freq_Fout;
 
 		/* https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN619.pdf */
 
@@ -529,6 +471,7 @@ EC si5351_shutdown(void)
 			return(ERROR_CODE_CLKGEN_NONRESPONSIVE);
 		}
 
+		clock_out[SI5351_CLK0] = clock_out[SI5351_CLK1] = freq_Fout;
 		return(ERROR_CODE_NO_ERROR);
 	}
 
@@ -538,11 +481,14 @@ EC si5351_shutdown(void)
 
 	void si5351_shutdown_comms(void)
 	{
+		invalidateClock();
 		I2C_0_Shutdown();
 	}
 
 	void si5351_start_comms(void)
 	{
+		// Readiness can time out before si5351_init gets a chance to run.
+		invalidateClock();
 		I2C_0_Init();
 	}
 
@@ -558,7 +504,7 @@ EC si5351_shutdown(void)
  */
 	bool si5351_init(Si5351_Xtal_load_pF xtal_load_c, Frequency_Hz ref_osc_freq)
 	{
-		static bool err = false;
+		invalidateClock();
 		uint8_t data[2];
 		
 #ifndef DEBUG_WITHOUT_I2C
@@ -572,28 +518,26 @@ EC si5351_shutdown(void)
 #endif
 		uint8_t reg_val;
 
-		freqVCOB = 0;
 		g_xtal_freq = SI5351_XTAL_FREQ;
 		enabledClocksMask = 0x00;
 
 		/* Disable Outputs */
 		/* Set CLKx_DIS high; Reg. 3 = 0xFF */
 		data[0] = 0xFF;
-		err = si5351_write_bulk(0x03, data, 1);
-		
-		if(err) return err;
+		if (si5351_write_bulk(0x03, data, 1)) return true;
+
 		/* Power down clocks */
 		data[0] = 0xCC;
-		err |= si5351_write_bulk(0x10, data, 1);
-		err |= si5351_write_bulk(0x11, data, 1);
-		err |= si5351_write_bulk(0x12, data, 1);
+		if (si5351_write_bulk(0x10, data, 1)) return true;
+		if (si5351_write_bulk(0x11, data, 1)) return true;
+		if (si5351_write_bulk(0x12, data, 1)) return true;
 
 		/* Set crystal load capacitance */
 		reg_val = 0x12; /* 0b010010 reserved value bits */
 		reg_val |= xtal_load_c;
 
 		data[0] = reg_val;
-		err |= si5351_write_bulk(SI5351_CRYSTAL_LOAD, data, 1);
+		if (si5351_write_bulk(SI5351_CRYSTAL_LOAD, data, 1)) return true;
 
 		if(!ref_osc_freq)
 		{
@@ -633,12 +577,11 @@ EC si5351_shutdown(void)
 #endif  /* #ifndef DIVIDE_XTAL_FREQ_IF_NEEDED */
 
 			data[0] = reg_val;
-			err |= si5351_write_bulk(SI5351_PLL_INPUT_SOURCE, data, 1);
+			if (si5351_write_bulk(SI5351_PLL_INPUT_SOURCE, data, 1)) return true;
 		}
 		
-		g_si5351_initialized = !err;
-
-		return err;
+		g_si5351_initialized = true;
+		return false;
 	}
 	
 
@@ -668,7 +611,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 		
 	if(si5351_read_bulk(SI5351_PLL_RESET, data, 1)) 
 	{
-		return ERROR_CODE_RTC_NONRESPONSIVE;
+		return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 	}
 		
 	reg_val = data[0];
@@ -684,7 +627,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 	}
 
 	data[0] = reg_val;
-	if(si5351_write_bulk(SI5351_PLL_RESET, data, 1)) return ERROR_CODE_RTC_NONRESPONSIVE;
+	if(si5351_write_bulk(SI5351_PLL_RESET, data, 1)) return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 
 	return ERROR_CODE_NO_ERROR;
 }
@@ -705,7 +648,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 		
 		if(si5351_read_bulk(SI5351_OUTPUT_ENABLE_CTRL, data, 1)) 
 		{
-			return ERROR_CODE_RTC_NONRESPONSIVE;
+			return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 		}
 		
 		reg_val = data[0];
@@ -720,7 +663,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 		}
 
 		data[0] = reg_val;
-		if(si5351_write_bulk(SI5351_OUTPUT_ENABLE_CTRL, data, 1)) return ERROR_CODE_RTC_NONRESPONSIVE;
+		if(si5351_write_bulk(SI5351_OUTPUT_ENABLE_CTRL, data, 1)) return ERROR_CODE_CLKGEN_NONRESPONSIVE;
 
 		return ERROR_CODE_NO_ERROR;
 	}
@@ -1234,6 +1177,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 		uint8_t tries = 5;
 		bool fail;
 		while(tries-- && (fail = I2C_0_SendData(SI5351_I2C_SLAVE_ADDR, regAddr, data, bytes) != bytes));
+		if (fail) invalidateClock();
 		return(fail);
 	}
 
@@ -1242,6 +1186,7 @@ EC si5351_pll_reset(Si5351_pll pll)
 		uint8_t tries = 5;
 		bool fail;
 		while(tries-- && (fail = I2C_0_GetData(SI5351_I2C_SLAVE_ADDR, regAddr, data, bytes) != bytes));
+		if (fail) invalidateClock();
 		return(fail);
 	}
 
@@ -1494,18 +1439,11 @@ EC si5351_pll_reset(Si5351_pll pll)
 		return err;
 	}
 
-uint8_t si5351_get_status()
+EC si5351_read_status(uint8_t* status)
 {
-	uint8_t reg_addr = SI5351_DEVICE_STATUS;
-	uint8_t data[2];
-
-	if(si5351_read_bulk(reg_addr, data, 1))
-	{
-		return(0);
-	}
-	
-	return(data[0]);
+	if (!status) return ERROR_CODE_SW_LOGIC_ERROR;
+	return si5351_read_bulk(SI5351_DEVICE_STATUS, status, 1)
+		? ERROR_CODE_CLKGEN_NONRESPONSIVE : ERROR_CODE_NO_ERROR;
 }
-
 
 #endif  /* #ifdef INCLUDE_SI5351_SUPPORT */

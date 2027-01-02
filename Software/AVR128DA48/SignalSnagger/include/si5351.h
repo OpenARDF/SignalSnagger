@@ -411,7 +411,7 @@ void si5351_start_comms(void);
 bool si5351_init(Si5351_Xtal_load_pF, Frequency_Hz);
 EC si5351_init_for_quad(Frequency_Hz freq_Fout);
 EC si5351_set_quad_frequency(Frequency_Hz freq_Fout);
-uint8_t si5351_get_status(void);
+EC si5351_read_status(uint8_t* status);
 
 /**
  */

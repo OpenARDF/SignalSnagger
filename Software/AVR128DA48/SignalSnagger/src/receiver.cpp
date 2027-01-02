@@ -23,18 +23,11 @@
  */
 
 
-#include <string.h>
-#include <stdlib.h>
-#include <avr/eeprom.h>
 #include "receiver.h"
-#include "i2c.h"    /* DAC on 80m VGA of Rev X1 Receiver board */
-#include "dac0.h"
-#include "binio.h"
-#include "port.h"
-#include "receiver_frequency.h"
 
 /* Receiver configuration is owned by foreground code, not an ISR. */
-static bool g_rx_initialized = false;
+enum class ClockState : uint8_t { Off, Ready, RetryPending, Offline };
+static ClockState clockState = ClockState::Off;
 Frequency_Hz g_rx_frequency = EEPROM_TX_80M_FREQUENCY_DEFAULT;
 Frequency_Hz g_frequency_low = EEPROM_TX_80M_FREQUENCY_DEFAULT;
 Frequency_Hz g_frequency_med = EEPROM_TX_80M_FREQUENCY_DEFAULT;
@@ -45,11 +38,16 @@ volatile TuningStepSetting g_tuning_step_setting = TUNING_STEP_DEFAULT_SETTING;
 
 Frequency_Hz g_channel_frequency[NUMBER_OF_FREQUENCY_CHANNELS];
 
-/*
- *       This function sets the VFO frequency (CLK0 of the Si5351) based on the intended frequency passed in by the parameter (freq),
- *       and the VFO configuration in effect. The VFO  frequency might be above or below the intended  frequency, depending on the VFO
- *       configuration setting in effect for the radio band of the frequency.
- */
+// Never accept another requested setting after a partial register write.
+// Foreground recovery will use the last committed carrier and CW offset.
+static bool failedRetune(Frequency_Hz oscillator)
+{
+	if (!rxIsInitialized()) return true;
+	if (si5351_set_quad_frequency(oscillator) == ERROR_CODE_NO_ERROR) return false;
+	clockState = ClockState::RetryPending;
+	return true;
+}
+
 bool rxSetFrequency(Frequency_Hz *freq, bool leaveClockOff)
 {
 	/* The released implementation does not yet support leaving clocks off. */
@@ -59,7 +57,9 @@ bool rxSetFrequency(Frequency_Hz *freq, bool leaveClockOff)
 	if(!freq || !receiverOscillatorFrequency(*freq, g_cw_offset_setting,
 		&oscillatorFrequency)) return(true);
 
-	return(si5351_set_quad_frequency(oscillatorFrequency) != ERROR_CODE_NO_ERROR);
+	if (failedRetune(oscillatorFrequency)) return true;
+	g_rx_frequency = *freq;
+	return false;
 }
 
 bool rxSetCwOffsetSetting(uint8_t setting)
@@ -67,7 +67,7 @@ bool rxSetCwOffsetSetting(uint8_t setting)
 	Frequency_Hz oscillatorFrequency = 0;
 	if(!receiverOscillatorFrequency(g_rx_frequency, setting,
 		&oscillatorFrequency)) return true;
-	if(si5351_set_quad_frequency(oscillatorFrequency) != ERROR_CODE_NO_ERROR)
+	if (failedRetune(oscillatorFrequency))
 	{
 		return true;
 	}
@@ -75,6 +75,24 @@ bool rxSetCwOffsetSetting(uint8_t setting)
 	/* Commit only after the oscillator accepts the matching hardware state. */
 	g_cw_offset_setting = setting;
 	return false;
+}
+
+void rxCancelCwOffsetPreview(uint8_t original)
+{
+	if (!cwOffsetSettingIsValid(original)) return;
+	// An unplug cancels the preview before saveAllEEPROM. If retuning fails,
+	// the receiver stays offline and recovery must use the saved setting.
+	if (rxSetCwOffsetSetting(original)) g_cw_offset_setting = original;
+}
+
+// The active index drives both the display and EEPROM. Commit it only
+// after the same operation that commits the received carrier.
+bool rxSelectMemory(uint8_t* active, uint8_t candidate)
+{
+	if (!active || candidate >= NUMBER_OF_FREQUENCY_CHANNELS) return false;
+	if (rxSetFrequency(&g_channel_frequency[candidate], false)) return false;
+	*active = candidate;
+	return true;
 }
 
 bool rxTuneMemoryStep(Frequency_Hz *receiverFrequency,
@@ -103,7 +121,7 @@ Frequency_Hz rxGetFrequencty(void)
 
 bool rxIsInitialized(void)
 {
-	return g_rx_initialized;
+	return clockState == ClockState::Ready;
 }
 
 EC rxSetParameters(void)
@@ -111,42 +129,65 @@ EC rxSetParameters(void)
 	return(ERROR_CODE_NO_ERROR);
 }
 
-void shutdown_receiver(void)
+EC shutdown_receiver(void)
 {
-	si5351_shutdown();
+	clockState = ClockState::Off;
+	const EC result = si5351_shutdown();
 	si5351_shutdown_comms();
-	g_rx_initialized = false;
+	return result;
 }
 
-void restart_receiver(void)
+// Only SYS_INIT matters here. Carry an exhausted transfer separately from
+// the chip's status bits so a missing clock can never look ready.
+static const uint8_t statusReadFailed = 1;
+static uint8_t clockStartupStatus()
 {
+	uint8_t status;
+	if (si5351_read_status(&status) != ERROR_CODE_NO_ERROR) return statusReadFailed;
+	return status & SI5351_STATUS_SYS_INIT;
+}
+
+EC rxStartClock(TimeoutPoll poll)
+{
+	clockState = ClockState::Off;
 	si5351_start_comms();
+	// 3000 status reads at 100 kHz also bound a stalled millisecond timer.
+	const EC result = waitForStatusClear(clockStartupStatus, poll, 1000, statusReadFailed, 3000)
+		? init_receiver() : ERROR_CODE_CLKGEN_NONRESPONSIVE;
+	if (result != ERROR_CODE_NO_ERROR) clockState = ClockState::RetryPending;
+	return result;
 }
 
-EC init_receiver(Frequency_Hz freq)
+bool rxServiceClock(TimeoutPoll poll, bool manual)
 {
-	g_rx_initialized = false;
-	if(!receiverFrequencyIsSupported(freq)) return(ERROR_CODE_SW_LOGIC_ERROR);
+	if (clockState != ClockState::RetryPending &&
+		!(manual && clockState == ClockState::Offline)) return false;
 
-	g_rx_frequency = freq;
-	return init_receiver();
+	// Reset the host peripheral only. I2C0 also serves the audio pots.
+	// Do not cycle their rail or touch the running ADC/DAC interrupt path.
+	si5351_shutdown_comms();
+	if (rxStartClock(poll) != ERROR_CODE_NO_ERROR) clockState = ClockState::Offline;
+	return true;
 }
 
 EC init_receiver(void)
 {
+	return init_receiver(g_rx_frequency);
+}
+
+EC init_receiver(Frequency_Hz freq)
+{
 	EC code = ERROR_CODE_NO_ERROR;
 	Frequency_Hz oscillatorFrequency = 0;
-	g_rx_initialized = false;
+	clockState = ClockState::Off;
 
 	/* Validate and translate before touching the experimentally established
 	 * clock setup. Stored frequencies remain operator-facing carrier values. */
-	if(!receiverOscillatorFrequency(g_rx_frequency, g_cw_offset_setting,
+	if(!receiverOscillatorFrequency(freq, g_cw_offset_setting,
 		&oscillatorFrequency))
 	{
 		return(ERROR_CODE_SW_LOGIC_ERROR);
 	}
-
-	DAC0_init();
 
 	if(si5351_init(SI5351_CRYSTAL_LOAD_6PF, 0))
 	{
@@ -178,6 +219,7 @@ EC init_receiver(void)
 		return(code);
 	}
 
-	g_rx_initialized = true;
+	g_rx_frequency = freq;
+	clockState = ClockState::Ready;
 	return(ERROR_CODE_NO_ERROR);
 }
